@@ -428,3 +428,22 @@ body:has(.drawer[open]) {
     }
   }
 }
+
+/* The drawn hand (features/designer): colours change like paint, forms at once. */
+.polish :is(rect, path, circle, ellipse, g, stop),
+.skin {
+  transition:
+    fill 260ms ease-out,
+    stroke 260ms ease-out;
+}
+
+/* The number on the board button answers every kept picture. */
+@keyframes count-in {
+  from {
+    scale: 0.4;
+  }
+}
+
+html[data-motion="full"] .board-count {
+  animation: count-in 420ms var(--ease-move);
+}

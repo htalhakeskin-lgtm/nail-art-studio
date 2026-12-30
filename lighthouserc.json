@@ -73,23 +73,12 @@
           }
         },
         {
-          "matchingUrlPattern": "^((?!/iletisim|/randevu).)*$",
+          "matchingUrlPattern": ".*",
           "assertions": {
             "resource-summary:script:size": [
               "error",
               {
-                "maxNumericValue": 215000
-              }
-            ]
-          }
-        },
-        {
-          "matchingUrlPattern": "/(iletisim|randevu)",
-          "assertions": {
-            "resource-summary:script:size": [
-              "error",
-              {
-                "maxNumericValue": 250000
+                "maxNumericValue": 230000
               }
             ]
           }

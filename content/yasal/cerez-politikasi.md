@@ -1,6 +1,6 @@
 ---
 baslik: Çerez Politikası
-surum: 1.1
+surum: 1.2
 yururluk: 2026-12-30
 ---
 
@@ -13,7 +13,7 @@ Liste, sitede GERÇEKTEN kullanılan çerezlerle doldurulur (tarayıcıdan doğr
 
 # Çerez Politikası
 
-**Son güncelleme:** 30 Aralık 2026 · **Sürüm:** 1.1
+**Son güncelleme:** 30 Aralık 2026 · **Sürüm:** 1.2
 
 ## 1. Çerez nedir
 
@@ -36,6 +36,7 @@ Yalnızca yönetim paneline giriş yapan stüdyo yetkilisinin tarayıcısında, 
 Bunlar çerez değildir, sunucumuza gönderilmez ve sizi tanımlamaz. Yalnızca siz ilgili düğmeyi kullandığınızda yazılır:
 
 - **`hareket`** (yerel depolama): alt bilgideki "Hareket" anahtarıyla seçtiğiniz görünüm (hareketli ya da sakin). Siz silene kadar kalır.
+- **`ilham-panom`** (yerel depolama): "Panoma ekle" düğmesiyle ayırdığınız işlerin, renklerin ve tasarımların kısa adları (en fazla 40 kayıt). "Panoyu temizle" düğmesiyle ya da tarayıcınızdan silebilirsiniz.
 
 ## 3. Tercihlerinizi yönetme
 

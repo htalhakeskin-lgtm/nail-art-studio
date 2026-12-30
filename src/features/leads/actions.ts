@@ -16,11 +16,11 @@ import { consentRecords, leads } from "@/server/db/schema";
 import { logger } from "@/server/logger";
 import { hashIp } from "@/server/request";
 
+import { contactFormValues } from "./contact-fields";
 import { nextLeadCode } from "./domain/lead-code";
 import {
   contactFormSchema,
   type ContactFormValues,
-  contactFormValues,
   leadNoteSchema,
   type LeadStatus,
   leadStatusSchema,

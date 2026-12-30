@@ -52,6 +52,13 @@ Günün özetidir; randevular arasında açtığınız ekran budur.
 4. Müşterinin elinin fotoğrafını yayımlamak için **Müşteri izni alındı** kutusu işaretli olmalıdır. İşaretsizse kayıt yayımlanmaz.
 5. **Sitede yayımla** ile görünür olur. **Ana sayfa seçkisi** işaretli olanlar ana sayfada çıkar. **Gizle** ile kaldırırsınız; iş silinmez.
 
+## 6a. Renkler
+
+1. "Bugün" sayfasındaki **Renkler** bölümünde raftaki kalıcı ojeler durur. Sıra, sitedeki sıradır; oklarla değiştirin.
+2. **Yeni renk**: ad, renk kodu (renk seçiciden alınabilir), aile ve bitiş (parlak, mat, krom, simli).
+3. Biten rengi silmek yerine **Gizle** deyin. Renk kütüphanesinden ve Tasarla aracından kalkar; eski tasarımlar bozulmaz.
+4. Müşteri kendi tasarımını çizip randevu aldıysa çizim, randevu ayrıntısında **Müşterinin tasarımı** başlığıyla görünür.
+
 ## 7. Hizmetler
 
 1. Her hizmetin adı, süresi, kısa tanıtımı, kime uygun olduğu ve bakım önerileri buradan düzenlenir.
@@ -61,7 +68,7 @@ Günün özetidir; randevular arasında açtığınız ekran budur.
 
 ## 8. İçerik ve yorumlar
 
-1. **İçerik** bölümünde Hakkında metni, ana sayfadaki "Nasıl ilerliyoruz" adımları ve hijyen kartı (belge numarası dahil) düzenlenir.
+1. **İçerik** bölümünde Hakkında metni, ana sayfadaki "Nasıl ilerliyoruz" adımları ve hijyen kartı düzenlenir.
 2. **Sık sorulan sorular** bu bölümde eklenir, sıralanır ya da gizlenir.
 3. **Yorumlar** ekranında ana sayfadaki müşteri yorumlarını eklersiniz. Gerçek bir yorumu yalnızca müşterinin izniyle ekleyin. Gösterim amaçlı yorumlar "örnek yorum" etiketiyle görünür.
 

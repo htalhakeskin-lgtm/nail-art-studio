@@ -22,6 +22,7 @@ async function main() {
     services,
     siteSettings,
     staff,
+    polishColors,
     testimonials,
     timeOff,
     users,
@@ -34,6 +35,7 @@ async function main() {
   const { seedGalleryItems } = await import("@/content/gallery");
   const { seedServices } = await import("@/content/services");
   const { seedTestimonials } = await import("@/content/testimonials");
+  const { seedColors } = await import("@/content/colors");
   const { demoImages } = await import("@/content/demo-images");
   const { and, count, eq, sql } = await import("drizzle-orm");
   const { newId } = await import("@/server/db/columns");
@@ -91,9 +93,17 @@ async function main() {
   }
 
   async function seedContentBlocks() {
-    // Existing rows are kept: the owner may already have edited them in the panel.
+    // Rows the owner has edited in the panel are kept; untouched demo rows follow the file.
     const rows = Object.entries(contentBlockDefaults).map(([key, value]) => ({ key, value }));
     await db.insert(contentBlocks).values(rows).onConflictDoNothing();
+    if (!env.DEMO_MODE) return;
+    for (const { key, value } of rows)
+      await db
+        .update(contentBlocks)
+        .set({ value, updatedAt: sql`${contentBlocks.createdAt}` })
+        .where(
+          and(eq(contentBlocks.key, key), eq(contentBlocks.updatedAt, contentBlocks.createdAt)),
+        );
   }
 
   async function seedFaqRows() {
@@ -236,6 +246,26 @@ async function main() {
               eq(testimonials.isSample, true),
               eq(testimonials.updatedAt, testimonials.createdAt),
             ),
+          );
+    }
+  }
+
+  async function seedColorRows() {
+    const [existing] = await db.select({ value: count() }).from(polishColors);
+    if (!mayFill(existing?.value ?? 0)) return;
+    for (const [index, color] of seedColors.entries()) {
+      const values = { ...color, sortOrder: (index + 1) * 10 };
+      const [row] = await db
+        .select({ id: polishColors.id })
+        .from(polishColors)
+        .where(eq(polishColors.slug, color.slug));
+      if (!row) await db.insert(polishColors).values(values);
+      else
+        await db
+          .update(polishColors)
+          .set({ ...values, updatedAt: sql`${polishColors.createdAt}` })
+          .where(
+            and(eq(polishColors.id, row.id), eq(polishColors.updatedAt, polishColors.createdAt)),
           );
     }
   }
@@ -434,6 +464,7 @@ async function main() {
   await seedGallery();
   await seedServiceRows();
   await seedTestimonialRows();
+  await seedColorRows();
   await seedBooking();
   await seedDemoAdmin();
   await seedLeads();

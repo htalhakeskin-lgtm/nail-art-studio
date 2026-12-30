@@ -26,11 +26,8 @@ import { describeAppointmentTime } from "./domain/messages";
 import { appointmentStatusLabels } from "./domain/status";
 import { addDays, addMinutes, istanbulDate, istanbulDateTime } from "./domain/time";
 import { getAvailabilityContext, getBookableStaff } from "./queries";
-import {
-  appointmentRequestSchema,
-  type AppointmentRequestValues,
-  appointmentRequestValues,
-} from "./request-schema";
+import { appointmentRequestValues } from "./request-fields";
+import { appointmentRequestSchema, type AppointmentRequestValues } from "./request-schema";
 import { createManageToken } from "./server/token";
 import { writeSlot } from "./server/write-slot";
 
@@ -136,6 +133,7 @@ export const requestAppointment = publicAction({
               note: input.note || null,
               preferredChannel: input.preferredChannel,
               referenceGalleryItemId: work?.id ?? null,
+              design: input.design ?? null,
               source: "online",
               manageTokenHash: manage.hash,
               // P-09: the link works until 30 days after the appointment.

@@ -20,6 +20,7 @@ export const ruleMessages = {
   "BR-GLR-001": "Öncesi / sonrası için iki görsel de gerekli ve oranları aynı olmalı.",
   "BR-GLR-002": "Dosya JPEG, PNG ya da WebP olmalı ve 10 MB'ı geçmemeli.",
   "BR-GLR-003": "Gerçek müşteri işi, müşteri izni işaretlenmeden yayımlanamaz.",
+  "BR-RNK-001": "Bu adda bir renk zaten var. Lütfen farklı bir ad girin.",
   "BR-TLP-001": "Lütfen adınızı ve telefon ya da e-posta bilgilerinizden birini girin.",
 } as const satisfies Record<`BR-${string}`, string>;
 

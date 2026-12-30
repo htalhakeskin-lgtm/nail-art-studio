@@ -36,13 +36,17 @@ const listColumns = {
   source: appointments.source,
   serviceName: services.name,
   referenceId: appointments.referenceGalleryItemId,
+  design: appointments.design,
   note: appointments.note,
 };
 
-type ListRow = { referenceId: string | null } & Omit<PanelAppointment, "hasReference">;
-const toPanel = ({ referenceId, ...row }: ListRow): PanelAppointment => ({
+type ListRow = { referenceId: string | null; design: string | null } & Omit<
+  PanelAppointment,
+  "hasReference"
+>;
+const toPanel = ({ referenceId, design, ...row }: ListRow): PanelAppointment => ({
   ...row,
-  hasReference: referenceId !== null,
+  hasReference: referenceId !== null || design !== null,
 });
 
 /** Agenda: appointments starting in [from, to), optionally one status, in time order. */

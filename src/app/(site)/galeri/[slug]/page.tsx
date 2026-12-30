@@ -6,7 +6,9 @@ import { notFound } from "next/navigation";
 
 import { Breadcrumbs } from "@/components/common/breadcrumbs";
 import { JsonLd } from "@/components/common/safe-html";
+import { ShareButton } from "@/components/common/share-button";
 import { Button } from "@/components/ui/button";
+import { BoardButton } from "@/features/board/client";
 import {
   designRequestMessage,
   formatWorkNumber,
@@ -185,6 +187,8 @@ export default async function GalleryWorkPage({ params }: PageProps<"/galeri/[sl
                 WhatsApp&apos;tan sorun
               </a>
             </Button>
+            <BoardButton kind="works" id={item.slug} label={item.title} text />
+            <ShareButton title={item.title} path={`/galeri/${item.slug}`} />
           </div>
           <p className="mt-3 text-sm text-muted-foreground">
             Randevu bu eser referans olarak eklenmiş açılır; tasarımı tırnak yapınıza göre birlikte

@@ -4,8 +4,9 @@ import Link from "next/link";
 import { formatDateTime } from "@/lib/format";
 import { cn } from "@/lib/utils";
 
+import { preferredChannelLabel } from "../contact-fields";
 import type { LeadListItem } from "../queries";
-import { type LeadStatus, leadStatusLabels, preferredChannelLabel } from "../schemas";
+import { type LeadStatus, leadStatusLabels } from "../schemas";
 
 export const statusTone: Record<LeadStatus, string> = {
   new: "bg-accent text-foreground",

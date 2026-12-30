@@ -8,6 +8,11 @@ export {
   updateLeadStatusForm,
 } from "./actions";
 export { LeadPanelList } from "./components/lead-panel-list";
+export {
+  type PreferredChannel,
+  preferredChannelLabel,
+  preferredChannelLabels,
+} from "./contact-fields";
 export { formatLeadCode, isLeadCode, nextLeadCode } from "./domain/lead-code";
 export {
   countLeadsByStatus,
@@ -23,7 +28,4 @@ export {
   type LeadStatus,
   leadStatuses,
   leadStatusLabels,
-  type PreferredChannel,
-  preferredChannelLabel,
-  preferredChannelLabels,
 } from "./schemas";

@@ -1,12 +1,9 @@
 import { z } from "zod";
 
+import { DESIGN_CODE } from "@/config/design";
 import { toE164TR } from "@/lib/phone";
 
-export const BOOKING_CHANNELS = ["whatsapp", "telefon"] as const;
-export const bookingChannelLabels: Record<(typeof BOOKING_CHANNELS)[number], string> = {
-  whatsapp: "WhatsApp",
-  telefon: "Telefon",
-};
+import { BOOKING_CHANNELS } from "./request-fields";
 
 /**
  * UC-01 visitor details (REQ-001). Same schema in the browser and in the action. The time comes
@@ -19,6 +16,8 @@ export const appointmentRequestSchema = z.object({
     .string()
     .regex(/^[a-z0-9-]{1,80}$/)
     .optional(),
+  // BR-TSR-001: only a complete design code from the designer.
+  design: z.string().regex(DESIGN_CODE).optional(),
   name: z
     .string()
     .trim()
@@ -45,21 +44,3 @@ export const appointmentRequestSchema = z.object({
 });
 
 export type AppointmentRequestValues = z.input<typeof appointmentRequestSchema>;
-
-export function appointmentRequestValues(formData: FormData): AppointmentRequestValues {
-  const text = (name: string) => {
-    const value = formData.get(name);
-    return typeof value === "string" ? value : "";
-  };
-  const referenceWork = text("referenceWork");
-  return {
-    serviceId: text("serviceId"),
-    startsAt: text("startsAt"),
-    ...(referenceWork ? { referenceWork } : {}),
-    name: text("name"),
-    phone: text("phone"),
-    email: text("email"),
-    note: text("note"),
-    preferredChannel: text("preferredChannel") as AppointmentRequestValues["preferredChannel"],
-  };
-}

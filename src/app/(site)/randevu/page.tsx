@@ -19,6 +19,14 @@ import {
   TimeGrid,
 } from "@/features/booking";
 import { AppointmentForm } from "@/features/booking/forms";
+import { listActiveColors } from "@/features/colors";
+import {
+  decodeDesign,
+  describeDesign,
+  NailRow,
+  nearestColourName,
+  serviceSlugForDesign,
+} from "@/features/designer";
 import { formatWorkNumber, listPublishedGalleryItems } from "@/features/gallery";
 import {
   listActiveServices,
@@ -40,7 +48,13 @@ export const metadata: Metadata = pageMetadata({
   path: "/randevu",
 });
 
-type Params = { hizmet?: string; tasarim?: string; tarih?: string; saat?: string };
+type Params = {
+  hizmet?: string;
+  tasarim?: string;
+  cizim?: string;
+  tarih?: string;
+  saat?: string;
+};
 
 function href(params: Params, anchor?: string): Route {
   const query = new URLSearchParams(
@@ -59,17 +73,24 @@ const one = (value: string | string[] | undefined) =>
  */
 export default async function BookingPage({ searchParams }: PageProps<"/randevu">) {
   const query = await searchParams;
-  const [settings, allServices, works, expert] = await Promise.all([
+  const [settings, allServices, works, expert, colours] = await Promise.all([
     getSiteSettings(),
     listActiveServices(),
     listPublishedGalleryItems(),
     getBookableStaff(),
+    listActiveColors(),
   ]);
   const bookable = allServices.filter((service) => service.isBookable);
   const work = works.find((item) => item.slug === one(query.tasarim));
-  const serviceSlug = one(query.hizmet) ?? (work ? serviceSlugForWork(work) : undefined);
+  // A drawn design (REQ-023) and a gallery work never travel together: the design wins.
+  const designCode = one(query.cizim);
+  const design = decodeDesign(designCode);
+  const serviceSlug =
+    one(query.hizmet) ??
+    (design ? serviceSlugForDesign(design) : work ? serviceSlugForWork(work) : undefined);
   const service = bookable.find((item) => item.slug === serviceSlug);
-  const base: Params = { hizmet: service?.slug, tasarim: work?.slug };
+  const reference: Params = design ? { cizim: designCode } : { tasarim: work?.slug };
+  const base: Params = { hizmet: service?.slug, ...reference };
 
   const now = new Date();
   const today = istanbulDate(now);
@@ -109,7 +130,35 @@ export default async function BookingPage({ searchParams }: PageProps<"/randevu"
       />
 
       <div className="container-page space-y-12 pb-(--section-y)">
-        {work && (
+        {design && (
+          <aside
+            aria-label="Kendi tasarımınız"
+            className="flex items-center gap-4 rounded-lg border bg-surface p-3"
+          >
+            <NailRow design={design} id="cizim" className="h-auto w-28 shrink-0 sm:w-36" />
+            <div className="min-w-0">
+              <p className="font-display text-lg">Kendi tasarımınız</p>
+              <p className="text-sm text-muted-foreground">
+                {describeDesign(design, (hex) => nearestColourName(hex, colours))}
+              </p>
+              <p className="flex flex-wrap gap-x-5 text-sm font-semibold">
+                <Link
+                  href={`/tasarla?t=${designCode ?? ""}` as Route}
+                  className="inline-flex min-h-11 items-center text-brand underline-offset-4 hover:underline"
+                >
+                  Tasarımı değiştir
+                </Link>
+                <Link
+                  href={href({ hizmet: service?.slug })}
+                  className="inline-flex min-h-11 items-center underline-offset-4 hover:underline"
+                >
+                  Tasarımsız devam et
+                </Link>
+              </p>
+            </div>
+          </aside>
+        )}
+        {work && !design && (
           <aside
             aria-label="Referans tasarım"
             className="flex items-center gap-4 rounded-lg border bg-surface p-3"
@@ -155,7 +204,7 @@ export default async function BookingPage({ searchParams }: PageProps<"/randevu"
               </p>
               <Button asChild variant="outline" size="sm">
                 {/* "sec" matches no service, so the list opens even when a reference work implies one. */}
-                <Link href={href({ tasarim: work?.slug, hizmet: "sec" })}>Değiştir</Link>
+                <Link href={href({ ...reference, hizmet: "sec" })}>Değiştir</Link>
               </Button>
             </div>
           ) : (
@@ -277,7 +326,11 @@ export default async function BookingPage({ searchParams }: PageProps<"/randevu"
                 serviceId={service.id}
                 serviceName={service.name}
                 startsAt={chosenSlot.start.toISOString()}
-                {...(work ? { referenceWork: work.slug } : {})}
+                {...(design && designCode
+                  ? { design: designCode }
+                  : work
+                    ? { referenceWork: work.slug }
+                    : {})}
                 instant={settings.booking.mode === "instant"}
               />
             </div>

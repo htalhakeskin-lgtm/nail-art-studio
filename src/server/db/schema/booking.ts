@@ -11,6 +11,7 @@ import {
 } from "drizzle-orm/pg-core";
 
 import { APPOINTMENT_SOURCES, APPOINTMENT_STATUSES, TIME_OFF_KINDS } from "@/config/booking";
+import { DESIGN_CODE } from "@/config/design";
 
 import { createdAt, id, instant, timestamps } from "../columns";
 import { galleryItems } from "./gallery";
@@ -82,6 +83,8 @@ export const appointments = pgTable(
     note: text(),
     preferredChannel: text(),
     referenceGalleryItemId: uuid().references(() => galleryItems.id, { onDelete: "set null" }),
+    /** The visitor's own drawing as a design code (BR-TSR-001, src/features/designer). */
+    design: text(),
     source: text({ enum: APPOINTMENT_SOURCES }).notNull(),
     utm: jsonb().$type<Record<string, string>>(),
     manageTokenHash: text(),
@@ -101,6 +104,7 @@ export const appointments = pgTable(
     index("ix_appointments_service").on(table.serviceId),
     check("ck_appointments_status", sql`${table.status} in (${list(APPOINTMENT_STATUSES)})`),
     check("ck_appointments_source", sql`${table.source} in (${list(APPOINTMENT_SOURCES)})`),
+    check("ck_appointments_design", sql`${table.design} ~ '${sql.raw(DESIGN_CODE.source)}'`),
     check(
       "ck_appointments_range",
       sql`${table.startsAt} < ${table.endsAt} and ${table.endsAt} <= ${table.blockedUntil}`,

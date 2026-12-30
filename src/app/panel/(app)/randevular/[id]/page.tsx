@@ -22,6 +22,8 @@ import {
   templateLabels,
   whatsappTemplate,
 } from "@/features/booking";
+import { listActiveColors } from "@/features/colors";
+import { DesignSummary } from "@/features/designer";
 import { formatWorkNumber } from "@/features/gallery";
 import { getSiteSettings } from "@/features/site";
 import { formatDateTime, formatDuration } from "@/lib/format";
@@ -66,7 +68,7 @@ export default async function AppointmentDetailPage({
   // Unknown or malformed ids look the same: not found (11-guvenlik: no existence leaks).
   const appointment = z.uuid().safeParse(id).success ? await getAppointmentForPanel(id) : null;
   if (!appointment) notFound();
-  const settings = await getSiteSettings();
+  const [settings, colours] = await Promise.all([getSiteSettings(), listActiveColors()]);
   const saved = typeof query.kaydedildi === "string" ? savedMessages[query.kaydedildi] : undefined;
   const error =
     typeof query.hata === "string"
@@ -187,6 +189,12 @@ export default async function AppointmentDetailPage({
               </div>
             )}
           </dl>
+          <DesignSummary
+            code={appointment.design}
+            title="Müşterinin tasarımı"
+            colours={colours}
+            className="mt-4"
+          />
           {appointment.reference && (
             <div className="mt-4 flex items-center gap-3 rounded-xl bg-surface-muted p-3">
               <Image

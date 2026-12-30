@@ -40,6 +40,8 @@ import {
   TimeGrid,
 } from "@/features/booking";
 import { CancelForm, RescheduleForm } from "@/features/booking/forms";
+import { listActiveColors } from "@/features/colors";
+import { DesignSummary } from "@/features/designer";
 import { formatWorkNumber } from "@/features/gallery";
 import { getSiteSettings, phoneHref, whatsappHref } from "@/features/site";
 import { formatDate, formatDuration } from "@/lib/format";
@@ -81,7 +83,7 @@ export default async function ManageAppointmentPage({
     ? await getAppointmentByTokenHash(hashManageToken(token), now)
     : null;
   if (!appointment) notFound();
-  const settings = await getSiteSettings();
+  const [settings, colours] = await Promise.all([getSiteSettings(), listActiveColors()]);
   const base = `/randevu/yonet/${token}`;
   const isNew = one(query.yeni) === "1";
   const result = one(query.sonuc);
@@ -217,6 +219,12 @@ export default async function ManageAppointmentPage({
             </div>
           </dl>
 
+          <DesignSummary
+            code={appointment.design}
+            title="Kendi tasarımınız"
+            colours={colours}
+            className="mt-5"
+          />
           {appointment.reference && (
             <div className="mt-5 flex items-center gap-3 rounded-lg bg-surface-muted p-3">
               <Image

@@ -6,6 +6,7 @@ import { SectionBoundary } from "@/components/common/section-boundary";
 import { AboutTeaser } from "@/components/sections/about-teaser";
 import { FaqTeaser } from "@/components/sections/faq-teaser";
 import { HomeBeforeAfter } from "@/components/sections/home-before-after";
+import { HomeDesigner } from "@/components/sections/home-designer";
 import { HomeEveryone } from "@/components/sections/home-everyone";
 import { HomeGallery } from "@/components/sections/home-gallery";
 import { HomeHero } from "@/components/sections/home-hero";
@@ -59,6 +60,7 @@ export default async function HomePage() {
       <HomeGallery items={works} />
       <HomeBeforeAfter items={works} />
       <HomeServices items={services} settings={settings} />
+      <HomeDesigner />
       <HomeEveryone />
       <HomeProcess block={process} />
       <HomeHygiene block={hygiene} />

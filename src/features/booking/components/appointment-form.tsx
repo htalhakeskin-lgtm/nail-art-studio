@@ -2,30 +2,31 @@
 
 import { CalendarCheck } from "lucide-react";
 import Link from "next/link";
-import { type SubmitEvent, useActionState, useState } from "react";
+import { useActionState, useState } from "react";
 
 import { FormField } from "@/components/common/form-field";
 import { SpamGuard } from "@/components/common/spam-guard";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
-import { focusFirstInvalid, issuesToFieldErrors } from "@/lib/form";
 import { formatDate, formatTime } from "@/lib/format";
+import { useFormCheck } from "@/lib/use-form-check";
 import { cn } from "@/lib/utils";
 
 import { type AppointmentFormState, submitAppointmentForm } from "../request-actions";
 import {
-  appointmentRequestSchema,
   appointmentRequestValues,
   BOOKING_CHANNELS,
   bookingChannelLabels,
-} from "../request-schema";
+} from "../request-fields";
 
 type AppointmentFormProps = {
   serviceId: string;
   serviceName: string;
   startsAt: string;
   referenceWork?: string;
+  /** Code of a design drawn in the designer (REQ-023). */
+  design?: string;
   instant: boolean;
 };
 
@@ -44,6 +45,7 @@ export function AppointmentForm({
   serviceName,
   startsAt: initialStartsAt,
   referenceWork,
+  design,
   instant,
 }: AppointmentFormProps) {
   const [state, action, pending] = useActionState<AppointmentFormState, FormData>(
@@ -52,32 +54,22 @@ export function AppointmentForm({
   );
   const [startsAt, setStartsAt] = useState(state.values?.startsAt ?? initialStartsAt);
   const [dismissed, setDismissed] = useState<AppointmentFormState | null>(null);
-  const [clientErrors, setClientErrors] = useState<Record<string, string>>({});
+  const { errors: clientErrors, formProps } = useFormCheck(
+    () => import("../request-schema").then((module) => module.appointmentRequestSchema),
+    appointmentRequestValues,
+  );
   const values = state.values;
   const serverError = state === dismissed ? undefined : state.error;
   const errorFor = (name: string) => clientErrors[name] ?? serverError?.fieldErrors?.[name]?.[0];
   const channelError = errorFor("preferredChannel");
 
-  function onSubmit(event: SubmitEvent<HTMLFormElement>) {
-    const parsed = appointmentRequestSchema.safeParse(
-      appointmentRequestValues(new FormData(event.currentTarget)),
-    );
-    if (parsed.success) {
-      setClientErrors({});
-      return;
-    }
-    event.preventDefault();
-    const errors = issuesToFieldErrors(parsed.error);
-    setClientErrors(errors);
-    focusFirstInvalid(event.currentTarget, errors);
-  }
-
   return (
-    <form action={action} onSubmit={onSubmit} noValidate className="relative space-y-5">
+    <form action={action} {...formProps} className="relative space-y-5">
       <SpamGuard />
       <input type="hidden" name="serviceId" value={serviceId} />
       <input type="hidden" name="startsAt" value={startsAt} />
       {referenceWork && <input type="hidden" name="referenceWork" value={referenceWork} />}
+      {design && <input type="hidden" name="design" value={design} />}
 
       <div className="rounded-lg bg-surface-muted p-4">
         <p className="text-sm font-semibold text-muted-foreground">Özet</p>
