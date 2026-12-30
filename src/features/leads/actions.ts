@@ -11,6 +11,7 @@ import { adminAction, publicAction } from "@/server/action";
 import { diffFields, recordAudit } from "@/server/audit";
 import { send } from "@/server/channels";
 import { db } from "@/server/db/client";
+import { pgErrorCode, UNIQUE_VIOLATION } from "@/server/db/errors";
 import { consentRecords, leads } from "@/server/db/schema";
 import { logger } from "@/server/logger";
 import { hashIp } from "@/server/request";
@@ -24,13 +25,6 @@ import {
   type LeadStatus,
   leadStatusSchema,
 } from "./schemas";
-
-const UNIQUE_VIOLATION = "23505";
-
-function isUniqueViolation(error: unknown): boolean {
-  const cause = (error as { cause?: { code?: string } }).cause;
-  return (error as { code?: string }).code === UNIQUE_VIOLATION || cause?.code === UNIQUE_VIOLATION;
-}
 
 /** Inserts with the next yearly code; a parallel submission that took it makes us retry. */
 async function insertLead(values: Omit<typeof leads.$inferInsert, "code">, now: Date) {
@@ -55,7 +49,7 @@ async function insertLead(values: Omit<typeof leads.$inferInsert, "code">, now: 
         .returning({ id: leads.id, code: leads.code });
       if (row) return row;
     } catch (error) {
-      if (!isUniqueViolation(error)) throw error;
+      if (pgErrorCode(error) !== UNIQUE_VIOLATION) throw error;
     }
   }
   throw new Error("Could not allocate a lead code");

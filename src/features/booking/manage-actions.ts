@@ -21,6 +21,7 @@ import { describeAppointmentTime } from "./domain/messages";
 import { addDays, addMinutes, istanbulDate, istanbulDateTime } from "./domain/time";
 import { getAvailabilityContext } from "./queries";
 import { hashManageToken } from "./server/token";
+import { writeSlot } from "./server/write-slot";
 
 const tokenSchema = z.string().regex(/^[A-Za-z0-9_-]{43}$/);
 
@@ -152,8 +153,8 @@ export const rescheduleByToken = publicAction({
 
     const endsAt = addMinutes(startsAt, appointment.durationMinutes);
     const nextStatus = settings.booking.mode === "request" ? "pending" : appointment.status;
-    try {
-      const [updated] = await db
+    const rows = await writeSlot(() =>
+      db
         .update(appointments)
         .set({
           startsAt,
@@ -169,14 +170,10 @@ export const rescheduleByToken = publicAction({
             inArray(appointments.status, ["pending", "confirmed"]),
           ),
         )
-        .returning({ id: appointments.id });
-      if (!updated) return fail("BR-RND-008");
-    } catch (error) {
-      const code =
-        (error as { code?: string }).code ?? (error as { cause?: { code?: string } }).cause?.code;
-      if (code === "23P01") return fail("BR-RND-003");
-      throw error;
-    }
+        .returning({ id: appointments.id }),
+    );
+    if (!rows) return fail("BR-RND-003");
+    if (rows.length === 0) return fail("BR-RND-008");
     await recordAudit({
       actorId: "customer",
       action: "appointment.reschedule",

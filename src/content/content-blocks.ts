@@ -70,6 +70,6 @@ export const contentBlockDefaults = {
         body: "Alerji ya da hassasiyetinizi uygulamadan önce yüz yüze konuşur, gerekirse uygulamayı erteleriz.",
       },
     ],
-    note: "Hijyen eğitimi belgesi: HE-0000 (örnek numara)",
+    note: "Hijyen eğitimi belgemizi atölyede görebilirsiniz.",
   },
 };

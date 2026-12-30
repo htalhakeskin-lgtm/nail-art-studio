@@ -14,6 +14,7 @@ import { absoluteUrl } from "@/lib/seo";
 import { publicAction } from "@/server/action";
 import { send } from "@/server/channels";
 import { db } from "@/server/db/client";
+import { pgErrorCode, UNIQUE_VIOLATION } from "@/server/db/errors";
 import { appointments, consentRecords, galleryItems, services } from "@/server/db/schema";
 import { logger } from "@/server/logger";
 import { consumeRateLimit } from "@/server/rate-limit";
@@ -31,14 +32,7 @@ import {
   appointmentRequestValues,
 } from "./request-schema";
 import { createManageToken } from "./server/token";
-
-const EXCLUSION_VIOLATION = "23P01";
-const UNIQUE_VIOLATION = "23505";
-
-function pgCode(error: unknown): string | undefined {
-  const own = (error as { code?: string }).code;
-  return own ?? (error as { cause?: { code?: string } }).cause?.code;
-}
+import { writeSlot } from "./server/write-slot";
 
 /**
  * Up to two free starts near the requested one, for "Bu saat az önce doldu" (UC-01). Not
@@ -124,33 +118,36 @@ export const requestAppointment = publicAction({
     let created: { id: string; code: string } | undefined;
     for (let attempt = 0; attempt < 5 && !created; attempt += 1) {
       try {
-        [created] = await db
-          .insert(appointments)
-          .values({
-            code: generateAppointmentCode((size) => randomBytes(size)),
-            staffId: expert.id,
-            serviceId: service.id,
-            startsAt,
-            endsAt,
-            blockedUntil,
-            status: confirmed ? "confirmed" : "pending",
-            confirmedAt: confirmed ? ctx.now : null,
-            customerName: input.name,
-            customerPhone: input.phone,
-            customerEmail: input.email ?? null,
-            note: input.note || null,
-            preferredChannel: input.preferredChannel,
-            referenceGalleryItemId: work?.id ?? null,
-            source: "online",
-            manageTokenHash: manage.hash,
-            // P-09: the link works until 30 days after the appointment.
-            manageTokenExpiresAt: addMinutes(endsAt, MANAGE_LINK_DAYS_AFTER * 24 * 60),
-          })
-          .returning({ id: appointments.id, code: appointments.code });
+        const rows = await writeSlot(() =>
+          db
+            .insert(appointments)
+            .values({
+              code: generateAppointmentCode((size) => randomBytes(size)),
+              staffId: expert.id,
+              serviceId: service.id,
+              startsAt,
+              endsAt,
+              blockedUntil,
+              status: confirmed ? "confirmed" : "pending",
+              confirmedAt: confirmed ? ctx.now : null,
+              customerName: input.name,
+              customerPhone: input.phone,
+              customerEmail: input.email ?? null,
+              note: input.note || null,
+              preferredChannel: input.preferredChannel,
+              referenceGalleryItemId: work?.id ?? null,
+              source: "online",
+              manageTokenHash: manage.hash,
+              // P-09: the link works until 30 days after the appointment.
+              manageTokenExpiresAt: addMinutes(endsAt, MANAGE_LINK_DAYS_AFTER * 24 * 60),
+            })
+            .returning({ id: appointments.id, code: appointments.code }),
+        );
+        if (!rows) return fail("BR-RND-003");
+        [created] = rows;
       } catch (error) {
-        const code = pgCode(error);
-        if (code === EXCLUSION_VIOLATION) return fail("BR-RND-003");
-        if (code !== UNIQUE_VIOLATION) throw error;
+        // The random code is taken: draw another one.
+        if (pgErrorCode(error) !== UNIQUE_VIOLATION) throw error;
       }
     }
     if (!created) return fail("unexpected");

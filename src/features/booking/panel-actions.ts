@@ -16,6 +16,7 @@ import { adminAction } from "@/server/action";
 import { recordAudit } from "@/server/audit";
 import { send } from "@/server/channels";
 import { db } from "@/server/db/client";
+import { pgErrorCode, UNIQUE_VIOLATION } from "@/server/db/errors";
 import { appointments, services } from "@/server/db/schema";
 import { logger } from "@/server/logger";
 
@@ -28,6 +29,7 @@ import { addDays, addMinutes, istanbulDate, istanbulDateTime } from "./domain/ti
 import { getAvailabilityContext, getBookableStaff } from "./queries";
 import { appointmentRequestSchema } from "./request-schema";
 import { createManageToken } from "./server/token";
+import { writeSlot } from "./server/write-slot";
 
 const statusChangeSchema = z.object({
   id: z.uuid(),
@@ -146,31 +148,33 @@ export const createManualAppointment = adminAction({
     let created: { id: string } | undefined;
     for (let attempt = 0; attempt < 5 && !created; attempt += 1) {
       try {
-        [created] = await db
-          .insert(appointments)
-          .values({
-            code: generateAppointmentCode((size) => randomBytes(size)),
-            staffId: expert.id,
-            serviceId: service.id,
-            startsAt,
-            endsAt,
-            blockedUntil: addMinutes(endsAt, settings.booking.bufferMinutes),
-            status: "confirmed",
-            confirmedAt: ctx.now,
-            customerName: input.name,
-            customerPhone: input.phone,
-            customerEmail: input.email ?? null,
-            note: input.note || null,
-            source: "admin",
-            manageTokenHash: manage.hash,
-            manageTokenExpiresAt: addMinutes(endsAt, MANAGE_LINK_DAYS_AFTER * 24 * 60),
-          })
-          .returning({ id: appointments.id });
+        const rows = await writeSlot(() =>
+          db
+            .insert(appointments)
+            .values({
+              code: generateAppointmentCode((size) => randomBytes(size)),
+              staffId: expert.id,
+              serviceId: service.id,
+              startsAt,
+              endsAt,
+              blockedUntil: addMinutes(endsAt, settings.booking.bufferMinutes),
+              status: "confirmed",
+              confirmedAt: ctx.now,
+              customerName: input.name,
+              customerPhone: input.phone,
+              customerEmail: input.email ?? null,
+              note: input.note || null,
+              source: "admin",
+              manageTokenHash: manage.hash,
+              manageTokenExpiresAt: addMinutes(endsAt, MANAGE_LINK_DAYS_AFTER * 24 * 60),
+            })
+            .returning({ id: appointments.id }),
+        );
+        if (!rows) return fail("BR-RND-003");
+        [created] = rows;
       } catch (error) {
-        const code =
-          (error as { code?: string }).code ?? (error as { cause?: { code?: string } }).cause?.code;
-        if (code === "23P01") return fail("BR-RND-003");
-        if (code !== "23505") throw error;
+        // The random code is taken: draw another one.
+        if (pgErrorCode(error) !== UNIQUE_VIOLATION) throw error;
       }
     }
     if (!created) return fail("unexpected");
