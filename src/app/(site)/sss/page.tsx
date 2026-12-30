@@ -1,7 +1,7 @@
 import { MessageCircle } from "lucide-react";
 import type { Metadata } from "next";
 
-import { Breadcrumbs } from "@/components/common/breadcrumbs";
+import { PageHeader } from "@/components/common/page-header";
 import { JsonLd } from "@/components/common/safe-html";
 import { Button } from "@/components/ui/button";
 import { FaqList, getVisibleFaqGroups } from "@/features/faq";
@@ -22,18 +22,19 @@ export default async function FaqPage() {
   const questions = groups.flatMap((group) => group.items);
 
   return (
-    <article className="container-page section-y">
-      <div className="mx-auto max-w-3xl">
-        <Breadcrumbs items={[{ label: "SSS", href: "/sss" }]} />
-        <h1 className="mt-8 text-4xl font-medium tracking-tight md:text-5xl">
-          Sık sorulan sorular
-        </h1>
-        <p className="mt-4 max-w-prose text-lg text-muted-foreground">
-          Randevu, uygulamalar, bakım ve hijyen hakkında en çok sorulanlar. Cevabını bulamadığınız
-          soruyu WhatsApp&apos;tan sorabilirsiniz.
-        </p>
-
-        <div className="mt-12">
+    <article>
+      <PageHeader
+        title="Sık sorulan sorular"
+        crumbs={[{ label: "SSS", href: "/sss" }]}
+        lead={
+          <p>
+            Randevu, uygulamalar, bakım ve hijyen hakkında en çok sorulanlar. Cevabını bulamadığınız
+            soruyu WhatsApp&apos;tan sorabilirsiniz.
+          </p>
+        }
+      />
+      <div className="container-page pb-(--section-y)">
+        <div>
           {questions.length === 0 ? (
             <p className="rounded-xl border border-dashed bg-surface p-8 text-center">
               Sorular şu an yüklenemedi. Sorunuzu WhatsApp&apos;tan iletebilirsiniz.
@@ -43,17 +44,14 @@ export default async function FaqPage() {
           )}
         </div>
 
-        <section
-          aria-labelledby="sss-iletisim"
-          className="mt-16 rounded-2xl bg-surface-muted p-6 md:p-8"
-        >
-          <h2 id="sss-iletisim" className="text-2xl font-medium">
+        <section aria-labelledby="sss-iletisim" className="mt-16 rounded-md p-7 on-ink md:p-12">
+          <h2 id="sss-iletisim" className="text-2xl font-bold">
             Sorunuz listede yok mu?
           </h2>
           <p className="mt-2 text-muted-foreground">
             Aklınızdaki tasarımın fotoğrafını da ekleyerek yazabilirsiniz.
           </p>
-          <Button asChild size="lg" className="mt-6">
+          <Button asChild size="lg" variant="contrast" className="mt-6">
             <a href={whatsappHref(settings, "[Demo site] Merhaba, bir sorum var: ")}>
               <MessageCircle aria-hidden="true" />
               WhatsApp&apos;tan sorun

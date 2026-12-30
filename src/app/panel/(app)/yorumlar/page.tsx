@@ -14,7 +14,7 @@ export default async function TestimonialsPage({ searchParams }: PageProps<"/pan
   return (
     <>
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <h1 className="text-3xl font-medium">Yorumlar</h1>
+        <h1 className="text-3xl font-bold">Yorumlar</h1>
         <Button asChild size="sm">
           <Link href="/panel/yorumlar/yeni">
             <Plus aria-hidden="true" />

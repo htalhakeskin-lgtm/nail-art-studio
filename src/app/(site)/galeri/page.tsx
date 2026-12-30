@@ -1,12 +1,10 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
 
-import { Breadcrumbs } from "@/components/common/breadcrumbs";
-import { PastelBlobs } from "@/components/common/pastel-blobs";
+import { PageHeader } from "@/components/common/page-header";
 import { GALLERY_PAGE_SIZE } from "@/config/gallery";
 import { GalleryGrid, listPublishedGalleryItems, toCardData } from "@/features/gallery";
 import { GalleryBrowser } from "@/features/gallery/client";
-import { env } from "@/lib/env";
 import { pageMetadata } from "@/lib/seo";
 
 // Filtered views (?stil=…) share this canonical URL, so they never compete in search (09-seo §3).
@@ -27,26 +25,20 @@ export default async function GalleryPage() {
 
   return (
     <>
-      <section className="relative isolate overflow-hidden">
-        <PastelBlobs className="opacity-70" />
-        <div className="container-page pt-8 pb-10 md:pt-12">
-          <Breadcrumbs items={[{ label: "Galeri", href: "/galeri" }]} />
-          <h1 className="mt-8 text-4xl font-medium tracking-tight md:text-6xl">Galeri</h1>
-          <p className="mt-4 max-w-prose text-lg text-muted-foreground">
-            Sadeden rengârenge, uygulanan işlerden bir seçki. Stile, renge ya da uzunluğa göre
-            süzün; beğendiğiniz eserin sayfasından tasarımı doğrudan isteyebilirsiniz.
+      <PageHeader
+        title="Galeri"
+        crumbs={[{ label: "Galeri", href: "/galeri" }]}
+        lead={
+          <p>
+            Tek renkten el boyamasına bir seçki. Stile, renge ya da uzunluğa göre süzün;
+            beğendiğiniz eserin sayfasından tasarımı doğrudan isteyin.
           </p>
-          {env.DEMO_MODE && (
-            <p className="mt-3 text-sm text-muted-foreground">
-              Görseller temsilîdir; kaynakları her eserin sayfasında yazar.
-            </p>
-          )}
-        </div>
-      </section>
+        }
+      />
 
       <div className="container-page pb-(--section-y)">
         {items.length === 0 ? (
-          <p className="rounded-[1.5rem] border border-dashed bg-surface p-8 text-center">
+          <p className="rounded-lg border border-dashed bg-surface p-8 text-center">
             Galeri şu an yüklenemedi. İşleri Instagram hesabımızdan da görebilirsiniz.
           </p>
         ) : (

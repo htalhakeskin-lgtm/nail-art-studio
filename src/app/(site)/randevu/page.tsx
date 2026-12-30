@@ -3,8 +3,7 @@ import type { Metadata, Route } from "next";
 import Image from "next/image";
 import Link from "next/link";
 
-import { Breadcrumbs } from "@/components/common/breadcrumbs";
-import { PastelBlobs } from "@/components/common/pastel-blobs";
+import { PageHeader } from "@/components/common/page-header";
 import { Button } from "@/components/ui/button";
 import {
   addDays,
@@ -97,24 +96,23 @@ export default async function BookingPage({ searchParams }: PageProps<"/randevu"
 
   return (
     <>
-      <section className="relative isolate overflow-hidden">
-        <PastelBlobs className="opacity-70" />
-        <div className="container-page pt-8 pb-8 md:pt-12">
-          <Breadcrumbs items={[{ label: "Randevu", href: "/randevu" }]} />
-          <h1 className="mt-8 text-4xl font-medium tracking-tight md:text-6xl">Online randevu</h1>
-          <p className="mt-4 max-w-prose text-lg text-muted-foreground">
+      <PageHeader
+        title="Online randevu"
+        crumbs={[{ label: "Randevu", href: "/randevu" }]}
+        lead={
+          <p>
             {settings.booking.mode === "request"
               ? "Hizmeti, günü ve saati seçin; talebinizi aldığımızda onaylayıp WhatsApp'tan haber veririz."
               : "Hizmeti, günü ve saati seçin; boş saat seçtiğinizde randevunuz hemen kesinleşir."}
           </p>
-        </div>
-      </section>
+        }
+      />
 
-      <div className="container-page max-w-4xl space-y-10 pb-(--section-y)">
+      <div className="container-page space-y-12 pb-(--section-y)">
         {work && (
           <aside
             aria-label="Referans tasarım"
-            className="flex items-center gap-4 rounded-[1.5rem] bg-surface p-3 shadow-glow"
+            className="flex items-center gap-4 rounded-lg border bg-surface p-3"
           >
             <Image
               src={work.imagePath}
@@ -122,7 +120,7 @@ export default async function BookingPage({ searchParams }: PageProps<"/randevu"
               height={work.imageHeight}
               alt=""
               sizes="5rem"
-              className="h-24 w-20 shrink-0 rounded-[1rem] object-cover"
+              className="h-24 w-20 shrink-0 rounded-lg object-cover"
             />
             <div className="min-w-0">
               <p className="text-sm font-semibold text-brand tabular-nums">
@@ -141,11 +139,11 @@ export default async function BookingPage({ searchParams }: PageProps<"/randevu"
 
         {/* 1 · Service */}
         <section aria-labelledby="adim-hizmet">
-          <h2 id="adim-hizmet" className="text-2xl font-medium md:text-3xl">
+          <h2 id="adim-hizmet" className="text-2xl font-bold md:text-3xl">
             1. Hizmet
           </h2>
           {service ? (
-            <div className="mt-4 flex flex-wrap items-center justify-between gap-3 rounded-[1.25rem] bg-surface-muted p-4">
+            <div className="mt-4 flex flex-wrap items-center justify-between gap-3 rounded-lg bg-surface-muted p-4">
               <p>
                 <span className="inline-flex items-center gap-2 font-semibold">
                   <Check aria-hidden="true" className="size-4 text-success" />
@@ -163,7 +161,7 @@ export default async function BookingPage({ searchParams }: PageProps<"/randevu"
           ) : (
             <div className="mt-4 space-y-6">
               {bookable.length === 0 && (
-                <p className="rounded-[1.5rem] border border-dashed bg-surface p-6 text-center">
+                <p className="rounded-lg border border-dashed bg-surface p-6 text-center">
                   Online randevu şu an kapalı. WhatsApp&apos;tan yazabilirsiniz.
                 </p>
               )}
@@ -180,7 +178,7 @@ export default async function BookingPage({ searchParams }: PageProps<"/randevu"
                         <li key={item.id}>
                           <Link
                             href={href({ ...base, hizmet: item.slug }, "adim-gun")}
-                            className="flex min-h-14 items-center justify-between gap-3 rounded-[1.25rem] border bg-surface px-4 py-3 hover:bg-surface-muted"
+                            className="flex min-h-14 items-center justify-between gap-3 rounded-lg border bg-surface px-4 py-3 hover:bg-surface-muted"
                           >
                             <span className="font-semibold break-words">{item.name}</span>
                             <span className="shrink-0 text-sm text-muted-foreground">
@@ -210,11 +208,11 @@ export default async function BookingPage({ searchParams }: PageProps<"/randevu"
         {/* 2 · Day */}
         {service && (
           <section aria-labelledby="adim-gun" className="scroll-mt-24">
-            <h2 id="adim-gun" className="text-2xl font-medium md:text-3xl">
+            <h2 id="adim-gun" className="text-2xl font-bold md:text-3xl">
               2. Gün
             </h2>
             {days.every((day) => day.slots === 0) ? (
-              <div className="mt-4 rounded-[1.5rem] border border-dashed bg-surface p-6 text-center">
+              <div className="mt-4 rounded-lg border border-dashed bg-surface p-6 text-center">
                 <p className="font-semibold">Önümüzdeki günlerde bu hizmet için boş saat yok.</p>
                 <Button asChild className="mt-4">
                   <a
@@ -242,7 +240,7 @@ export default async function BookingPage({ searchParams }: PageProps<"/randevu"
         {/* 3 · Time */}
         {service && chosenDate && (
           <section aria-labelledby="adim-saat" className="scroll-mt-24">
-            <h2 id="adim-saat" className="text-2xl font-medium md:text-3xl">
+            <h2 id="adim-saat" className="text-2xl font-bold md:text-3xl">
               3. Saat
             </h2>
             <p className="mt-1 text-sm text-muted-foreground">
@@ -269,9 +267,9 @@ export default async function BookingPage({ searchParams }: PageProps<"/randevu"
         {service && chosenSlot && (
           <section
             aria-labelledby="adim-bilgi"
-            className="scroll-mt-24 rounded-[1.75rem] bg-surface p-5 shadow-glow md:p-8"
+            className="scroll-mt-24 rounded-lg border bg-surface p-5 md:p-8"
           >
-            <h2 id="adim-bilgi" className="text-2xl font-medium md:text-3xl">
+            <h2 id="adim-bilgi" className="text-2xl font-bold md:text-3xl">
               4. Bilgileriniz
             </h2>
             <div className="mt-5">

@@ -1,6 +1,6 @@
 # Güvenlik
 
-> **Durum:** v1.0 · **Son güncelleme:** 2026-10-16
+> **Durum:** v1.3 · **Son güncelleme:** 2026-12-23
 > **Kararlar:** [Bölüm 13](#13-kararlar)
 
 ## 1. Bu belge ne işe yarar
@@ -53,6 +53,9 @@ Kimlik doğrulama, yetki, girdi / çıktı güvenliği, güvenlik başlıkları,
 - `adminAction({ permission: "appointments.confirm" })` izni denetler; sayfalar `requirePermission()` ile korunur; menü öğeleri izne göre gizlenir (yalnızca kolaylık).
 - **Sahiplik:** üye verisi sorgusu her zaman `where user_id = session.userId` içerir; kimlik URL'den gelse bile. Personel yalnızca kendi kayıtlarını görüyorsa (ör. kendi randevuları) aynı kural.
 - Herkese açık kod ile erişilen kayıtlar (randevu yönetim bağlantısı, sipariş takibi) tahmin edilemez belirteç kullanır (en az 128 bit), sıralı numara değil.
+- **Oluşturma sonrası belirteç URL parçasında taşınır** (`/randevu/onay#y=…`). Tarayıcı parçayı sunucuya, loga ve `Referer`'a göndermez; istemci bileşeni `useSyncExternalStore` ile okur. Sorgu dizesindeki belirteç ise erişim loguna ve analitiğe düşer.
+- **Telefonla tanıma kayıt sızdırmaz.** Bir numaranın kayıtlı olup olmadığı doğrulamadan (SMS kodu ya da hatırlanan doğrulama çerezi) önce hiçbir yanıtla belli olmaz: "adınızı yazın" gibi kayıtlı müşteriye özgü davranış, kod doğrulandıktan sonra devreye girer. Aksi hâlde form, numara listesi çıkaran bir sorgu aracına döner.
+- **Ekran kilidi istemcide değil sunucudadır.** Ortak cihaz için PIN kilidi gibi bir koruma izinden türer; sayfa (`requirePermission`), eylem sarmalayıcısı ve dışa aktarma yolu aynı denetimi yapar. İstemcideki örtü yalnızca görünümdür. Her kilidin kilit dışında kalan, hesap şifresi isteyen ve deneme sayacı taşıyan bir kurtarma yolu olur ([13 §9a](13-yonetim-paneli.md#9a-paylaşılan-cihaz-roller-ve-canlı-ekranlar)).
 - Testler: her korumalı eylem için "yetkisiz rol reddedilir" ve "başkasının kaydı reddedilir" senaryoları ([14 §4](14-test.md#4-hangi-değişiklik-hangi-testi-ister)).
 
 ## 6. Girdi ve çıktı
@@ -68,6 +71,7 @@ Kimlik doğrulama, yetki, girdi / çıktı güvenliği, güvenlik başlıkları,
 
 - Sunucu eylemleri Next.js'in köken denetimiyle korunur; `serverActions.allowedOrigins` yalnızca gerçekten gerekiyorsa genişletilir.
 - Durum değiştiren route handler (`POST`, `PUT`, `DELETE`) `Origin` başlığını denetler; webhook'lar imzayla korunur.
+- Aynı-site denetimi isteğin kendi `Host` başlığıyla karşılaştırılır, yapılandırılmış site adresiyle (`NEXT_PUBLIC_SITE_URL`) değil. Yapılandırılmış adrese bağlı denetim yerel üretim derlemesinde (başka port) ve her önizleme yayınında bütün istekleri sessizce düşürür (Mehmet Elmas'ta e2e yakaladı).
 - Girişten sonraki dönüş adresi yalnızca **göreli yol** olabilir (`/panel/...`); tam URL kabul edilmez (açık yönlendirme).
 
 ## 8. Güvenlik başlıkları
@@ -89,6 +93,10 @@ Kimlik doğrulama, yetki, girdi / çıktı güvenliği, güvenlik başlıkları,
 - **Panel ve hesap (zaten dinamik):** `proxy.ts` her istekte nonce üretir; `script-src 'self' 'nonce-…' 'strict-dynamic'`, `'unsafe-inline'` yok.
 - Yeni üçüncü taraf eklenince CSP izin listesi aynı PR'da güncellenir; önce `Content-Security-Policy-Report-Only` ile denenir.
 
+**Belirteçli ve imzalı sayfalar:** adreste belirteç ya da imza taşıyan her yol (takip, randevu yönetimi, e-postadaki çıkış / onay bağlantısı, davet ve parola bağlantısı) `next.config` başlıklarında `Referrer-Policy: no-referrer` alır; sayfanın meta etiketi tek başına yetmez. Ayrıntı ve robots kuralı [09 §3](09-seo.md#3-teknik-seo).
+
+**Test:** başlıklar `tests/e2e/headers.spec.ts` ile denetlenir ([iskelet](../iskelet/tests/e2e/headers.spec.ts)): herkese açık sayfada HSTS, `nosniff`, `X-Frame-Options`, `Referrer-Policy`, `Permissions-Policy`, `eval`'sız CSP ve `X-Powered-By` yokluğu; panelde istek başına değişen nonce, `strict-dynamic` ve `X-Robots-Tag`; belirteçli yollarda `no-referrer`; demo'da `noindex`. Levha'da başlıklar yapılandırılmıştı ama test yoktu; Faz 5'te yazılınca iki belirteçli yolda başlığın eksik olduğu görüldü (D-046, D-050).
+
 ## 9. Hız sınırı ve kötüye kullanım
 
 Varsayılanlar `src/config/limits.ts`'te (P- numaralarıyla); `action_rate_limits` tablosunda sabit pencere sayacı (giriş denemeleri Better Auth'un kendi sınırlayıcısında):
@@ -102,9 +110,12 @@ Varsayılanlar `src/config/limits.ts`'te (P- numaralarıyla); `action_rate_limit
 | Arama, filtre (herkese açık) | 60 / dk | IP |
 | Dosya yükleme (panel) | 30 / 10 dk | Kullanıcı |
 
+Giriş sınırı **başarısız** denemeleri sayar: kendi sayacını tutan giriş eylemi, başarılı girişten sonra hakkı geri verir (`refundRateLimit`). Yoksa ortak demo hesabıyla art arda giren kişi kendini kilitler (D-094).
+
 - Her herkese açık formda honeypot alanı ve "gönderim süresi" denetimi (1,5 saniyeden hızlı dolan form şüpheli). Bot trafiği görülürse Cloudflare Turnstile eklenir (CSP ve çerez politikası güncellenir).
 - Formdan tetiklenen e-posta / SMS yalnızca kayıtlı alıcıya ya da doğrulanmış adrese gider; formla rastgele adrese mesaj attırılamaz.
-- IP, Vercel'in güvenilir başlığından alınır; kullanıcı kontrolündeki `X-Forwarded-For` ilk değeri körlemesine kullanılmaz.
+- IP, Vercel'in güvenilir başlığından alınır; kullanıcı kontrolündeki `X-Forwarded-For` ilk değeri körlemesine kullanılmaz. VPS varyantında başlığı Caddy kendisi yazar (gelen başlığa güvenmez); uygulama ilk değeri istemci sayar. Uygulama portu dışarıya açık değildir ([16 §6.1](16-ortamlar-ve-yayin.md#61-vps-varyantı-docker--caddy)).
+- Kişisel veri tutmayan uygulamada (ör. yalnızca işletme içi kayıt) IP ve tarayıcı kimliği hiç saklanmaz. Better Auth oturumunun `ip_address` / `user_agent` alanları boş bırakılır; ters vekil erişim logu tutmaz, hata logundan bu alanlar atılır. Bir tarama betiği veri dökümünde IP / tarayıcı kimliği arar.
 
 ## 10. Gizli bilgiler
 
@@ -123,6 +134,7 @@ Varsayılanlar `src/config/limits.ts`'te (P- numaralarıyla); `action_rate_limit
 ## 12. Yedek ve geri dönüş
 
 - Neon'un zamana göre geri yükleme penceresi plana göre değişir; canlı S3+ projede ek olarak günlük `pg_dump` yedeği ayrı bir depoya şifreli alınır ve ayda bir geri yükleme denenir.
+- VPS varyantında yedek tek güvencedir: gecelik şifreli arşiv (`age`, gizli anahtar sunucu dışında), sunucu dışı kopya, gelmezse uyarı, aylık prova. Prova, kaybolmaması gereken kayıtların sayı ve tutar toplamlarını karşılaştırır. Betikler [iskelet/deploy-vps/backup](../iskelet/deploy-vps/backup/)'ta.
 - Yüklenen dosyalar için depolama sağlayıcısının sürümleme / yaşam döngüsü ayarı açık.
 - Geri yükleme adımları `docs/` altında yazılı (runbook) ve teslim belgesinde.
 
@@ -135,9 +147,15 @@ Varsayılanlar `src/config/limits.ts`'te (P- numaralarıyla); `action_rate_limit
 | GV-03 | CSP | Herkese açık sayfada nonce'suz, panelde nonce'lu | Nonce tüm sayfaları dinamik render'a zorlar; vitrin sayfalarının hızı ile panelin sıkı korunması dengelendi. |
 | GV-04 | Hız sınırı deposu | PostgreSQL | Ek servis yok; trafik büyürse Redis. |
 | GV-05 | Kilitleme | Kalıcı kilit yok, artan bekleme | Kalıcı kilit saldırgana hesabı kilitleme aracı verir. |
+| GV-06 | Başlık testi | İskelette `headers.spec.ts` | Yapılandırılmış ama denetlenmeyen başlık sessizce eksik kalır (Levha D-046). |
+| GV-07 | Ekran kilidi | Sunucuda, izinden türeyen; kilit dışında şifreli ve sayaçlı kurtarma | Golden'da unutulan PIN, değiştirileceği sayfayı da kilitliyordu (D-062). |
 
 ## 14. Değişiklik kaydı
 
 | Tarih | Sürüm | Değişiklik |
 |---|---|---|
 | 2026-10-16 | v1.0 | İlk sürüm. |
+| 2026-10-30 | v1.1 | Belirteçli sayfalarda `no-referrer` başlığı; `headers.spec.ts` (GV-06). |
+| 2026-12-23 | v1.2 | Sunucudaki ekran kilidi ve kurtarma yolu (GV-07); VPS'te IP başlığı, IP tutmayan uygulama, VPS yedeği. |
+| 2026-12-23 | v1.3 | Mehmet Elmas: oluşturma sonrası belirteç URL parçasında; telefonla tanıma doğrulamadan önce kayıt sızdırmaz; aynı-site denetimi `Host` ile. |
+| 2026-12-30 | v1.4 | Giriş sınırı yalnızca başarısız denemeleri sayar (D-094). |

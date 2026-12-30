@@ -79,7 +79,7 @@ export function AppointmentForm({
       <input type="hidden" name="startsAt" value={startsAt} />
       {referenceWork && <input type="hidden" name="referenceWork" value={referenceWork} />}
 
-      <div className="rounded-[1.25rem] bg-surface-muted p-4">
+      <div className="rounded-lg bg-surface-muted p-4">
         <p className="text-sm font-semibold text-muted-foreground">Özet</p>
         <p className="mt-1 font-display text-xl">{serviceName}</p>
         <p className="font-semibold tabular-nums">{describe(startsAt)}</p>
@@ -157,7 +157,7 @@ export function AppointmentForm({
             <label
               key={channel}
               className={cn(
-                "inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-full border bg-surface px-4 text-sm font-semibold has-checked:border-transparent has-checked:bg-primary has-checked:text-primary-foreground has-focus-visible:outline-2 has-focus-visible:outline-ring",
+                "inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-md border bg-surface px-4 text-sm font-semibold has-checked:border-transparent has-checked:bg-primary has-checked:text-primary-foreground has-focus-visible:outline-2 has-focus-visible:outline-ring",
                 channelError && "border-danger",
               )}
             >

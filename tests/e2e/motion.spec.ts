@@ -1,49 +1,53 @@
-import { expect, test } from "@playwright/test";
+import { expect, type Page, test } from "@playwright/test";
 
-/** D-12: motion is transform / opacity only and disappears with reduced motion (K-43). */
+/**
+ * The site's own motion (plan §11.7, K-45). The shared layer (press, rings, calm mode, no-JS) is
+ * covered by interaction.spec.ts.
+ */
 
-// Runs in the browser: no closures.
-const animationsOf = (node: Element) =>
-  node.getAnimations({ subtree: false }).map((animation) => {
-    const effect = animation.effect as KeyframeEffect | null;
-    const properties = (effect?.getKeyframes() ?? []).flatMap((frame) =>
-      Object.keys(frame).filter(
-        (key) => !["offset", "easing", "composite", "computedOffset"].includes(key),
-      ),
-    );
-    return { name: (animation as CSSAnimation).animationName, properties };
-  });
+const opacity = (page: Page, selector: string) =>
+  page
+    .locator(selector)
+    .first()
+    .evaluate((node) => getComputedStyle(node).opacity);
 
 test.describe("with motion", () => {
   test.use({ reducedMotion: "no-preference" });
 
-  test("hero tiles rise in and sections reveal on scroll, ending fully visible", async ({
-    page,
-  }) => {
+  test("sections wait until they are seen and end fully visible", async ({ page }) => {
     await page.goto("/");
-    const tiles = page.locator(".rise-in");
-    expect(await tiles.count()).toBeGreaterThan(0);
-    const heroAnimations = await tiles.first().evaluate(animationsOf);
-    expect(heroAnimations[0]?.name).toBe("rise-in");
-    for (const animation of heroAnimations) {
-      expect(animation.properties.every((key) => ["opacity", "translate"].includes(key))).toBe(
-        true,
-      );
-    }
+    await expect(page.locator("html")).toHaveAttribute("data-motion", "full");
+    const list = 'section[aria-labelledby="hizmetler-ozet"] [data-stagger] > li';
+    expect(await opacity(page, list)).toBe("0");
+    await page.locator(list).first().scrollIntoViewIfNeeded();
+    await page.mouse.wheel(0, 300);
+    await expect.poll(() => opacity(page, list)).toBe("1");
+  });
 
-    const services = page.getByRole("region", { name: "Hizmetler" });
-    await services.scrollIntoViewIfNeeded();
-    await page.mouse.wheel(0, 600);
-    await expect.poll(() => services.evaluate((node) => getComputedStyle(node).opacity)).toBe("1");
+  test("the nail is painted step by step while the process scrolls past", async ({ page }) => {
+    await page.goto("/");
+    const scene = page.locator(".scene");
+    await expect(scene).toHaveAttribute("data-step", "0");
+    for (const [index, step] of (await page.locator("[data-scene-step]").all()).entries()) {
+      await step.evaluate((node) => {
+        node.scrollIntoView({ block: "center", behavior: "instant" });
+      });
+      await expect(scene).toHaveAttribute("data-step", String(index));
+    }
   });
 });
 
-test("reduced motion: nothing animates on the home page", async ({ page }) => {
+test("reduced motion: nothing keeps moving, everything is visible", async ({ page }) => {
   await page.goto("/");
+  await expect(page.locator("html")).toHaveAttribute("data-motion", "calm");
   await page.mouse.wheel(0, 1500);
-  const running = await page.evaluate(
-    () => document.getAnimations().filter((animation) => animation.playState === "running").length,
-  );
-  expect(running).toBe(0);
+  await expect
+    .poll(() =>
+      page.evaluate(
+        () =>
+          document.getAnimations().filter((animation) => animation.playState === "running").length,
+      ),
+    )
+    .toBe(0);
   await expect(page.getByRole("region", { name: "Hizmetler" })).toHaveCSS("opacity", "1");
 });

@@ -68,7 +68,7 @@ export function StepsForm({
       </FormField>
 
       <fieldset className="space-y-4">
-        <legend className="font-display text-xl font-medium">Adımlar</legend>
+        <legend className="font-display text-xl font-semibold">Adımlar</legend>
         {errorFor("steps") && (
           <p className="text-sm font-semibold text-danger">{errorFor("steps")}</p>
         )}

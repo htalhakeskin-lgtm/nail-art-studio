@@ -38,11 +38,16 @@ let serviceId = "";
 let staffId = "";
 let ipCounter = 0;
 
-/** A weekday (Tue–Sat) `days` ahead at the given Istanbul time. */
-function openDay(days: number, clock: string): Date {
-  let date = addDays(istanbulDate(new Date()), days);
-  while (["1", "7"].includes(String(new Date(`${date}T12:00:00Z`).getUTCDay() || 7))) {
+/**
+ * The `count`-th open day (Tue–Sat) from tomorrow at the given Istanbul time. Counting open days
+ * keeps two different counts on two different dates, whatever weekday the suite runs on.
+ */
+function openDay(count: number, clock: string): Date {
+  let date = istanbulDate(new Date());
+  for (let found = 0; found < count;) {
     date = addDays(date, 1);
+    const weekday = new Date(`${date}T12:00:00Z`).getUTCDay();
+    if (weekday >= 2) found += 1;
   }
   return istanbulDateTime(date, clock);
 }

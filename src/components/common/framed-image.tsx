@@ -8,45 +8,36 @@ type FramedImageProps = {
   /** Rendered width hint for the srcset (06-arayuz §10, 12-performans). */
   sizes: string;
   className?: string;
-  /** "arch": rounded top like a nail tip (hero, gallery); "soft": evenly rounded corners. */
-  shape?: "soft" | "arch";
-  /** Above the fold: load immediately; `lcp` also raises fetch priority (Next 16: no `priority`). */
-  eager?: boolean;
+  imageClassName?: string;
+  /** Above the fold: load immediately with a high fetch priority (Next 16: no `priority`). */
   lcp?: boolean;
 };
 
-const shapes = {
-  soft: { frame: "rounded-[1.75rem]", image: "rounded-[1.25rem]" },
-  arch: {
-    frame: "rounded-t-[999px] rounded-b-[1.75rem]",
-    image: "rounded-t-[999px] rounded-b-[1.25rem]",
-  },
-} as const;
-
 /**
- * Works are shown like polaroids on a pastel wall (plan §11, K-28): white rim, rounded or
- * nail-tip corners, a soft pink shadow, and the image's own aspect ratio from width / height
- * so nothing shifts while it loads.
+ * A photo on the wall (K-45): no frame, small even corners. Below the first screen it is brushed
+ * in from the left, the site's own gesture; the first picture of a page never waits (LCP).
  */
 export function FramedImage({
   image,
   sizes,
   className,
-  shape = "soft",
-  eager = false,
+  imageClassName,
   lcp = false,
 }: FramedImageProps) {
   return (
-    <div className={cn("bg-surface p-2 shadow-glow", shapes[shape].frame, className)}>
+    <div
+      className={cn("overflow-hidden rounded-md bg-surface-muted", className)}
+      {...(!lcp && { "data-reveal": "wipe" })}
+    >
       <Image
         src={image.src}
         width={image.width}
         height={image.height}
         alt={image.alt}
         sizes={sizes}
-        loading={eager || lcp ? "eager" : "lazy"}
+        loading={lcp ? "eager" : "lazy"}
         fetchPriority={lcp ? "high" : undefined}
-        className={cn("h-auto w-full", shapes[shape].image)}
+        className={cn("h-auto w-full", imageClassName)}
       />
     </div>
   );

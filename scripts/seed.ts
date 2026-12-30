@@ -35,7 +35,7 @@ async function main() {
   const { seedServices } = await import("@/content/services");
   const { seedTestimonials } = await import("@/content/testimonials");
   const { demoImages } = await import("@/content/demo-images");
-  const { and, count, eq } = await import("drizzle-orm");
+  const { and, count, eq, sql } = await import("drizzle-orm");
   const { newId } = await import("@/server/db/columns");
   const { siteDefaults } = await import("@/config/site-defaults");
   const { hashPassword } = await import("better-auth/crypto");
@@ -132,13 +132,20 @@ async function main() {
     }
   }
 
+  /**
+   * Demo rows follow the current release (K-45): missing ones are added, and a row is refreshed
+   * only while nobody has touched it (updated_at still equals created_at, which the refresh keeps
+   * that way). Outside the demo a filled table is left alone.
+   */
+  const mayFill = (rows: number) => rows === 0 || env.DEMO_MODE;
+
   async function seedGallery() {
-    // Only into an empty table, row by row so work numbers follow the listed order (BR-GLR-004).
     const [existing] = await db.select({ value: count() }).from(galleryItems);
-    if ((existing?.value ?? 0) > 0) return;
+    if (!mayFill(existing?.value ?? 0)) return;
+    // Row by row so work numbers follow the listed order (BR-GLR-004).
     for (const [index, item] of seedGalleryItems.entries()) {
       const image = demoImages[item.image];
-      await db.insert(galleryItems).values({
+      const values = {
         slug: item.slug,
         title: item.title,
         description: item.description,
@@ -157,49 +164,80 @@ async function main() {
         isFeatured: item.featured ?? false,
         isPublished: item.published ?? true,
         sortOrder: (index + 1) * 10,
-      });
+      };
+      const [row] = await db
+        .select({ id: galleryItems.id })
+        .from(galleryItems)
+        .where(eq(galleryItems.slug, item.slug));
+      if (!row) await db.insert(galleryItems).values(values);
+      else
+        await db
+          .update(galleryItems)
+          .set({ ...values, updatedAt: sql`${galleryItems.createdAt}` })
+          .where(
+            and(eq(galleryItems.id, row.id), eq(galleryItems.updatedAt, galleryItems.createdAt)),
+          );
     }
   }
 
   async function seedServiceRows() {
-    // Only into an empty table: panel edits are never overwritten.
     const [existing] = await db.select({ value: count() }).from(services);
-    if ((existing?.value ?? 0) > 0) return;
+    if (!mayFill(existing?.value ?? 0)) return;
     const orders = new Map<string, number>();
-    await db.insert(services).values(
-      seedServices.map(({ image, isBookable, ...service }) => {
-        const sortOrder = (orders.get(service.category) ?? 0) + 10;
-        orders.set(service.category, sortOrder);
-        return {
-          ...service,
-          aftercare: service.aftercare || null,
-          coverImagePath: demoImages[image].src,
-          isBookable: isBookable ?? true,
-          sortOrder,
-        };
-      }),
-    );
+    for (const { image, isBookable, ...service } of seedServices) {
+      const sortOrder = (orders.get(service.category) ?? 0) + 10;
+      orders.set(service.category, sortOrder);
+      const values = {
+        ...service,
+        aftercare: service.aftercare || null,
+        coverImagePath: demoImages[image].src,
+        isBookable: isBookable ?? true,
+        sortOrder,
+      };
+      const [row] = await db
+        .select({ id: services.id })
+        .from(services)
+        .where(eq(services.slug, service.slug));
+      if (!row) await db.insert(services).values(values);
+      else
+        await db
+          .update(services)
+          .set({ ...values, updatedAt: sql`${services.createdAt}` })
+          .where(and(eq(services.id, row.id), eq(services.updatedAt, services.createdAt)));
+    }
   }
 
   async function seedTestimonialRows() {
-    // Only into an empty table: panel edits are never overwritten.
     const [existing] = await db.select({ value: count() }).from(testimonials);
-    if ((existing?.value ?? 0) > 0) return;
+    const isEmpty = (existing?.value ?? 0) === 0;
+    if (!mayFill(existing?.value ?? 0)) return;
     const serviceIds = new Map(
       (await db.select({ id: services.id, slug: services.slug }).from(services)).map((row) => [
         row.slug,
         row.id,
       ]),
     );
-    await db.insert(testimonials).values(
-      seedTestimonials.map(({ serviceSlug, isVisible, ...item }, index) => ({
+    for (const [index, { serviceSlug, isVisible, ...item }] of seedTestimonials.entries()) {
+      const values = {
         ...item,
         serviceId: (serviceSlug && serviceIds.get(serviceSlug)) || null,
         isSample: true,
         isVisible: isVisible ?? true,
         sortOrder: (index + 1) * 10,
-      })),
-    );
+      };
+      if (isEmpty) await db.insert(testimonials).values(values);
+      else
+        await db
+          .update(testimonials)
+          .set({ ...values, updatedAt: sql`${testimonials.createdAt}` })
+          .where(
+            and(
+              eq(testimonials.sortOrder, values.sortOrder),
+              eq(testimonials.isSample, true),
+              eq(testimonials.updatedAt, testimonials.createdAt),
+            ),
+          );
+    }
   }
 
   /** The expert, a few closures and appointments around today (04-veri §11: relative dates). */

@@ -92,7 +92,7 @@ export default async function AvailabilityPage({ searchParams }: PageProps<"/pan
 
   return (
     <>
-      <h1 className="text-3xl font-medium">Müsaitlik</h1>
+      <h1 className="text-3xl font-bold">Müsaitlik</h1>
       <p className="mt-2 max-w-prose text-muted-foreground">
         Çalışma saatleri, izin ve tatiller ile randevu kuralları. Site yalnızca bu kurallara uyan
         boş saatleri gösterir.
@@ -137,7 +137,7 @@ export default async function AvailabilityPage({ searchParams }: PageProps<"/pan
       </section>
 
       <section aria-labelledby="calisma-saatleri" className="mt-10">
-        <h2 id="calisma-saatleri" className="text-xl font-medium">
+        <h2 id="calisma-saatleri" className="text-xl font-semibold">
           Çalışma saatleri
         </h2>
         <p className="mt-1 text-sm text-muted-foreground">
@@ -149,7 +149,7 @@ export default async function AvailabilityPage({ searchParams }: PageProps<"/pan
       </section>
 
       <section aria-labelledby="kapali-zamanlar" className="mt-10">
-        <h2 id="kapali-zamanlar" className="text-xl font-medium">
+        <h2 id="kapali-zamanlar" className="text-xl font-semibold">
           İzin, tatil ve bloklar
         </h2>
         {closures.length === 0 ? (
@@ -197,7 +197,7 @@ export default async function AvailabilityPage({ searchParams }: PageProps<"/pan
       </section>
 
       <section aria-labelledby="randevu-kurallari" className="mt-10">
-        <h2 id="randevu-kurallari" className="text-xl font-medium">
+        <h2 id="randevu-kurallari" className="text-xl font-semibold">
           Randevu kuralları
         </h2>
         <div className="mt-4 rounded-xl border bg-surface p-4">

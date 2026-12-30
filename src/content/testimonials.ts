@@ -13,7 +13,7 @@ export type SeedTestimonial = {
 export const seedTestimonials: SeedTestimonial[] = [
   {
     displayName: "Ayşe K.",
-    body: "Instagram'da gördüğüm lila tasarımı ekran görüntüsüyle gönderdim, renkleri tenime göre birlikte uyarladık. Üç hafta oldu, tek bir kalkma yok.",
+    body: "Instagram'da gördüğüm çizgili tasarımı ekran görüntüsüyle gönderdim, renkleri tenime göre birlikte uyarladık. Üç hafta oldu, tek bir kalkma yok.",
     serviceSlug: "el-boyamasi-nail-art",
   },
   {
@@ -22,8 +22,8 @@ export const seedTestimonials: SeedTestimonial[] = [
     serviceSlug: "kalici-oje",
   },
   {
-    displayName: "Selin Ö.",
-    body: "Kendi tırnaklarım çok ince ve kırılgandı. Jel güçlendirmeden sonra ilk kez uzatabildim; dolgu zamanı gelince hatırlatma da geldi.",
+    displayName: "Emre S.",
+    body: "Gitar çalıyorum, tırnaklarım sürekli kırılıyordu. İnce bir jel katı her şeyi değiştirdi; dolgu zamanı gelince hatırlatma da geldi.",
     serviceSlug: "jel-guclendirme",
   },
   {
@@ -37,8 +37,8 @@ export const seedTestimonials: SeedTestimonial[] = [
     serviceSlug: "french-kalici-oje",
   },
   {
-    displayName: "Gizem Y.",
-    body: "Krom efekti hep abartılı bulurdum; pastel bir krom önerdiler, tam istediğim gibi zarif oldu.",
+    displayName: "Mert Y.",
+    body: "Krom efekti hep abartılı bulurdum; antrasit bir ton önerdiler, tam istediğim gibi sade oldu.",
     serviceSlug: "krom-ve-sim-efekt",
   },
   {

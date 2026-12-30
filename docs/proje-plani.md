@@ -2,8 +2,8 @@
 
 | Alan | Bilgi |
 |---|---|
-| Belge sürümü | v0.16 |
-| Tarih | 2026-10-22 |
+| Belge sürümü | v0.17 |
+| Tarih | 2026-12-30 |
 | Durum | Onaylandı · Geliştiriliyor |
 | Kapsam seviyesi | S2 Kurumsal+ ([§2](#2-kapsam-seviyesi)) |
 | Hesap modeli | B: misafir işlem ([§8](#8-hesap-ve-yetki-modeli)) |
@@ -11,9 +11,9 @@
 | Ortam | Demo (kişiye özel; gerçek ad, Instagram ve telefon, geri kalanı kurgusal) |
 | Yayın | Vercel Git entegrasyonu: PR → önizleme (Vercel girişiyle korumalı), `main` → üretim (demo, `noindex`) · Resmî demo yayın listesi: Faz 6 |
 | Kaynak kod | [github.com/htalhakeskin-lgtm/nail-art-studio](https://github.com/htalhakeskin-lgtm/nail-art-studio) (gizli) |
-| Sistem sürümü | web-proje 1.0.0 |
+| Sistem sürümü | web-proje 1.0.0 ile kuruldu; standartlar 2026-12-30'da yenilendi (K-48) |
 
-> **Güncel durum:** Faz 5 (kalite kapıları) tamam; rapor `docs/ilerleme.md`. Elle yapılacak maddeler kullanıcıda. Sıradaki: Faz 6 yayın listesi, Faz 7 portfolyo, Faz 8 dersler.
+> **Güncel durum:** İkinci tur (D-13…D-16): "Kobalt Atölye" yeniden tasarımı ve kapsam genişletme (K-45…K-48). Ayrıntı `docs/ilerleme.md`.
 
 ---
 
@@ -85,7 +85,7 @@ Ayrıntı: [arastirma.md](arastirma.md)
 | VR-08 | Görseller lisanslı stok (Unsplash / Pexels) ve "temsilî" işaretli; öncesi / sonrası çiftleri temsilî | Instagram'dan görsel kopyalamak lisans ve KVKK açısından mümkün değil | İzinli gerçek fotoğraflar panelden yüklenir (Q-02) |
 | VR-09 | Yorumlar "örnek yorum" etiketli; Bahadır Karasu biyografisi "örnek metin" işaretli | Gerçek veri yok; gerçek kişi adıyla uydurma bilgi gerçekmiş gibi sunulmaz | Panelden metin değişir |
 | VR-10 | Online randevu "onay beklemeli" başlar | Tek uzman, tasarım süresi değişebilir; sektör demo senaryosu | P-07 ile anında onaya çevrilir |
-| VR-11 | Ödeme, kapora, hediye çeki yok | Brif; işletme ticari amaç gütmüyor | Ödeme paketi → S4 |
+| VR-11 | Ödeme ve kapora yok; hediye kartı yalnızca talep olarak (REQ-029) | Brif; işletme ticari amaç gütmüyor | Ödeme paketi → S4 |
 | VR-12 | Dil yalnızca Türkçe | Brif | i18n paketi (P2) |
 
 ## 5. Özellik listesi
@@ -116,6 +116,17 @@ Ayrıntı: [arastirma.md](arastirma.md)
 | G-07 | `Service` şeması (hizmet), `ImageObject` (galeri öğesi), `Person` (işletmeci) | Ö | 0 | 1 | 0 | 0 | 1 | 2 | S (1) | P1 | D-11 | REQ-020 |
 | G-17, G-18 | Çerezsiz analitik + dönüşüm olayları (randevu tamamlandı, tasarım seçildi, WhatsApp, ara, yol tarifi) | Ö | 1 | 1 | 0 | 0 | 1 | 3 | S + S (2) | P1 | D-11 | REQ-021 |
 | U-18, U-19, U-20, U-22, U-26 | Kalite paketi: panelde nonce'lu CSP, Lighthouse CI, paket boyutu denetimi, bölüm hata sınırları, kaydedilmemiş değişiklik uyarısı | Ö | 0 | 1 | 0 | 0 | 1 | 2 | 3 × S (3) | P1 | D-01, D-12 | REQ-022 |
+| PRJ-04 | **Tasarla:** ele dokunarak tasarım (tırnak biçimi, uzunluk, ten tonu, bitiş, tırnak başına renk ve desen); paylaşılabilir bağlantı; WhatsApp'a ve randevuya taşınır | yeni | 1 | 1 | 1 | 0 | 1 | 4 | M (3) | P1 | D-14 | REQ-023 |
+| PRJ-05 | **Renk kütüphanesi:** stüdyodaki renkler, aile ve bitiş süzgeci, elde deneme; panelden yönetim | yeni | 1 | 1 | 1 | 0 | 1 | 4 | M (3) | P1 | D-14 | REQ-024 |
+| V-34 | "Hangi hizmet bana uygun?" seçicisi | S | 1 | 1 | 0 | 0 | 1 | 3 | S (1) | P1 | D-14 | REQ-025 |
+| V-23 | "İlham panom": cihazda saklanan favoriler, WhatsApp'tan paylaşma, randevuya not | S | 1 | 1 | 0 | 0 | 1 | 3 | S (1) | P1 | D-14 | REQ-026 |
+| PRJ-06 | **Bekleme listesi:** dolu gün için talep; panelde sırayla arama | yeni | 1 | 1 | 1 | 0 | 1 | 4 | M (3) | P1 | D-15 | REQ-027 |
+| V-01 | Doğrulanmış yorum: tamamlanan randevunun gizli bağlantısından; denetimden sonra yayımlanır | Ö | 1 | 1 | 1 | 0 | 1 | 4 | S (1) | P1 | D-15 | REQ-028 |
+| PRJ-07 | Hediye kartı ve grup randevusu talebi (ödemesiz; talep kutusuna düşer) | yeni | 1 | 1 | 1 | 0 | 1 | 4 | S (1) | P1 | D-15 | REQ-029 |
+| V-38 | Duyuru şeridi: tarih aralıklı, panelden | S | 0 | 1 | 1 | 0 | 1 | 3 | S (1) | P1 | D-15 | REQ-030 |
+| V-09 | Rehber: bakım ve seçim yazıları, panelden | S | 1 | 1 | 1 | 0 | 1 | 4 | M (3) | P1 | D-15 | REQ-031 |
+| PRJ-08 | Tekrar gelen ziyaretçi: bilgileri bu cihazda hatırlama (isteğe bağlı), paylaş düğmesi | yeni | 1 | 1 | 0 | 0 | 1 | 3 | S (1) | P1 | D-15 | REQ-032 |
+| PRJ-09 | Panel: müşteri kartları (randevulardan türetilir) ve istatistik ekranı | yeni | 0 | 1 | 1 | 0 | 1 | 3 | M (3) | P1 | D-16 | REQ-033 |
 
 `PRJ-` kodları katalogda olmayan, bu projede doğan özelliklerdir; Faz 8'de kataloğa önerilir.
 
@@ -123,7 +134,9 @@ Ayrıntı: [arastirma.md](arastirma.md)
 
 **Fark yaratan özellikler (bütçenin ~%20'si ≈ 6 puan):** öncesi / sonrası (V-07, 1), "Bu tasarımı istiyorum" (PRJ-02, 1), yenileme hatırlatıcısı (PRJ-03, 1), hijyen kartı (V-15, 1), WhatsApp randevu köprüsü (PRJ-01, ~2). Hepsi D = 1, B = 0: rakiplerde yok ama ziyaretçinin gerçek bir işini kısaltıyor (DM'de tasarım anlatma, dolgu zamanını unutma, hijyeni sorma, onayı WhatsApp'ta yeniden yazma).
 
-**Efor özeti:** P0 29 puan + P1 15 puan = 44 / bütçe 30. P1 için bütçe aşımı onayı istenir (K-10).
+**Efor özeti (ilk tur):** P0 29 puan + P1 15 puan = 44 / bütçe 30. İkinci tur (REQ-023…033) +21 puan; kullanıcının açık isteğiyle (K-47).
+
+İlk tur notu: P1 için bütçe aşımı onayı istenir (K-10).
 
 ### 5.1 Gereksinimler
 
@@ -145,6 +158,17 @@ Ayrıntı: [arastirma.md](arastirma.md)
 | REQ-014 | Örnek yorumlar | Panelden ekle / gizle / sırala; "örnek yorum" etiketi; `Review` şeması yok | — | SCR-001, SCR-107 |
 | REQ-015…018 | Süreç adımları, açık / kapalı göstergesi, ulaşım, tercih edilen kanal | Gösterge `Europe/Istanbul` saatine ve izin / tatile göre doğru; ulaşım iletişim sayfasında; kanal alanı panelde görünür | BR-RND-015 | SCR-001, 010, 006 |
 | REQ-019…022 | Onay kayıtları ekranı, şemalar, analitik + olaylar, kalite paketi | Kalite kapıları maddeleriyle doğrulanır | — | SCR-111, tümü |
+| REQ-023 | Ziyaretçi kendi tasarımını kurar | Biçim, uzunluk, ten tonu, bitiş; tırnak seçip renk ve desen verme; "hepsine uygula", "karıştır", geri al; durum adreste, bağlantı aynı tasarımı açar; klavyeyle tam kullanım; "Bu tasarımla randevu al" ve WhatsApp özeti; panelde randevu detayında çizim görünür | BR-TSR-001 | SCR-018, 006, 103 |
+| REQ-024 | Renkler görülür ve denenir | Aile + bitiş süzgeci adreste; seçilen renk el çiziminde ve "Bu renkle tasarla" ile Tasarla'da açılır; panelde ekle / düzenle / gizle / sırala | BR-RNK-001 | SCR-019, 113 |
+| REQ-025 | Kararsız ziyaretçi doğru hizmeti bulur | 4 soru, her adım bir ekran; sonuçta 1 ana + 2 alternatif hizmet ve nedeni; geri dönülebilir; JavaScript olmadan da ilerler | — | SCR-020 |
+| REQ-026 | İşler ve tasarımlar bir panoda toplanır | Kalp düğmesi galeride ve eserde; pano yalnızca bu cihazda; WhatsApp mesajı eser numaralarını taşır; "Panoyu temizle" | BR-PNO-001 | SCR-021 |
+| REQ-027 | Dolu gün için sıraya girilir | Randevu akışında dolu günde "Bekleme listesine yazıl"; hizmet, gün, dilim, ad, telefon; panelde açık kayıtlar, WhatsApp ile haber, randevuya çevirme | BR-BKL-001, 002 | SCR-022, 114 |
+| REQ-028 | Yalnızca gelen müşteri yorum yazar | Tamamlanan randevunun bağlantısında tek yorum; denetlenmeden görünmez; sitede "Randevuyla doğrulandı"; örnek yorumla karışmaz; `Review` şeması yok | BR-YRM-001 | SCR-008, 107 |
+| REQ-029 | Hediye kartı ve grup talebi iletilir | Canlı kart önizlemesi; tutar yok; talep kutusunda türü ve ayrıntısı görünür | BR-TLP-001 | SCR-023, 024, 109 |
+| REQ-030 | Duyuru zamanında görünür | Başlangıç ve bitiş günü; aralık dışında yok; kapatma bu oturumda hatırlanır | BR-DYR-001 | SCR-110, tümü |
+| REQ-031 | Bakım ve seçim rehberi okunur | Liste + yazı, okuma süresi, ilgili hizmet, `Article` şeması; taslak `notFound` | BR-RHB-001 | SCR-025, 115 |
+| REQ-032 | Tekrar gelen ziyaretçi hızlı ilerler | "Bilgilerimi bu cihazda hatırla" işaretlenmeden hiçbir şey saklanmaz; tek dokunuşla silinir | — | SCR-006 |
+| REQ-033 | Yönetici müşterisini ve gidişatı görür | Telefonla birleşen müşteri listesi, geçmiş, gelmeme sayısı; son 8 hafta randevu, hizmet dağılımı, durum oranı, yoğun gün; tablo karşılığıyla | BR-MST-001 | SCR-116, 117 |
 
 ## 6. Site haritası ve ekran listesi
 
@@ -166,6 +190,14 @@ Ayrıntı: [arastirma.md](arastirma.md)
 | SCR-014 | KVKK aydınlatma metni | `/kvkk` | Metin | Herkes | Evet | P0 |
 | SCR-015 | Gizlilik politikası | `/gizlilik` | Metin | Herkes | Evet | P0 |
 | SCR-016 | Çerez politikası | `/cerez-politikasi` | Metin | Herkes | Evet | P0 |
+| SCR-018 | Tasarla | `/tasarla` (`?t=` tasarım kodu) | Araç | Herkes | Evet (kodsuz) | P1 |
+| SCR-019 | Renk kütüphanesi | `/renkler` (`?aile=`, `?bitis=`) | Izgara | Herkes | Evet | P1 |
+| SCR-020 | Hizmet bul | `/hizmet-bul` | Adımlı soru | Herkes | Evet | P1 |
+| SCR-021 | İlham panom | `/ilham-panom` | Izgara | Herkes (cihazda) | Hayır | P1 |
+| SCR-022 | Bekleme listesi | `/bekleme-listesi` (`?hizmet=`, `?tarih=`) | Form | Herkes | Hayır | P1 |
+| SCR-023 | Hediye kartı | `/hediye-karti` | Form + önizleme | Herkes | Evet | P1 |
+| SCR-024 | Grup randevusu | `/grup-randevusu` | Form | Herkes | Evet | P1 |
+| SCR-025 | Rehber (liste + yazı) | `/rehber`, `/rehber/[slug]` | Liste + metin | Herkes | Evet | P1 |
 | SCR-017 | 404 / 500 | — | Hata | Herkes | Hayır | P0 |
 | SCR-101 | Panel giriş | `/panel/giris` | Form | Herkes | Hayır | P0 |
 | SCR-102 | Panel — Bugün | `/panel` | Pano | Yönetici | Hayır | P0 |
@@ -179,25 +211,31 @@ Ayrıntı: [arastirma.md](arastirma.md)
 | SCR-110 | Ayarlar (firma, iletişim, randevu parametreleri, WhatsApp şablonları) | `/panel/ayarlar` | Form | Yönetici | Hayır | P0 |
 | SCR-111 | Onay kayıtları | `/panel/onaylar` | Liste | Yönetici | Hayır | P1 |
 | SCR-112 | Demo kutusu | `/panel/demo-kutusu` | Liste | Yönetici | Hayır | P0 |
+| SCR-113 | Renkler | `/panel/renkler` | Liste + form | Yönetici | Hayır | P1 |
+| SCR-114 | Bekleme listesi | `/panel/bekleme` | Liste | Yönetici | Hayır | P1 |
+| SCR-115 | Rehber | `/panel/rehber` | Liste + form | Yönetici | Hayır | P1 |
+| SCR-116 | Müşteriler | `/panel/musteriler`, `/[id]` | Liste + detay | Yönetici | Hayır | P1 |
+| SCR-117 | İstatistik | `/panel/istatistik` | Grafik + tablo | Yönetici | Hayır | P1 |
 
 ¹ Demo'da tüm site `noindex`; "İndeks" sütunu canlı hedefidir.
 
 **Sabit öğeler:** Yapışkan ince başlık (logo kelime işareti, menü, "Randevu al"); **mobil alt eylem çubuğu: Randevu al · WhatsApp · Ara · Yol tarifi**; alt bilgi (adres, saatler, Instagram, yasal bağlantılar, demo notu); demo şeridi ("Gösterim amaçlı demo: adres, yorumlar ve randevular örnektir"). Çerez bandı yok (K-13).
 
-**Ana sayfa kurgusu:**
+**Ana sayfa kurgusu (K-45, v0.17):** her bölümün düzeni farklıdır; hareket ayrıntısı §11.
 
-| # | Bölüm | İçerik | Efekt |
+| # | Bölüm | İçerik | Hareket |
 |---|---|---|---|
-| 1 | Giriş | "Tırnaklarınız için küçük sanat eserleri" + Bahadır Karasu · Kadıköy; birincil "Randevu al", ikincil "Galeriyi gez"; masaüstünde 3 eserlik asimetrik kolaj, mobilde tek eser | Kolaj parçaları sırayla belirir (opacity + translate) |
-| 2 | En yakın boş saatler | Müsaitlik motorundan ilk 3 boş saat; her biri randevuyu saat seçili açar | — |
-| 3 | Seçki | 6 öne çıkan eser, eser etiketleriyle → galeri; altında stile göre giriş kartları (pastel zemin, her stilden bir görsel) → filtreli galeri (K-29) | Üzerine gelince kart hafifçe yükselir |
-| 4 | Öncesi / sonrası | Tek büyük kaydırıcı + "Bu tasarımı istiyorum" | Tutamaç ilk görünüşte bir kez hafifçe kayar (azaltılmış harekette yok) |
-| 5 | Hizmetler | 5 kategori kartı (Kalıcı oje, Jel, Protez, Nail art, Manikür / Pedikür); süre aralığı + "Fiyat için WhatsApp" | — |
-| 6 | Nasıl ilerliyoruz | 4 adım | — |
-| 7 | Hijyen kartı | Sterilizasyon adımları, tek kullanımlık malzeme | — |
-| 8 | Bahadır Karasu | Kısa tanıtım (örnek metin), Instagram bağlantısı | — |
-| 9 | Örnek yorumlar | 3–6 kart, yatay elle kaydırma (otomatik karusel yok) | — |
-| 10 | SSS özeti + konum | 4 soru, mini harita, "Şu an açık" | Harita tembel yüklenir |
+| 1 | Giriş | Tek büyük makro fotoğraf (siyah beyaz girdap), büyük başlık, birincil "Randevu al", ikincil "Galeriyi gez" | Başlık satır satır, görsel perdeyle açılır; LCP beklemez |
+| 2 | En yakın boş saatler | Müsaitlik motorundan ilk 3 saat; her biri randevuyu saat seçili açar | Satır dolgusu |
+| 3 | Seçki | 5 eser, sergi duvarı gibi farklı boylarda; altında stiller büyük kelimeler olarak → süzülü galeri (K-29) | Sıralı giriş, görselde fırça silmesi |
+| 4 | Öncesi / sonrası | Yalnızca yayımlı gerçek çift varsa | Tutamaç bir kez kayar |
+| 5 | Hizmetler | Kategoriler satır liste, üzerine gelince kobalt dolgu | `row-fill` |
+| 6 | Tırnağın cinsiyeti yok | Koyu oda: herkes için hizmet, ojesiz bakım girişi | Metin satır satır |
+| 7 | Nasıl ilerliyoruz | 4 adım, sabitlenen sahne; kaydırdıkça ojelenen tırnak çizimi | `process-scene` |
+| 8 | Hijyen | Adımlar + fotoğraf | Sıralı giriş |
+| 9 | Bahadır Karasu | Kısa tanıtım, Instagram | Perde |
+| 10 | Yorumlar | Yatay elle kaydırma, "örnek" etiketi | — |
+| 11 | SSS özeti + konum | 4 soru, harita, "Şu an açık" | Harita tembel |
 
 **Mikro metin (çekirdek):** Randevu düğmesi "Randevu al"; boş gün "Bu gün dolu. En yakın boş gün: {tarih}"; çakışma "Bu saat az önce doldu, size en yakın iki saati gösterdik"; onay "Randevu talebiniz alındı · Kod: NAS-7K2Q · Bahadır onayladığında WhatsApp'tan haber verecek"; iptal süresi geçmişse "Randevunuza 24 saatten az kaldı; değişiklik için WhatsApp'tan yazın".
 
@@ -271,6 +309,10 @@ Ayrıntı: [arastirma.md](arastirma.md)
 | `media_assets` | Yüklenen görseller | `storage_key`, `variants` (jsonb: genişlik × biçim → adres), `width`, `height`, `bytes`, `mime`, `alt`, `source_note` (lisans / izin) |
 | `testimonials` | Örnek yorumlar | `display_name` ("Ayşe K."), `body`, `service_id`, `is_sample`, `is_visible`, `sort_order` |
 | `faqs` | SSS | `question`, `answer`, `category`, `sort_order`, `is_visible` |
+| `polish_colors` | Renk kütüphanesi (D-14) | `slug`, `name`, `hex`, `family`, `finish`, `is_active`, `sort_order` |
+| `waitlist_entries` | Bekleme listesi (D-15) | `service_id`, `date`, `day_part`, `customer_name`, `customer_phone_e164`, `note`, `status` |
+| `guides` | Rehber yazıları (D-15) | `slug`, `title`, `excerpt`, `body` (Markdown), `category`, `service_id`, `image_path`, `is_published`, `published_at`, `sort_order` |
+| ek sütunlar | (D-14, D-15) | `appointments.design` (metin, tasarım kodu) · `leads.details` (jsonb) · `testimonials.appointment_id` (benzersiz) · `site_settings.announcement` (jsonb) |
 | `content_blocks` | Sayfa metinleri (hakkında, giriş, hijyen adımları, süreç adımları) | `key` (benzersiz), `value` (jsonb), `updated_at` |
 | `leads`, `consent_records`, `demo_outbox`, `action_rate_limits`, `audit_logs` | İskeletten gelen çekirdek tablolar | [04-veri §10](standartlar/04-veri.md#10-her-projede-bulunan-tablolar) |
 
@@ -310,6 +352,15 @@ erDiagram
 | BR-GLR-003 | `is_representative = false` öğe `consent_obtained_at` dolmadan yayımlanmaz | Kısıt | `gallery.int.test.ts` |
 | BR-GLR-004 | Eser no sıralı, silinse de yeniden kullanılmaz | Varsayılan | `gallery.int.test.ts` |
 | BR-TLP-001 | İletişim formunda ad + (telefon ya da e-posta) zorunlu; hız sınırı P-10 | Kısıt | `lead.int.test.ts` |
+| BR-TSR-001 | Tasarım kodu yalnızca bilinen biçim, uzunluk, ten tonu, bitiş, desen ve `#RRGGBB` renk içerir; geçersiz parça varsayılana düşer, randevuya geçersiz kod yazılmaz | Kısıt | `design.test.ts` |
+| BR-RNK-001 | Renk `#RRGGBB`, kısa ad benzersiz (eylem + `check`) | Kısıt | `polish-colors.test.ts` |
+| BR-PNO-001 | Pano en fazla 40 kayıt; yalnızca cihazda, sunucuya gitmez | Kısıt | `board.test.ts` |
+| BR-BKL-001 | Aynı telefon, hizmet ve gün için tek açık bekleme kaydı; telefon başına en fazla P-16 açık kayıt | Kısıt | `waitlist.test.ts` (entegrasyon) |
+| BR-BKL-002 | Bekleme günü bugünden P-04 gün ileriye kadar; durum `open` → `notified` → `closed` | Kısıt | `waitlist.test.ts` |
+| BR-YRM-001 | Yorum yalnızca `completed` randevunun geçerli bağlantısından, randevu başına bir kez; gizli başlar, yönetici yayımlar | Yetki | `reviews.test.ts` |
+| BR-DYR-001 | Duyuru yalnızca açıksa ve bugün (İstanbul) başlangıç ile bitiş arasındaysa görünür | Kısıt | `announcement.test.ts` |
+| BR-RHB-001 | Yayımlanmamış rehber yazısı sitede ve site haritasında yok | Kısıt | `guides.test.ts` |
+| BR-MST-001 | Müşteri kartı ayrı tablo değildir: randevulardan telefonla türetilir; adreste telefon yer almaz | Yetki | `customers.test.ts` |
 
 **Parametreler:**
 
@@ -330,6 +381,7 @@ erDiagram
 | P-13 | Formu doldurmanın en kısa süresi (bot denetimi) | 1,5 sn | `config/limits.ts` |
 | P-14 | Panel yükleme hız sınırı | 30 / 10 dk | `config/limits.ts` |
 | P-15 | Başarısız panel girişi sınırı (yalnızca başarısız denemeler sayılır) | IP başına 10 / 15 dk | `config/limits.ts` |
+| P-16 | Telefon başına en fazla açık bekleme kaydı | 3 | `config/limits.ts` |
 
 ## 10. Teknoloji ve mimari kararlar
 
@@ -357,17 +409,21 @@ ADR'ler: S2'de sapma olmadığı için yok.
 
 ## 11. Tasarım yönü
 
+**Konsept: "Kobalt Atölye" (K-45).** Burası bir güzellik salonu vitrini değil, renkle çalışan birinin atölyesi. Alçı beyazı duvarlar ve mürekkep karası odalar geri çekilir; sahneyi tek bir pigment, kobalt, ve büyük makro tırnak fotoğrafları alır. Her hareket tek bir fırça darbesi gibi soldan sağa geçer ve durur.
+
+**Olmayacaklar:** pembe ya da pastel zemin, degrade leke, parıltı ve yıldız süsü, kemer / polaroid çerçeve, el yazısı ya da süslü serif, "bayan / kadınlara özel" dili, cinsiyete göre ayrılmış menü.
+
 | Konu | Karar |
 |---|---|
-| Ton | **"Pastel stüdyo" (K-28):** tatlı, şeker tonlu pastel zemin (allık pembesi, lila, nane, şeftali, limon); canlı ve renkli olan işlerin kendisi. Sanat teması sergileme diliyle kurulur (eser no, etiket, çerçeve), yumuşak renk lekeleri ve küçük yıldız süsleriyle tatlandırılır. |
-| İmza öğesi | **Eser etiketi → randevu.** Her galeri kartı bir müze etiketi gibi okunur ("No. 014 · Krom Lila · Jel üzeri el boyama · ~120 dk"); öğe sayfasında öncesi / sonrası kaydırıcısı ve "Bu tasarımı istiyorum" ile randevu referans tasarımla açılır. |
-| Metin tonu | "Siz" hitabı; sıcak, kısa, net. Sanat sözcükleri ölçülü ("seçki", "eser"); "en iyi", "garantili", "kusursuz" yok. Süre ve dayanım somut ("Ortalama 3 hafta"). |
-| Renkler (token) | `--background` allık `oklch(0.985 0.012 350)` · `--foreground` mürdüm `oklch(0.3 0.06 335)` · `--primary` şeker pembesi `oklch(0.82 0.1 352)` (düğme ve vurgu zemini; üzerinde mürdüm metin) · `--brand` koyu gül `oklch(0.52 0.17 355)` (bağlantı, vurgu metni, odak çerçevesi) · `--accent` lavanta pembesi `oklch(0.92 0.045 320)` · pastel yüzeyler (yalnızca zemin): lila `oklch(0.9 0.06 305)`, nane `oklch(0.92 0.06 170)`, şeftali `oklch(0.92 0.06 55)`, gök `oklch(0.92 0.05 235)`, limon `oklch(0.95 0.08 100)`. Pastel üzerinde metin her zaman `--foreground`. 27 çift AA birim testinde. |
-| Tipografi | Başlık: **Fraunces** (değişken, `SOFT` 100 ile yuvarlak uçlu, italik vurgularla); gövde: **Manrope**. İkisi de `latin-ext`; `İ`, `ş`, `ğ` görsel denetimi D-01'de. 4 ağırlık. |
-| Görsel dil | Canlı renkli yakın çekim tırnak; galeri görselleri beyaz kenarlı "polaroid" çerçevede, girişte tırnak ucu biçimli kemer (`rounded-t-full`), yumuşak pembe gölge (`--glow`); arayüz `--radius` 16 px, düğmeler hap biçimli. Bölüm zeminlerinde bulanık pastel renk lekeleri (dekoratif, `aria-hidden`). İkon: Lucide, ince çizgi; marka işareti dört köşeli yıldız. |
-| Hareket | Motion: bölüm girişleri (opacity + translate), etiket kayması, kaydırıcı tutamacı. Yalnızca `transform` / `opacity`. `prefers-reduced-motion`'da tümü kapalı. |
-| Koyu / açık | Yalnızca açık (karanlık mod P2) |
-| Tema presetleri | Gerekmiyor (tek marka); token yapısı white-label'a hazır |
+| Ton | Sakin, doğrudan, herkese açık. Sergileme dili (eser no, etiket) korunur, tatlılık gider. |
+| İmza öğesi | **Eser etiketi → randevu** (K-29, PRJ-02) ve **Tasarla**: ziyaretçi tırnağı kendisi boyar, tasarım randevuya taşınır. |
+| Metin tonu | "Siz" hitabı; kısa, net, cinsiyetsiz. "En iyi", "garantili", "kusursuz" yok. Süre ve dayanım somut. |
+| Renkler (token) | Zemin alçı beyazı, mürekkep metin, tek vurgu kobalt `oklch(0.47 0.23 264)`; koyu odalar `on-ink`, vurgu odası `on-cobalt` (yerel token değişimi). Vurgu ekranda ≤ %10. Çiftler `src/lib/color.test.ts`'te AA. |
+| Tipografi | Başlık **Bricolage Grotesque** (OFL, Türkçe alt küme, 35 KB, kendi sunucumuzdan); gövde **Manrope**. |
+| Görsel dil | Yakın plan, keskin, 4:5; ışık sert, fon tek renk. Farklı ten ve el tipleri. Köşeler 6 px, gölge yok, ince çizgi. İkon Lucide. |
+| Hareket | İskelet hareket katmanı (21-hareket; K-46): sayfa geçişi, satır satır başlık, fırça silmesi, sıralı giriş, süreç sahnesi, her denetimde basma yanıtı, yumuşak tekerlek (lenis). Cihaz az hareket istiyorsa site sakin açılır, alt bilgide açma anahtarı vardır. |
+| Koyu / açık | Açık; koyu mod P2 |
+| Tema presetleri | Gerekmiyor (tek marka) |
 
 ## 12. Yönetim paneli
 
@@ -543,12 +599,7 @@ Kapılar: [kalite-kapilari.md](kalite-kapilari.md) (kurulumda S2'ye göre işare
 | E-02 WhatsApp Cloud API ile otomatik onay / hatırlatma | Seviye S3, puan 3 < 4; müşterinin Meta hesabı, şablon onayı ve mesaj başı ücret gerekir | Canlıda talep olursa |
 | X-GZL-11 işletme tarafı tekrar randevu hatırlatması | İleti türü ve İYS değerlendirmesi; müşteri tarafı hatırlatıcı (PRJ-03) yeterli | Faz 2 |
 | E-16 kapora / ön ödeme | Ödeme paketi; VR-11 | — |
-| V-23 tarayıcıda "ilham panom" (favoriler) | Puan 2; bütçe | Faz 2 |
-| V-34 "Hangi hizmet bana uygun?" seçicisi | Puan 3, efor M; SSS ile karşılandı | Faz 2 |
 | V-37 ziyaretçinin referans fotoğraf yüklemesi | Dosya paketi ziyaretçi tarafında risk; WhatsApp'tan gönderim yeterli | Faz 2 |
-| V-01 ziyaretçi yorum gönderimi + "doğrulanmış müşteri" | Moderasyon (A-11) ve davet akışı; demo'da örnek yorum | Faz 2 |
-| V-38 kampanya bandı | İşletme ticari amaç gütmüyor | Canlıda |
-| V-09 blog | Puan 1 | Canlıda içerik planıyla |
 | V-46 karanlık mod, V-44 çok dil | Puan / bütçe | Faz 2 |
 | Instagram otomatik içe aktarma (Graph API) | Meta uygulama incelemesi, token yenileme, lisans / izin denetimi kaybolur | Faz 2 |
 | A-05, A-23, A-27, A-28, A-30, A-04, U-05, U-25 | Tek yönetici ve demo; içerik dosyada / kodda sürümlü | Canlıya geçişte değerlendirilir |
@@ -624,6 +675,10 @@ Kapılar: [kalite-kapilari.md](kalite-kapilari.md) (kurulumda S2'ye göre işare
 | K-42 | 2026-10-22 | `partialPrefetching` kapatıldı (`cacheComponents` açık kalır). Açıkken, önbellek etiketi az önce güncellenmiş bir sayfaya istemci gezintisi, çalışma anında yeniden üretilen PPR yanıtını meta veri delikleri doldurulmadan alıyordu: React #412 "Connection closed" → genel hata sayfası. Belirleyici yeniden üretim: panelde bir eseri gizle / yayımla, ardından eser sayfasında "Sonraki eser". Kapalıyken 5 / 5 ve tam paket temiz | Ziyaretçiye hata sayfası göstermek, daha ince taneli ön yüklemenin kazancından ağır basar; Next 16.4.2'deki deneysel özellik yeni sürümde yeniden denenir (P2) |
 | K-43 | 2026-10-22 | D-12 cila + kalite. **Hareket CSS ile** (Motion paketi eklenmedi): giriş kolajı sırayla belirir (LCP karesi beklemez), ana sayfa bölümleri kaydırmayla belirir (`animation-timeline: view()`, desteklenmeyen tarayıcıda sabit), öncesi / sonrası tutamacı ilk görünüşte bir kez kayar; yalnızca `translate` / `opacity`, azaltılmış harekette hiçbiri. **Yazı tipi**: Fraunces italik ve `opsz` ekseni çıkarıldı (`SOFT` kalır; vurgu italiği tarayıcı eğiltmesi): 507 KB → 118 KB. **Paket bölme**: özellik barrel'larındaki istemci formları `@/features/<x>/forms`'a, Zod'suz ziyaretçi bileşenleri `…/client`'a taşındı; galeri etiketleri Zod'suz `labels.ts`'te. Ziyaretçi sayfalarında Zod yok. **Galeri** ilk ekranda 12 eser + "Daha fazla iş göster" (NFR-07: görsel 394 → 205 KB). **Lighthouse CI** e2e işinde 5 sayfa: erişilebilirlik ≥ 0,95, en iyi uygulama ≥ 0,95, CLS ≤ 0,1, betik ≤ 215 KB (iletişim 250), yazı tipi ≤ 175 KB, görsel ≤ 300 KB, üçüncü taraf 0 hata; performans ≥ 0,9 uyarı. Ölçüm (yerel üretim, mobil benzetim): ana sayfa 69 → 86, galeri 62 → 80–83; hedef 90'a kalan fark çerçeve JS'si (~200 KB gz) ve benzetimdeki geç ilk boyama. Panelde `error.tsx` / `loading.tsx` (iskelet 300 ms sonra), randevu akışında iskelet, ana sayfada "En yakın boş saatler" için bölüm hata sınırı (`catchError`), panel formlarında kaydedilmemiş değişiklik uyarısı | Motion kitaplığı ~30 KB gz ekler; istenen etkiler CSS ile sıfır JS. Puanı en çok düşüren yazı tipi baytları ve formların her sayfaya taşınmasıydı |
 | K-44 | 2026-10-22 | Faz 5 denetiminde eksik çıkan P0 **Ayarlar** ekranı (SCR-110, `/panel/ayarlar`, `settings.edit`) eklendi: işletme adı, işletmeci, tanıtım, adres, telefon / WhatsApp (E.164'e çevrilir), e-posta, WhatsApp karşılama mesajı, Instagram (@ olmadan), ana sayfa arama başlığı ve açıklaması. Çalışma saatleri ve randevu kuralları **Müsaitlik**'te, fiyat gösterimi **Hizmetler**'de kalır (her ayar tek yerde); ekran bunlara bağlantı verir. Randevu WhatsApp şablonları kodda sabit kalır, düzenleme P2: fiyat ve kampanya içermeme kuralı (BR-HZM-001, İYS) serbest metinle korunamaz. Paylaşım görseli: `public/og-varsayilan.jpg`, `pageMetadata`'nın varsayılan `og:image` / `twitter:image`'ı (sayfalar kendi `openGraph` nesnesini verdiği için `opengraph-image` dosya kuralı eziliyordu); sitenin yazı tipleriyle `scripts/generate-og-image.mjs` üretir; kendi görseli olan sayfalar (eser, hizmet) onu kullanır | Plan §8 / §12 P0 ekranı hiçbir dilime yazılmamıştı (dilim listesi yalnızca SCR-104'ü içeriyordu). OG görseli yoktu: paylaşımlarda boş kart |
+| K-45 | 2026-12-30 | **Konsept "Kobalt Atölye"** K-28'in ("Pastel stüdyo") yerini alır: alçı beyazı + mürekkep, tek pigment kobalt, büyük makro fotoğraf, Bricolage Grotesque + Manrope, 6 px köşe, gölgesiz. Metin ve görsel seçkisi cinsiyetsiz: 8 yeni eser (kobalt french, antrasit, klasik siyah, süt beyazı, doğal ton…), 8 pembe / taşlı eser taslağa çekildi, "Ojesiz bakım manikürü" hizmeti ve "Tırnağın cinsiyeti yok" bölümü eklendi. Demo notu yalnızca şeritte, alt bilgide, yasal metinde ve eserin fotoğraf kaynağı satırında | Kullanıcı: "tema daha unisex olsun, çok dişil duruyor". Rakiplerde pembe / altın hâkim (arastirma §10); nötr zemin + tek güçlü renk hem ayrışır hem işlerin rengini bozmaz |
+| K-46 | 2026-12-30 | **Hareket katmanı** iskeletten kuruldu (21-hareket): `src/components/motion/`, `src/lib/{motion,touch-motion,use-tween}.ts`, `src/app/motion.css`; K-43'ün "yalnızca CSS" kararı kalkar. Yeni bağımlılık yalnızca `lenis` (~4 KB). Tercih `localStorage`'da `hareket` anahtarında. Ölçüm (yerel üretim, mobil benzetim): performans 88–92 (önce 80–86); betik 196–203 KB. Lighthouse bütçesi yenilenen 12-performans'a göre 200 → 215 KB (çerçeve tabanı + 50 KB). Müsaitlik hesabı saat dilimi farkını önbelleğe alır: `/randevu` ~1,5 sn → ~0,1 sn | Kullanıcı animasyon istedi; katman hazır, testli ve Motion paketinden hafif |
+| K-47 | 2026-12-30 | **İkinci tur kapsamı** REQ-023…033 (D-14…D-16) P1 olarak eklendi; S2 zaman kutusu aşımı kullanıcının "aşırı kapsamlı, tam yetki" isteğiyle onaylı. Ödeme, çok uzman, çok dil, WhatsApp API ve sadakat puanı dışarıda kalır | Rakip analizi (arastirma §10): renk kütüphanesi ve elde deneme Townhouse'da, hediye kartı ve grup Townhouse / Paintbox'ta var; Kadıköy'de hiçbirinde yok. Sadakat puanı hesap gerektirir (Model B) |
+| K-48 | 2026-12-30 | `docs/standartlar/` güncel sistemle yenilendi (20-gorsel-kalite, 21-hareket dahil), AGENTS kuralları eşitlendi. Bağımlılıklar yükseltildi (Next 16.5.3, Better Auth 1.7.32, Vitest 5.1.2, Playwright 1.66.1, pnpm 12.19.0), güvenlik açıkları `overrides` ile kapatıldı; `experimental.agentUpgrade: false` (`next dev` AGENTS.md'ye blok eklemesin). Tohum: demo ortamında, panelden dokunulmamış (`updated_at = created_at`) eser, hizmet ve yorumlar kısa adla güncellenir | Eski kopya 20 ve 21'i içermiyordu; CI denetimi ve tarihe bağlı iki test kırılmıştı; üretimdeki demo içeriği `db:reset` olmadan yenilenmeli |
 
 **Değişiklik kaydı:**
 
@@ -645,3 +700,4 @@ Kapılar: [kalite-kapilari.md](kalite-kapilari.md) (kurulumda S2'ye göre işare
 | 2026-10-22 | v0.14 | D-11: K-41 (şemalar, başlık sığdırma, Web Analytics + olaylar, onay kayıtları ekranı), K-42 (`partialPrefetching` kapalı) |
 | 2026-10-22 | v0.15 | D-12: K-43 (CSS hareket, yazı tipi, paket bölme, galeri sayfalama, Lighthouse CI, hata / yükleniyor durumları, kaydedilmemiş değişiklik uyarısı) |
 | 2026-10-22 | v0.16 | Faz 5: K-44 (Ayarlar ekranı, paylaşım görseli); kalite kapısı raporu |
+| 2026-12-30 | v0.17 | İkinci tur: K-45 (konsept), K-46 (hareket), K-47 (kapsam: REQ-023…033, SCR-018…025, 113…117), K-48 (standartlar, bağımlılıklar) |

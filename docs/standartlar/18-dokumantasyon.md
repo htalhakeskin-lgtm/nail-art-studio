@@ -1,6 +1,6 @@
 # Dokümantasyon ve Numaralandırma
 
-> **Durum:** v1.0 · **Son güncelleme:** 2026-10-16
+> **Durum:** v1.1 · **Son güncelleme:** 2026-10-23
 > **Kararlar:** [Bölüm 8](#8-kararlar)
 
 ## 1. Bu belge ne işe yarar
@@ -17,8 +17,9 @@ Her projede hangi belgelerin bulunacağını, numaralandırma sistemini ve belge
 | Kalite kapıları | `docs/kalite-kapilari.md` | Tümü | Kurulumda seviyeye göre; Faz 5'te işletilir |
 | Standartlar (kopya) | `docs/standartlar/` | Tümü | Projede **salt okunur**; değişiklik sisteme ders olarak gider (§6) |
 | ADR | `docs/adr/nnnn-baslik.md` | S3+ sapmada, S4 zorunlu | Mimari karar alındığında; eskisi "yerini aldı" olarak işaretlenir, silinmez |
-| Görsel kaynakları | `docs/gorsel-kaynaklari.md` | Tümü | Görsel eklendikçe |
-| Admin kılavuzu | `docs/admin-kilavuzu.md` | Canlı teslimde | Panel değişince |
+| Görsel kaynakları | `docs/gorsel-kaynaklari.md` | Tümü | Görsel eklendikçe (rol, orijinal boyut, lisans; [20 §5.4](20-gorsel-kalite.md#54-kayıt)) |
+| Tasarım çalışma alanı | `docs/tasarim/` (referans ekran görüntüleri; `adaylar/` ve temas sayfası git dışı) | Tümü | Faz 1–3 ve görsel havuzu yenilenince |
+| Admin kılavuzu | `docs/admin-kilavuzu.md` | Tümü (panel varsa) | Panel modülü eklenen her dilimde; canlıda teslim edilir |
 | README | `README.md` | Tümü | Kurulum, komut ya da yayın adresi değişince |
 | AGENTS.md / CLAUDE.md | Kök | Tümü | Komut, klasör, tuzak değişince |
 | Portfolyo | `portfolyo/portfolyo.md` | Tümü | Faz 7 |
@@ -90,3 +91,4 @@ Belgeler Türkçe, Markdown; diyagramlar Mermaid (ilişki, akış, durum makines
 | Tarih | Sürüm | Değişiklik |
 |---|---|---|
 | 2026-10-16 | v1.0 | İlk sürüm. |
+| 2026-10-23 | v1.1 | `docs/tasarim/` eklendi; admin kılavuzu panel dilimleriyle birlikte yazılır. |

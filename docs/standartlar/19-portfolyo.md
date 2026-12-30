@@ -1,6 +1,6 @@
 # Portfolyo Çıktıları
 
-> **Durum:** v1.0 · **Son güncelleme:** 2026-10-16
+> **Durum:** v1.1 · **Son güncelleme:** 2026-10-30
 > **Kararlar:** [Bölüm 9](#9-kararlar)
 
 ## 1. Bu belge ne işe yarar
@@ -29,6 +29,8 @@ portfolyo/
 **Adlandırma:** `{sıra}-{ekran}-{cihaz}.png`; sıra iki haneli, ekran Türkçe ASCII kebab-case, cihaz `masaustu` / `mobil` / `tablet`. Sıra, anlatı sırasıdır (vitrin → ana özellik → mobil → panel).
 
 **Üretim:** `pnpm screenshots` → `tests/e2e/ekran-goruntusu.spec.ts` ([iskelet](../iskelet/tests/e2e/ekran-goruntusu.spec.ts)). Liste plan §21'den `portfolyo/ekranlar.json`'a aktarılır.
+
+**Hazırlık adımları:** bir ekran tıklama ya da form doldurma sonrasındaysa (ışık kutusu açık, sihirbazın ikinci adımı) kayda `hazirla` dizisi yazılır: `{ "doldur": seçici, "metin": … }`, `{ "tikla": seçici }`, `{ "bekle": seçici }` (Playwright seçicileri). Yerel `<dialog>` için `dialog[open]` kullanılır; `[role=dialog]` CSS seçicisi örtük rolü görmez. Panel ekranları `"panel": true` ile e2e'nin oturum dosyasını kullanır. Belirteçli bir sayfa (takip bağlantısı) gerekiyorsa yol yer tutucusu (`{takip}`) projenin testinde veritabanından üretilir; paralel işçilerde aynı belirteç için sabit bir tohumdan türetilir. Yakınlaştırma gibi geç yüklenen görseller çekim anında boş kalabilir; çekilen her görüntü açılıp bakılır.
 
 | Ayar | Masaüstü | Mobil |
 |---|---|---|
@@ -97,6 +99,7 @@ portfolyo/
 | Yer | İçerik |
 |---|---|
 | README (depo) | Kapak mockup'ı, canlı demo bağlantısı, özellikler, teknoloji, kurulum, ekran görüntüsü ızgarası |
+| Site alt bilgisi | "Created by Talha Keskin" imzası her sitede ([17 §3](17-icerik-ve-demo-verisi.md#3-kurgusal-kimlikler)) |
 | Kişisel site / portfolyo kartı | Kapak + ≤ 160 karakter açıklama + etiketler |
 | GitHub depo açıklaması | İngilizce, ≤ 350 karakter; konular (topics) |
 | OG görseli | Demo sitesinin kendi OG görseli kapak mockup'ından türetilebilir |
@@ -107,7 +110,8 @@ portfolyo/
 - [ ] `mockup/01-kapak.png` 2560 × 1600, masaüstü + telefon, farklı ekranlar
 - [ ] `portfolyo.md` tüm bölümler dolu, her görselin başlık + açıklaması var
 - [ ] Rakamlar ölçüm kaynaklı ve tarihli
-- [ ] Görsellerde gerçek kişi verisi, gerçek telefon / e-posta yok
+- [ ] Görsellerde gerçek kişi verisi yok; görünen telefon yalnızca geliştiricinin hattı (`0542 311 58 88`), e-postalar `example.com`
+- [ ] Panel görüntüleri `pnpm db:reset` sonrası: e2e artığı ("E2E Ziyaretçi" gibi) yok
 - [ ] Demo adresi açık, `noindex` (demo), demo şeridi görünür
 - [ ] README güncel
 
@@ -119,9 +123,11 @@ portfolyo/
 | PO-02 | Mockup | Kodla çizilen çerçeve | Lisans sorunu yok, projeye göre renk; referans kapak görselinin düzeni korunur. |
 | PO-03 | Demo şeridi | Görüntülerde görünür | Kurgusal içeriğin dürüst sunumu. |
 | PO-04 | Portfolyo planı | Proje başında (plan §21) | Ekranlar en başından vitrine göre tasarlanır **[+]**. |
+| PO-05 | Hazırlık adımları ve yer tutucular | `ekranlar.json` içinde `hazirla`, yolda `{…}` | İskeletin ilk sürümü planın ışık kutusu, sihirbaz ve takip ekranlarını alamıyordu (Levha D-051). |
 
 ## 10. Değişiklik kaydı
 
 | Tarih | Sürüm | Değişiklik |
 |---|---|---|
 | 2026-10-16 | v1.0 | İlk sürüm. |
+| 2026-10-30 | v1.1 | Hazırlık adımları, panel oturumu ve yer tutucular (PO-05, D-051); alt bilgi imzası; kontrol listesinde telefon ve e2e artığı. |

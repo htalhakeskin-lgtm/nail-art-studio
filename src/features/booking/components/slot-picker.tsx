@@ -28,7 +28,7 @@ export function DayStrip({
   hrefFor: (date: string) => Route;
 }) {
   const box =
-    "flex h-20 w-16 shrink-0 snap-start flex-col items-center justify-center gap-0.5 rounded-[1.1rem] border";
+    "flex h-20 w-16 shrink-0 snap-start flex-col items-center justify-center gap-0.5 rounded-lg border";
   return (
     <ul
       aria-label="Günler"
@@ -69,7 +69,7 @@ export function DayStrip({
                 className={cn(
                   box,
                   day.date === chosen
-                    ? "border-transparent bg-primary text-primary-foreground shadow-glow"
+                    ? "border-transparent bg-primary text-primary-foreground"
                     : "bg-surface hover:bg-surface-muted",
                 )}
               >
@@ -105,9 +105,9 @@ export function TimeGrid({
                   href={hrefFor(slot.clock)}
                   aria-current={slot.clock === chosen ? "time" : undefined}
                   className={cn(
-                    "flex min-h-11 items-center justify-center rounded-full border text-sm font-semibold tabular-nums",
+                    "flex min-h-11 items-center justify-center rounded-md border text-sm font-semibold tabular-nums",
                     slot.clock === chosen
-                      ? "border-transparent bg-primary text-primary-foreground shadow-glow"
+                      ? "border-transparent bg-primary text-primary-foreground"
                       : "bg-surface hover:bg-surface-muted",
                   )}
                 >

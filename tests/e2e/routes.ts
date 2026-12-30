@@ -27,6 +27,12 @@ export const publicRoutes = [
   "/bu-sayfa-yok", // 404 page
 ] as const;
 
+/** For gorsel-kalitesi.spec.ts: pages where a picture may come back, and the 404 page. */
+export const galleryRoutes: readonly string[] = publicRoutes.filter((path) =>
+  path.startsWith("/galeri"),
+);
+export const notFoundRoute = "/bu-sayfa-yok";
+
 /** Visited with the demo admin session (tests/e2e/panel.spec.ts signs in first). */
 export const panelRoutes = [
   "/panel",

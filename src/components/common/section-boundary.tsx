@@ -22,7 +22,7 @@ function SectionFallback({ title }: { title: string }, { retry }: ErrorInfo) {
           onClick={() => {
             retry();
           }}
-          className="min-h-11 rounded-full border border-input px-5 font-semibold"
+          className="min-h-11 rounded-md border border-input px-5 font-semibold"
         >
           Tekrar dene
         </button>

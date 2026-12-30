@@ -1,6 +1,7 @@
-import { CalendarHeart, MessageCircle } from "lucide-react";
+import { CalendarCheck, MessageCircle } from "lucide-react";
 import Link from "next/link";
 
+import { LogoMark } from "@/components/common/logo-mark";
 import { Button } from "@/components/ui/button";
 import { siteNav } from "@/config/navigation";
 import { getSiteSettings, instagramHref, phoneHref, whatsappHref } from "@/features/site";
@@ -15,14 +16,17 @@ import { SiteNav } from "./site-nav";
 export async function SiteHeader() {
   const settings = await getSiteSettings();
   return (
-    <header className="sticky top-0 z-40 border-b border-border/70 bg-background/90 backdrop-blur">
+    <header className="site-header sticky top-0 z-40 border-b bg-background/95 backdrop-blur">
       <div className="container-page flex h-16 items-center justify-between gap-4">
-        <Link href="/" className="flex min-h-11 flex-col justify-center leading-none">
-          <span className="font-display text-xl font-semibold tracking-tight">
-            {settings.company.name}
-          </span>
-          <span className="mt-1 text-[0.7rem] tracking-[0.2em] text-muted-foreground uppercase">
-            {settings.company.owner}
+        <Link href="/" className="group flex min-h-11 items-center gap-3 leading-none">
+          <LogoMark className="h-9 w-7 shrink-0" />
+          <span>
+            <span className="block font-display text-lg font-bold tracking-tight">
+              {settings.company.name}
+            </span>
+            <span className="mt-1 block text-xs text-muted-foreground">
+              {settings.company.owner}
+            </span>
           </span>
         </Link>
         <div className="flex items-center gap-2">
@@ -35,7 +39,7 @@ export async function SiteHeader() {
           </Button>
           <Button asChild className="hidden md:inline-flex">
             <Link href="/randevu">
-              <CalendarHeart aria-hidden="true" />
+              <CalendarCheck aria-hidden="true" />
               Randevu al
             </Link>
           </Button>

@@ -39,7 +39,7 @@ export default async function ContentPage({ searchParams }: PageProps<"/panel/ic
 
   return (
     <>
-      <h1 className="text-3xl font-medium">İçerik</h1>
+      <h1 className="text-3xl font-bold">İçerik</h1>
       {saved && (
         <p
           role="status"
@@ -50,7 +50,7 @@ export default async function ContentPage({ searchParams }: PageProps<"/panel/ic
       )}
 
       <section aria-labelledby="sayfa-metinleri" className="mt-8">
-        <h2 id="sayfa-metinleri" className="text-xl font-medium">
+        <h2 id="sayfa-metinleri" className="text-xl font-semibold">
           Sayfa metinleri
         </h2>
         <ul className="mt-3 space-y-3">
@@ -76,7 +76,7 @@ export default async function ContentPage({ searchParams }: PageProps<"/panel/ic
 
       <section aria-labelledby="sss-baslik" className="mt-10">
         <div className="flex flex-wrap items-center justify-between gap-3">
-          <h2 id="sss-baslik" className="text-xl font-medium">
+          <h2 id="sss-baslik" className="text-xl font-semibold">
             Sık sorulan sorular
           </h2>
           <Button asChild size="sm">

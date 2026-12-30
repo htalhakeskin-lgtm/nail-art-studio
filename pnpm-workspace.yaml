@@ -36,3 +36,9 @@ auditConfig:
     - GHSA-2m5v-pch6-74hx # undici — TLS cert validation bypass via dropped Agent options
     - GHSA-qrxm-fqhp-jwvm # undici — DoS via TLS 1.2 certificate-changing renegotiation
     - GHSA-3f7j-7jwc-fxfj # systeminformation — Windows command injection in services()
+
+# Patched transitive versions (15-git-ve-ci §6). Drop a line once its parents ask for it themselves.
+overrides:
+  cross-spawn: ">=7.1.1 <8"
+  es-toolkit: ">=1.53.1 <2"
+  vite: ">=8.3.7 <9"

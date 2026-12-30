@@ -17,7 +17,7 @@ export default async function DemoOutboxPage() {
 
   return (
     <>
-      <h1 className="text-3xl font-medium">Demo kutusu</h1>
+      <h1 className="text-3xl font-bold">Demo kutusu</h1>
       <p className="mt-2 max-w-prose text-muted-foreground">
         Demo modunda site hiçbir e-posta ya da WhatsApp mesajı göndermez; gönderilecek olan mesajlar
         burada görünür ve 30 gün sonra silinir.

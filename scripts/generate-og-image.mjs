@@ -10,29 +10,30 @@ const base = process.argv[2] ?? "http://localhost:3000";
 const home = await (await fetch(base)).text();
 const css = [...home.matchAll(/href="(\/_next\/static\/[^"]+\.css)"/g)].map((m) => m[1]);
 
-const html = `<!doctype html><html lang="tr"><head><meta charset="utf-8">
+// next/font puts its variables on <html>: carry the same class over.
+const fontClass = /<html[^>]*class="([^"]*)"/.exec(home)?.[1] ?? "";
+const html = `<!doctype html><html lang="tr" class="${fontClass}"><head><meta charset="utf-8">
 ${css.map((href) => `<link rel="stylesheet" href="${base}${href}">`).join("")}
 <style>
-  body { margin: 0; width: 1200px; height: 630px; overflow: hidden;
-    background: radial-gradient(circle at 15% 20%, #f3e3ff 0, transparent 45%),
-      radial-gradient(circle at 85% 90%, #ffe1ec 0, transparent 50%), #fff7fb; }
-  .wrap { display: flex; height: 100%; align-items: center; gap: 56px; padding: 0 72px; }
-  .text { flex: 1; color: #3b1f33; font-family: Manrope, sans-serif; }
-  .eyebrow { font-weight: 700; color: #b0336e; font-size: 26px; letter-spacing: 0.02em; }
-  h1 { font-family: Fraunces, serif; font-variation-settings: "SOFT" 100; font-weight: 500;
-    font-size: 76px; line-height: 1.05; margin: 18px 0 22px; }
-  em { color: #b0336e; }
-  p { font-size: 28px; margin: 0; color: #6b4a5f; }
-  .photo { width: 400px; height: 500px; border-radius: 200px 200px 28px 28px; overflow: hidden;
-    border: 12px solid #fff; box-shadow: 0 30px 60px -30px rgba(176, 51, 110, 0.5); rotate: 2deg; }
-  .photo img { width: 100%; height: 100%; object-fit: cover; }
+  html, body { margin: 0; width: 1200px; height: 630px; overflow: hidden; background: #f5f6f7; }
+  .wrap { display: grid; grid-template-columns: 1fr 520px; height: 630px; }
+  .text { display: flex; flex-direction: column; justify-content: space-between;
+    padding: 64px 40px 60px 64px; color: #11141c; }
+  .eyebrow { font-weight: 700; font-size: 26px; }
+  .eyebrow b { color: #1748e0; }
+  h1 { font-family: var(--font-display); font-weight: 800; font-size: 118px; line-height: 0.92;
+    letter-spacing: -0.035em; margin: 0; }
+  p { font-size: 27px; line-height: 1.4; margin: 0; color: #4c5361; }
+  img { width: 520px; height: 630px; object-fit: cover; object-position: 50% 70%; display: block; }
+  .bar { position: absolute; left: 0; bottom: 0; width: 680px; height: 14px; background: #1748e0; }
 </style></head><body><div class="wrap">
   <div class="text">
-    <div class="eyebrow">Kadıköy · Moda</div>
-    <h1 lang="en">Nail Art Studios</h1>
-    <p>Kalıcı oje, jel, protez tırnak ve el boyaması nail art.<br>Online randevu · Fiyat için WhatsApp</p>
+    <div class="eyebrow"><b>Bahadır Karasu</b> · Kadıköy, Moda</div>
+    <h1 lang="en">Nail Art<br>Studios</h1>
+    <p>Kalıcı oje, jel, protez ve el boyaması nail art.<br>Herkes için. Online randevu.</p>
   </div>
-  <div class="photo"><img src="${base}/demo/hero-puantiye-960.webp" alt=""></div>
+  <img src="${base}/demo/galeri-siyah-beyaz-girdap-1600.webp" alt="">
+  <div class="bar"></div>
 </div></body></html>`;
 
 const browser = await chromium.launch();

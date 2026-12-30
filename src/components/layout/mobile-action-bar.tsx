@@ -1,4 +1,4 @@
-import { CalendarHeart, MapPin, MessageCircle, Phone } from "lucide-react";
+import { CalendarCheck, MapPin, MessageCircle, Phone } from "lucide-react";
 import Link from "next/link";
 
 import { directionsHref, getSiteSettings, phoneHref, whatsappHref } from "@/features/site";
@@ -20,8 +20,11 @@ export async function MobileActionBar() {
       <ul className="grid grid-cols-4">
         <li>
           {/* Full cell, no padding: the bar keeps exactly --action-bar-h (site-shell reserve). */}
-          <Link href="/randevu" className={`${item} bg-primary text-primary-foreground`}>
-            <CalendarHeart aria-hidden="true" className="size-5" />
+          <Link
+            href="/randevu"
+            className={`${item} bg-primary text-primary-foreground [--tap:var(--primary-foreground)]`}
+          >
+            <CalendarCheck aria-hidden="true" className="size-5" />
             Randevu al
           </Link>
         </li>

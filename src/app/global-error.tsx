@@ -10,7 +10,7 @@ export default function GlobalError({ error, retry }: GlobalErrorProps) {
     <html lang="tr">
       <body className="flex min-h-dvh items-center justify-center p-4">
         <main className="max-w-prose text-center">
-          <h1 className="text-3xl font-medium">Bir sorun oluştu</h1>
+          <h1 className="text-3xl font-bold">Bir sorun oluştu</h1>
           <p className="mt-4 text-muted-foreground">
             Site şu an açılamadı. Lütfen birkaç saniye sonra tekrar deneyin.
             {error.digest && <> Destek kodu: {error.digest}</>}
@@ -18,7 +18,7 @@ export default function GlobalError({ error, retry }: GlobalErrorProps) {
           <button
             type="button"
             onClick={retry}
-            className="mt-8 min-h-12 rounded-full bg-primary px-6 font-semibold text-primary-foreground"
+            className="mt-8 min-h-12 rounded-md bg-primary px-6 font-semibold text-primary-foreground"
           >
             Tekrar dene
           </button>

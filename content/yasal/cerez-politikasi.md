@@ -1,7 +1,7 @@
 ---
 baslik: Çerez Politikası
-surum: 1.0
-yururluk: 2026-10-16
+surum: 1.1
+yururluk: 2026-12-30
 ---
 
 <!--
@@ -13,7 +13,7 @@ Liste, sitede GERÇEKTEN kullanılan çerezlerle doldurulur (tarayıcıdan doğr
 
 # Çerez Politikası
 
-**Son güncelleme:** 16 Ekim 2026 · **Sürüm:** 1.0
+**Son güncelleme:** 30 Aralık 2026 · **Sürüm:** 1.1
 
 ## 1. Çerez nedir
 
@@ -30,6 +30,12 @@ Yalnızca yönetim paneline giriş yapan stüdyo yetkilisinin tarayıcısında, 
 - **Kategori:** Zorunlu
 - **Süre:** En fazla 7 gün
 - **Açıklama:** Yönetici oturumunu doğrular. Ziyaretçilerin tarayıcısına yazılmaz.
+
+### Tarayıcınızda sakladığımız tercihler
+
+Bunlar çerez değildir, sunucumuza gönderilmez ve sizi tanımlamaz. Yalnızca siz ilgili düğmeyi kullandığınızda yazılır:
+
+- **`hareket`** (yerel depolama): alt bilgideki "Hareket" anahtarıyla seçtiğiniz görünüm (hareketli ya da sakin). Siz silene kadar kalır.
 
 ## 3. Tercihlerinizi yönetme
 

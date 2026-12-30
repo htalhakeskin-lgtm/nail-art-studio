@@ -18,7 +18,7 @@ export default async function EditGalleryItemPage({ params }: PageProps<"/panel/
   return (
     <>
       <Breadcrumbs items={[{ label: "Galeri", href: "/panel/galeri" }]} current={item.title} />
-      <h1 className="mt-4 text-3xl font-medium break-words">{item.title}</h1>
+      <h1 className="mt-4 text-3xl font-bold break-words">{item.title}</h1>
       <div className="mt-8">
         <GalleryItemForm
           initial={{

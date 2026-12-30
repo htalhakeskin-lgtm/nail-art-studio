@@ -20,11 +20,11 @@ export function SiteNav({ items }: { items: readonly NavItem[] }) {
                 href={item.href}
                 aria-current={current ? "page" : undefined}
                 className={cn(
-                  "inline-flex min-h-11 items-center rounded-full px-4 text-sm font-semibold transition-colors duration-(--duration-fast) hover:bg-surface-muted lg:min-h-9",
-                  current && "bg-surface-muted text-brand",
+                  "inline-flex min-h-11 items-center px-3 text-sm font-semibold hover:text-brand lg:min-h-9",
+                  current && "text-brand",
                 )}
               >
-                {item.label}
+                <span className={cn(current && "link-line")}>{item.label}</span>
               </Link>
             </li>
           );

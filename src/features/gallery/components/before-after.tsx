@@ -43,7 +43,7 @@ export function BeforeAfter({
 
   return (
     <figure ref={figure} data-nudge={seen ? "on" : undefined} className="space-y-2">
-      <div className="relative aspect-[4/5] overflow-hidden rounded-[1.5rem] bg-surface-muted select-none">
+      <div className="relative aspect-[4/5] overflow-hidden rounded-lg bg-surface-muted select-none">
         <Image src={before.src} alt={before.alt} fill sizes={sizes} className="object-cover" />
         <div className="absolute inset-0" style={{ clipPath: `inset(0 0 0 ${String(position)}%)` }}>
           <Image src={after.src} alt={after.alt} fill sizes={sizes} className="object-cover" />
@@ -53,14 +53,14 @@ export function BeforeAfter({
           className="pointer-events-none absolute inset-y-0 w-0.5 -translate-x-1/2 bg-surface shadow"
           style={{ left: `${String(position)}%` }}
         >
-          <span className="nudge absolute top-1/2 left-1/2 flex size-11 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-surface text-brand shadow-glow">
+          <span className="nudge absolute top-1/2 left-1/2 flex size-11 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border bg-surface text-brand">
             ⇆
           </span>
         </div>
-        <span className="pointer-events-none absolute top-3 left-3 rounded-full bg-surface/90 px-2.5 py-0.5 text-xs font-semibold">
+        <span className="pointer-events-none absolute top-3 left-3 rounded-md bg-surface/90 px-2.5 py-0.5 text-xs font-semibold">
           Öncesi
         </span>
-        <span className="pointer-events-none absolute top-3 right-3 rounded-full bg-surface/90 px-2.5 py-0.5 text-xs font-semibold">
+        <span className="pointer-events-none absolute top-3 right-3 rounded-md bg-surface/90 px-2.5 py-0.5 text-xs font-semibold">
           Sonrası
         </span>
         <input

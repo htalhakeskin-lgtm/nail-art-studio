@@ -74,7 +74,7 @@ export default async function AppointmentsPage({ searchParams }: PageProps<"/pan
   return (
     <>
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <h1 className="text-3xl font-medium">Randevular</h1>
+        <h1 className="text-3xl font-bold">Randevular</h1>
         <Button asChild size="sm">
           <Link href="/panel/randevular/yeni">
             <CalendarPlus aria-hidden="true" />

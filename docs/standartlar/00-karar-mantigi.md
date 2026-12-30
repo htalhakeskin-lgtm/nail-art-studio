@@ -1,6 +1,6 @@
 # Karar Mantığı
 
-> **Durum:** v1.0 · **Son güncelleme:** 2026-10-16
+> **Durum:** v1.3 · **Son güncelleme:** 2026-12-23
 > **Kararlar:** [Bölüm 11](#11-kararlar)
 
 ## 1. Bu belge ne işe yarar
@@ -24,6 +24,7 @@ Her adımın çıktısı `proje-plani.md`'de belirli bir bölüme yazılır. Bir
 | K7 | CRM ve süreç yapısı | Satış / randevu / sipariş akışı | Süreç tipi ve aşamalar | §13 |
 | K8 | Yönetim paneli modülleri | K1 + seçilen özellikler | Modül listesi + rol matrisi | §8, §12 |
 | K9 | Kalite kapıları seviyesi | K1 | Test ve kapı listesi | §18 |
+| K10 | Tasarım konsepti | Sektör modülü §10 + araştırma §9 (referanslar, görsel bulunabilirliği) | İki konsept önerisi → onayda seçilen; token, sahne, görsel yönü | §11 |
 
 Zincir sırayla işler; sonraki bir karar öncekini değiştiriyorsa (ör. K5'te ödeme çıktı, seviye S4'e çıkmalı) zincir o noktadan yeniden yürütülür ve plana yazılır.
 
@@ -111,7 +112,8 @@ Kütüphane: veritabanı olan her V1 projesinde **Better Auth** (veriler kendi v
 | Arama | PostgreSQL (`pg_trgm` + arama anahtarı kolonu). Meilisearch yalnızca ~10.000+ kayıt ya da yazım hatası toleransı şartsa. |
 | Hız sınırı | PostgreSQL tabanlı (ek servis yok). Trafik yüksekse Upstash Redis. |
 | Analitik | Çerezsiz: Vercel Web Analytics ya da Plausible / Umami. GA4 + piksel yalnızca reklam ölçümü gerekiyorsa ve çerez onayıyla. |
-| Barındırma | Demo / portfolyo: Vercel Hobby. Ticari teslim: Vercel Pro ya da müşteri hesabı; alternatif Docker + VPS ([16 §6](16-ortamlar-ve-yayin.md#6-vercel-ve-barındırma)). |
+| Barındırma | Demo / portfolyo: Vercel Hobby. Ticari teslim: Vercel Pro ya da müşteri hesabı. **VPS varyantı** (Docker + Caddy, [16 §6.1](16-ortamlar-ve-yayin.md#61-vps-varyantı-docker--caddy)): uzun bağlantı (SSE, `LISTEN/NOTIFY`, canlı ekran), yurt içi veri ya da sabit maliyet şartsa. Cache Components açıksa veritabanı okuyan her sayfa `connection()` ile başlar; derleme veritabanı okumaz. |
+| Gerçek zaman | Canlı ekran (masa / sipariş / mutfak / sıra) varsa SSE + PostgreSQL `LISTEN/NOTIFY` (VPS varyantı) ya da yoklama; olay yalnızca "şu değişti" işareti taşır ([12 PF-09](12-performans.md#9-kararlar)). |
 
 ## 6. K4 — Paket tetikleyicileri
 
@@ -203,9 +205,27 @@ Süreç tipleri: uzun satış (huni), randevu merkezli, sipariş merkezli, başv
 
 Panel her seviyede mobil uyumludur; telefonda alt sekme çubuğu kullanılır ([13-yonetim-paneli](13-yonetim-paneli.md)).
 
+## 9a. Demo mu, gerçek müşteri mi
+
+Faz 0'ın ilk sorusu budur; cevabı K1–K3'ü ve akışın birkaç adımını değiştirir. Belirsizse demo varsayılır. Üç yol vardır; **ön gösterim**, gerçek ve adı belli bir işletmeye satmak için önceden yapılan demodur. Görüşme olumlu biterse gerçek müşteri yoluna geçer.
+
+| Konu | Demo / portfolyo | Ön gösterim (adı belli işletmeye) | Gerçek müşteri |
+|---|---|---|---|
+| Kaynak belge | Bu sistemin şablonlarıyla yazılan plan | Aynı plan; araştırma işletmenin **mevcut dijital kanallarından** (randevu platformu, Google / dizin kaydı, Instagram) beslenir: fiyat, saat, kadro, şube çoğu zaman en güvenilir orada ([araştırma §0](../sablonlar/arastirma-ozeti.md)) | Aynı plan şablonu. Müşterinin mevcut belgeleri (eski gereksinim, teklif) araştırmaya girdi olur, plan onaylanınca `docs/arsiv/`'e taşınır ve plan §0'da "yürürlükten kalktı" diye yazılır |
+| Barındırma | Vercel Hobby | Vercel Hobby (sunum süresince); görüşmede barındırma, alan adı ve SMS için maliyet tablosu hazır olur | Vercel Pro ya da VPS varyantı; seçim ADR |
+| Ortamlar | Yerel, önizleme, demo | Yerel, demo | Yerel, test (canlıdan önce aynı imaj), canlı |
+| İçerik | Kurgusal, işaretli; geliştiricinin telefonu | İşletmenin **gerçek, herkese açık** bilgileri (ad, adres, hizmet, fiyat). Telefon sunuma kadar geliştiricinin, sunumdan önce işletme sahibinin onayıyla onun numarası. Müşteri ve randevu verisi kurgusal (`000` blok); kurgusal yorum yok. Demo notu sunumdan önce en aza iner (alt bilgi + yasal metin) | İşletmenin gerçek bilgileri panelden girilir; kodda işletme bilgisi yok. Gerçek fotoğraf gelene dek açık lisanslı yer tutucu, panelden değiştirilir |
+| İlerleme | Dilim → PR → birleştir | Demo ile aynı. Sunumdan önce [sunum notu](../sablonlar/sunum-notu.md) yazılır: giriş bilgileri, gösterim sırası, maliyetler, olası sorular | Aynı dilim döngüsü + **iterasyon sonu müşteri revizyonu** ([AKIS Faz 4](../AKIS.md#faz-4--geliştirme-dikey-dilimler)) |
+| Kullanıcının istek listesi | — | Görüşmeden dönen istekler gerçek müşteri yolundaki gibi ele alınır; her biri K- kararı + dilim | Her madde ayrı ele alınır: kök neden → plan (K- kararı) → dilim. Sonuç maddeler hâlinde, hangi PR'da olduğuyla raporlanır |
+| Yayın | Tek komut | Tek komut; anlaşma olunca gerçek müşteri yayınına geçiş (§9a sonu) | `docs/runbook.md`; yedek, prova, izleme, stres testi, anahtar kasası teslimi ([16 §8](16-ortamlar-ve-yayin.md#8-demodan-canlıya-geçiş)) |
+
+**Ön gösterimden gerçek müşteriye geçiş:** plan başlığındaki ortam "Gerçek müşteri" olur ve bir K- kararıyla yazılır. `DEMO_MODE` kapanır; dış kanallar (SMS, e-posta) gerçek sağlayıcıya bağlanır; kurgusal müşteri, randevu ve rapor verisi silinir (tohum yalnızca kalıcı içeriği yazar). Yasal metinler işletmenin unvanıyla doldurulur ve hukuki incelemeye gider; alan adı, barındırma ve anahtar kasası [16 §8](16-ortamlar-ve-yayin.md#8-demodan-canlıya-geçiş)'e göre kurulur. Mehmet Elmas Erkek Berberi bu yolla yapıldı: herkese açık fiyat ve kadro bilgisiyle kurulan demo sunuldu, işletme sahibi beğendi ve aynı hafta dört istek getirdi.
+
+Golden Börekçilik (site + QR menü + masa takibi + panel) bu ayrım yazılmadan önce yapıldı. Skill yalnızca standart kaynağı olarak kullanıldı, çünkü akış demo varsayımlarıyla doluydu (DEMO_MODE, Vercel, geliştirici telefonu). Bu bölüm o boşluğu kapatır.
+
 ## 10. Soru politikası (Faz 0)
 
-Soru yalnızca cevabı şu kararlardan birini değiştiriyorsa sorulur: seviye, hesap modeli, teknoloji varyantı, zorunlu paket ya da bir P0 özellik. **En fazla 5 soru**, kısa ve seçenekli.
+İlk soru her zaman "demo mu, gerçek müşteri mi" (§9a); sınıra sayılmaz. Soru yalnızca cevabı şu kararlardan birini değiştiriyorsa sorulur: seviye, hesap modeli, teknoloji varyantı, zorunlu paket ya da bir P0 özellik. **En fazla 5 soru**, kısa ve seçenekli. Gerçek müşteri projesinde **marka varlıkları** (logo, kurumsal renk, fotoğrafların orijinal dosyaları) da bu sınıra dahildir; görsel kalite büyük ölçüde onlara bağlıdır.
 
 Cevap yoksa varsayılanlar:
 
@@ -217,7 +237,7 @@ Cevap yoksa varsayılanlar:
 | Ödeme | Yok |
 | Hesap modeli | §4'teki sorulara göre; şüphede A ya da B |
 | Barındırma | Vercel Hobby (demo) |
-| Tema | Sektörün güven çağrışımlarına göre önerilir, onayda değiştirilebilir |
+| Tema | İki adlı konsept önerilir (sektör modülü §10 tohumları, [20 §3](20-gorsel-kalite.md#3-konsept)); biri sektör klişesinden belirgin biçimde ayrışır. Onay özetinde seçilir. |
 | İletişim kanalları | Telefon + WhatsApp + form; demo'da gerçek numara kullanılmaz |
 
 ## 11. Kararlar
@@ -230,9 +250,14 @@ Cevap yoksa varsayılanlar:
 | KM-04 | L efor | Plana girerse dilimlere bölünür | Tek oturumda bitmeyen iş yarım kalır ve mobil / test adımları atlanır. |
 | KM-05 | Hesap varsayılanı | Gerekmiyorsa yok | Dönüşüm ve KVKK yükü. |
 | KM-06 | Zaman kutuları | Başlangıç değerleri; derslerle kalibre | Sistem yaşayan bir standarttır. |
+| KM-08 | Proje türü | Faz 0'da demo / gerçek müşteri ayrımı; gerçek müşteride test ortamı, revizyon döngüsü, runbook ve teslim | Golden Börekçilik'te akışın demo varsayımları gerçek müşteriye uymadı, skill bırakıldı (D-065). |
+| KM-07 | Tasarım konsepti | Karar zincirinin parçası (K10); onayda iki seçenek | nail-art-studio'da tasarım yönü karar zincirinin dışında kaldı ve sektör varsayılanına düştü. **[+]** |
 
 ## 12. Değişiklik kaydı
 
 | Tarih | Sürüm | Değişiklik |
 |---|---|---|
 | 2026-10-16 | v1.0 | İlk sürüm. |
+| 2026-10-23 | v1.1 | K10 tasarım konsepti; gerçek müşteride marka varlıkları sorusu; tema varsayılanı iki konsept oldu (KM-07). |
+| 2026-12-23 | v1.2 | Demo / gerçek müşteri ayrımı (§9a, KM-08); VPS varyantı ve gerçek zaman alt kararları. |
+| 2026-12-23 | v1.3 | §9a'ya üçüncü yol: ön gösterim (adı belli işletmeye satış demosu) ve gerçek müşteriye geçiş (Mehmet Elmas). |

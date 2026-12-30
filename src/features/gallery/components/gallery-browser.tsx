@@ -30,9 +30,9 @@ import { GalleryGrid } from "./gallery-grid";
 import { Swatch } from "./swatch";
 
 const chip =
-  "inline-flex min-h-11 shrink-0 items-center gap-2 rounded-full border px-4 text-sm font-semibold transition-colors duration-(--duration-fast)";
+  "inline-flex min-h-11 shrink-0 items-center gap-2 rounded-md border px-4 text-sm font-semibold";
 const chipIdle = "border-border bg-surface hover:bg-surface-muted";
-const chipActive = "border-transparent bg-primary text-primary-foreground shadow-glow";
+const chipActive = "border-transparent bg-primary text-primary-foreground";
 
 /**
  * Gallery filters and grid (SCR-004, K-29). Filters live in the URL (`?stil=&renk=&uzunluk=`)
@@ -157,9 +157,7 @@ export function GalleryBrowser({ items }: { items: GalleryCardData[] }) {
         </div>
       </div>
 
-      <div className="mt-6 hidden rounded-[1.5rem] bg-surface-muted p-5 lg:block">
-        {colourAndLength}
-      </div>
+      <div className="mt-6 hidden rounded-lg bg-surface-muted p-5 lg:block">{colourAndLength}</div>
 
       <div className="mt-4 flex flex-wrap items-center justify-between gap-3">
         <p aria-live="polite" className="text-sm font-semibold text-muted-foreground">
@@ -248,7 +246,7 @@ export function GalleryBrowser({ items }: { items: GalleryCardData[] }) {
           )}
         </div>
       ) : (
-        <div className="mt-6 rounded-[1.5rem] border border-dashed bg-surface p-8 text-center">
+        <div className="mt-6 rounded-lg border border-dashed bg-surface p-8 text-center">
           <p className="font-semibold">Bu seçime uyan eser yok</p>
           <p className="mt-1 text-sm text-muted-foreground">
             Bir filtreyi kaldırın ya da aklınızdaki tasarımı WhatsApp&apos;tan gönderin.

@@ -22,8 +22,8 @@ export default async function NotFound() {
     <SiteShell>
       <section className="container-page section-y">
         <div className="mx-auto max-w-prose text-center">
-          <p className="font-display text-6xl text-brand italic">404</p>
-          <h1 className="mt-4 text-3xl font-medium md:text-4xl">Bu sayfayı bulamadık</h1>
+          <p className="font-display text-8xl font-bold text-brand">404</p>
+          <h1 className="mt-4 text-3xl font-bold md:text-4xl">Bu sayfayı bulamadık</h1>
           <p className="mt-4 text-muted-foreground">
             Bağlantı eskimiş ya da adres yanlış yazılmış olabilir. Aşağıdaki sayfalardan devam
             edebilir ya da bize WhatsApp&apos;tan yazabilirsiniz.

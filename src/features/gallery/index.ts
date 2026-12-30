@@ -8,6 +8,7 @@ export { GalleryCard } from "./components/gallery-card";
 export { GalleryGrid } from "./components/gallery-grid";
 export { GalleryPanelList } from "./components/gallery-panel-list";
 export { Swatch } from "./components/swatch";
+export { WorkImageTransition } from "./components/work-image-transition";
 export {
   filterGalleryItems,
   type GalleryFilters,

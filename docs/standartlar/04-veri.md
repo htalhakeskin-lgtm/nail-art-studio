@@ -1,6 +1,6 @@
 # Veri ve Veritabanı
 
-> **Durum:** v1.0 · **Son güncelleme:** 2026-10-16
+> **Durum:** v1.1 · **Son güncelleme:** 2026-12-23
 > **Kararlar:** [Bölüm 12](#12-kararlar)
 
 ## 1. Bu belge ne işe yarar
@@ -19,6 +19,9 @@ PostgreSQL + Drizzle ile şema, tipler, kısıtlar, migration ve seed kuralları
 - `casing: "snake_case"`: TS alanları camelCase, kolonlar snake_case. Tablo adı her tanımda açıkça çoğul yazılır.
 - Şema `src/server/db/schema/` altında özellik başına dosya; ortak kolon yardımcıları `src/server/db/columns.ts` ([iskelet](../iskelet/src/server/db/columns.ts)).
 - İlişkiler `relations()` ile; sorgular gereken kolonları seçer.
+- **Gruplanan ifadedeki sabit parametre olmaz.** `` sql`… at time zone ${"Europe/Istanbul"}` `` parametre olarak gider; aynı ifade SELECT'te `$1`, GROUP BY'da `$6` olunca PostgreSQL ikisini farklı ifade sayar ve 42803 verir. Rapor sorgularındaki saat dilimi gibi sabitler tek bir `sql.raw` değişkeninden yazılır (`const TZ = sql.raw("'Europe/Istanbul'")`).
+- **SELECT içindeki bağlantılı alt sorguda dış sütun nitelikli yazılır.** Drizzle tek tablolu sorgunun SELECT listesinde sütunu tablo adı olmadan yazar (`"customer_id"`); orada `not exists (select … from appointments earlier where earlier.customer_id = …)` iç tablonun kendi sütununa bağlanır ve sessizce yanlış sayar (WHERE'de nitelikli yazar). Dış sütun `` sql.raw('"appointments"."customer_id"') `` ile verilir; entegrasyon testi böyle bir sayımı mutlaka sınar.
+- **Better Auth ek alanları `text` kolon üretir** (`additionalFields`, `type: "string"`). `uuid` kimlikli tabloyla birleştirmede `uuid = text` hatası yalnızca çalışma anında çıkar; birleştirme `::text` dönüşümüyle yazılır, oturumlu panel duman testi bunu yakalar ([14 §5](14-test.md#5-yazım-kuralları)).
 
 ## 4. Tipler
 
@@ -119,6 +122,8 @@ ALTER TABLE appointments
 - `scripts/seed.ts`: belirlenimci (sabit rastgele tohum), Türkçe, gerçekçi; hacim seviyeye göre ([17](17-icerik-ve-demo-verisi.md)).
 - Tarihler "bugün"e göre göreli üretilir (geçmiş, bugün, gelecek randevular); demo her gün canlı görünür.
 - Uç durumlar bilerek eklenir: uzun başlık, görselsiz kayıt, boş kategori, iptal edilmiş randevu, eksi bakiye (varsa).
+- **Raporun okuduğu her sütun gerçekçi doldurulur.** Tohum satırları ekleme anında "oluşturursa" `created_at` hepsinde aynıdır; ön süre (randevudan kaç gün önce alındı), onay süresi ve saat ısı haritası anlamsızlaşır (Mehmet Elmas'ta gece 03:00'te alınmış randevular ısı haritasında göründü). Rapor eklenirken tohumun o sütunları doldurup doldurmadığına bakılır; yeni alanlar **ayrı bir rastgele akışla** üretilir ki eski raporların rakamları değişmesin.
+- Gelecekteki randevuların oluşturulma anı "şimdi"ye kırpılırsa bugün yığılır; bugünden türetilen sayılar (site sayacı, "bugün alınan") son haftanın ortalamasıyla, bugünün kendisi günün geçen payı kadar üretilir.
 - `pnpm db:reset` = şemayı sıfırla + migrate + seed. `DEMO_MODE=false` iken çalışmaz.
 - Demo yönetici hesabı seed'de oluşur; parolası ortam değişkeninden gelir, depoya yazılmaz.
 
@@ -138,3 +143,4 @@ ALTER TABLE appointments
 | Tarih | Sürüm | Değişiklik |
 |---|---|---|
 | 2026-10-16 | v1.0 | İlk sürüm. |
+| 2026-12-23 | v1.1 | Mehmet Elmas: gruplanan ifadede `sql.raw` sabit, bağlantılı alt sorguda nitelikli sütun, Better Auth `text` ek alanları; tohumda raporun okuduğu sütunlar ve ayrı rastgele akış. |

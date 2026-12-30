@@ -58,7 +58,7 @@ export function AboutForm({ initial }: { initial: AboutFormValues }) {
       </FormField>
 
       <fieldset className="space-y-4">
-        <legend className="font-display text-xl font-medium">Nasıl çalışıyoruz</legend>
+        <legend className="font-display text-xl font-semibold">Nasıl çalışıyoruz</legend>
         <p className="text-sm text-muted-foreground">
           En az bir, en fazla dört bölüm. Boş bıraktığınız bölüm sitede görünmez.
         </p>

@@ -1,0 +1,575 @@
+/* ------------------------------------------------------------------
+   Motion layer (21-hareket). globals.css: `@import "./motion.css";` after tailwindcss.
+
+   html[data-motion] is written before the first paint (motion-script.tsx): "full" or "calm";
+   [data-seen] by motion-runtime.tsx. Without JavaScript the attribute is missing and everything
+   simply stands there. The project sets the four tokens below to its concept (plan §11.7) and
+   adds its own signature; the rest stays as it is.
+   ------------------------------------------------------------------ */
+@custom-variant calm (html[data-motion="calm"] &);
+
+:root {
+  --ease-move: cubic-bezier(0.2, 0.8, 0.2, 1); /* a brush: quick on, slow off */
+  --rise: 1.75rem; /* how far things travel */
+  --tap: var(--primary); /* light under the finger; set `--tap` again on a primary button */
+  --fill: var(--foreground); /* what runs through a .btn-fill on hover */
+}
+
+/* ---------- 1. Every control answers (lib/touch-motion.ts) ---------- */
+@layer base {
+  :where(
+    button,
+    summary,
+    select,
+    input,
+    textarea,
+    a,
+    [role="option"],
+    label:has(input:is([type="checkbox"], [type="radio"]))
+  ) {
+    transition:
+      scale 220ms var(--ease-move),
+      color 150ms ease-out,
+      background-color 150ms ease-out,
+      border-color 150ms ease-out,
+      box-shadow 220ms ease-out;
+  }
+}
+
+/* `transition-colors` on a control would drop the press; `.press` brings both. */
+.press {
+  transition:
+    transform 220ms var(--ease-move),
+    scale 220ms var(--ease-move),
+    color 150ms ease-out,
+    background-color 150ms ease-out,
+    border-color 150ms ease-out;
+}
+
+/* `scale`, not `transform`: a leaning button gives way too. */
+:is(button, summary, select, .press, [role="option"]):active {
+  scale: 0.955;
+}
+
+:is(label:has(input:is([type="checkbox"], [type="radio"])), .lift):active {
+  scale: 0.985;
+}
+
+/* Drawn over the control in use, never in the way. */
+.tap-layer,
+.tap-frame {
+  position: fixed;
+  z-index: 60;
+  pointer-events: none;
+}
+
+.tap-layer {
+  overflow: hidden;
+}
+
+.tap-ring {
+  position: absolute;
+  border-radius: 50%;
+  background: radial-gradient(circle, transparent 35%, currentColor 100%);
+}
+
+.tap-frame {
+  border: 2px solid currentColor;
+  transform-origin: 0 0;
+}
+
+/* Buttons fill from the left. */
+.btn-fill {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+}
+
+.btn-fill::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--fill);
+  transform: scaleX(0);
+  transform-origin: 100% 50%;
+  transition: transform 460ms var(--ease-move);
+}
+
+@media (hover: hover) {
+  .btn-fill:hover::before {
+    transform: scaleX(1);
+    transform-origin: 0 50%;
+  }
+}
+
+/* A form on its way: a line runs along its button (`data-pending`). */
+.btn-fill[data-pending]::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: 2px;
+  background: currentColor;
+  animation: pending-run 1100ms var(--ease-move) infinite;
+}
+
+@keyframes pending-run {
+  from {
+    transform: translate3d(-100%, 0, 0);
+  }
+  to {
+    transform: translate3d(100%, 0, 0);
+  }
+}
+
+/* The tick is drawn: `<input class="peer sr-only"><span class="check-box"><svg><path pathLength="1">`. */
+.check-box {
+  transition:
+    background-color 180ms ease-out,
+    border-color 180ms ease-out;
+}
+
+.check-box path {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  transition: stroke-dashoffset 300ms var(--ease-move);
+}
+
+:checked + .check-box path {
+  stroke-dashoffset: 0;
+}
+
+/* Icons say what their button does. */
+:is(a, button, summary) > svg.lucide {
+  transition:
+    translate 320ms var(--ease-move),
+    rotate 320ms var(--ease-move),
+    scale 320ms var(--ease-move);
+}
+
+html[data-motion="full"] :is(a, button, summary):active > svg.lucide {
+  scale: 0.8;
+}
+
+@media (hover: hover) {
+  html[data-motion="full"] :is(a, button, summary):hover > svg.lucide {
+    scale: 1.14;
+
+    &:is(.lucide-arrow-right, .lucide-chevron-right, .lucide-log-out) {
+      translate: 0.22rem 0;
+    }
+    &:is(.lucide-arrow-left, .lucide-chevron-left) {
+      translate: -0.22rem 0;
+    }
+    &:is(.lucide-arrow-up, .lucide-chevron-up) {
+      translate: 0 -0.18rem;
+    }
+    &:is(.lucide-arrow-down, .lucide-chevron-down, .lucide-download) {
+      translate: 0 0.18rem;
+    }
+    &:is(.lucide-x, .lucide-plus) {
+      rotate: 90deg;
+    }
+  }
+}
+
+/* Links in a sentence draw their line again. */
+.link-line {
+  padding-bottom: 0.15em;
+  background: linear-gradient(currentColor, currentColor) 0 100% / 100% 1px no-repeat;
+}
+
+:is(a, button):hover > .link-line,
+a.link-line:hover {
+  animation: redraw 520ms var(--ease-move);
+}
+
+@keyframes redraw {
+  0% {
+    background-position: 100% 100%;
+    background-size: 100% 1px;
+  }
+  50% {
+    background-position: 100% 100%;
+    background-size: 0 1px;
+  }
+  51% {
+    background-position: 0 100%;
+    background-size: 0 1px;
+  }
+  100% {
+    background-position: 0 100%;
+    background-size: 100% 1px;
+  }
+}
+
+/* Cards and rows. */
+.lift {
+  transition:
+    scale 220ms var(--ease-move),
+    transform 460ms var(--ease-move),
+    border-color 200ms ease-out;
+}
+
+.zoom-media {
+  transition: transform 900ms var(--ease-move);
+}
+
+@media (hover: hover) {
+  html[data-motion="full"] .lift:hover {
+    transform: translate3d(0, -0.4rem, 0);
+  }
+
+  /* 1.05 counts towards the sharpness budget (20 §5). */
+  html[data-motion="full"] .group:hover .zoom-media {
+    transform: scale(1.05);
+  }
+}
+
+[data-magnetic],
+[data-tilt] {
+  transition:
+    transform 420ms var(--ease-move),
+    scale 220ms var(--ease-move);
+}
+
+/* Things that open: <details>, <dialog>, a popover menu or sheet. */
+details::details-content {
+  opacity: 0;
+  transform: translate3d(0, -0.4rem, 0);
+  transition:
+    opacity 220ms ease-out,
+    transform 320ms var(--ease-move),
+    content-visibility 320ms allow-discrete;
+}
+
+details[open]::details-content {
+  opacity: 1;
+  transform: none;
+}
+
+dialog[open] {
+  animation: dialog-in 320ms var(--ease-move);
+}
+
+dialog[open]::backdrop {
+  animation: fade-in 220ms ease-out;
+}
+
+@keyframes dialog-in {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 1.25rem, 0) scale(0.97);
+  }
+}
+
+.motion-menu {
+  opacity: 0;
+  transform: translate3d(0, -1rem, 0);
+  transition:
+    opacity 220ms ease-out,
+    transform 380ms var(--ease-move),
+    overlay 380ms allow-discrete,
+    display 380ms allow-discrete;
+}
+
+.motion-menu:popover-open {
+  opacity: 1;
+  transform: none;
+}
+
+@starting-style {
+  .motion-menu:popover-open {
+    opacity: 0;
+    transform: translate3d(0, -1rem, 0);
+  }
+}
+
+.motion-menu:popover-open li {
+  animation: reveal-up 460ms var(--ease-move) calc(var(--n, 0) * 40ms + 60ms) backwards;
+}
+
+/* Messages and new choices that appear in place; `--i` puts them in order. */
+.appear {
+  animation: appear 420ms var(--ease-move) calc(var(--i, 0) * 50ms) backwards;
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 0.6rem, 0);
+  }
+}
+
+/* ---------- 2. First screen: plays with the page, `--d` puts things in order ---------- */
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes reveal-up {
+  from {
+    opacity: 0;
+    transform: translate3d(0, var(--rise), 0);
+  }
+}
+
+@keyframes lead-rise {
+  from {
+    transform: translate3d(0, 1.75rem, 0);
+  }
+}
+
+@keyframes word-rise {
+  from {
+    transform: translate3d(0, 115%, 0) rotate(3deg);
+  }
+}
+
+.enter {
+  animation: reveal-up 900ms var(--ease-move) var(--d, 0ms) backwards;
+}
+
+/* The largest text of a first screen only moves: a fade would hold LCP back until it ends. */
+.enter-lead {
+  animation: lead-rise 900ms var(--ease-move) backwards;
+}
+
+/* Words of a heading: each rises out of its own line (split-text.tsx). */
+.word-line {
+  display: inline-block;
+  clip-path: inset(-0.14em -0.12em -0.2em);
+}
+
+.word {
+  display: inline-block;
+  transform-origin: 0 100%;
+  animation: word-rise 950ms var(--ease-move) var(--d, 0ms) backwards;
+}
+
+/* ---------- 3. Further down: once, when it comes into view ---------- */
+@keyframes reveal-scale {
+  from {
+    opacity: 0;
+    transform: scale(0.92);
+  }
+}
+
+@keyframes reveal-wipe {
+  from {
+    clip-path: inset(-1rem 100% -1rem -1rem);
+  }
+  to {
+    clip-path: inset(-1rem);
+  }
+}
+
+@keyframes draw {
+  from {
+    stroke-dasharray: 1 1;
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dasharray: 1 1;
+    stroke-dashoffset: 0;
+  }
+}
+
+/* A line chart or an ornament draws itself: `<path pathLength={1} class="draw">`. */
+.draw {
+  animation: draw 1300ms var(--ease-move) var(--d, 0ms) backwards;
+}
+
+@media screen {
+  html[data-motion="full"] [data-reveal]:not([data-seen], [data-reveal="words"]),
+  html[data-motion="full"] [data-stagger]:not([data-seen]) > * {
+    opacity: 0;
+  }
+
+  /* What stands inside waits with its first frame until its block is seen. */
+  html[data-motion="full"]
+    :is([data-reveal], [data-stagger]):not([data-seen])
+    :is(.word, .draw, .appear) {
+    animation-play-state: paused;
+  }
+}
+
+html[data-motion="full"] {
+  & [data-reveal=""][data-seen] {
+    animation: reveal-up 950ms var(--ease-move) var(--d, 0ms) backwards;
+  }
+
+  & [data-reveal="scale"][data-seen] {
+    animation: reveal-scale 1000ms var(--ease-move) var(--d, 0ms) backwards;
+  }
+
+  & [data-reveal="wipe"][data-seen] {
+    animation: reveal-wipe 1300ms var(--ease-move) var(--d, 0ms) backwards;
+  }
+
+  & [data-stagger][data-seen] > * {
+    animation: reveal-up 850ms var(--ease-move) calc(var(--n, 0) * 90ms) backwards;
+  }
+}
+
+:is([data-stagger], .motion-menu ul, .panel-page :is(ul, tbody, dl)) {
+  & > :nth-child(2) {
+    --n: 1;
+  }
+  & > :nth-child(3) {
+    --n: 2;
+  }
+  & > :nth-child(4) {
+    --n: 3;
+  }
+  & > :nth-child(5) {
+    --n: 4;
+  }
+  & > :nth-child(6) {
+    --n: 5;
+  }
+  & > :nth-child(7) {
+    --n: 6;
+  }
+  & > :nth-child(n + 8) {
+    --n: 7;
+  }
+}
+
+@keyframes marquee {
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.marquee-track {
+  animation: marquee 46s linear infinite;
+}
+
+.marquee:is(:hover, :focus-within) .marquee-track {
+  animation-play-state: paused;
+}
+
+/* A strip that stands still can be scrolled by hand. */
+html[data-motion="calm"] .marquee {
+  overflow-x: auto;
+}
+
+/* ---------- 4. From page to page (page-transition.tsx in template.tsx) ---------- */
+@keyframes page-out {
+  to {
+    opacity: 0;
+    transform: translate3d(0, -1.25rem, 0);
+  }
+}
+
+@keyframes page-in {
+  from {
+    opacity: 0;
+    transform: translate3d(0, var(--rise), 0);
+  }
+}
+
+::view-transition {
+  pointer-events: none;
+}
+
+::view-transition-old(.page) {
+  animation: page-out 180ms ease-in both;
+}
+
+::view-transition-new(.page) {
+  animation: page-in 520ms var(--ease-move) 120ms both;
+}
+
+/* A picture or title that flies from the list to its own page. */
+::view-transition-group(.morph) {
+  animation-duration: 560ms;
+  animation-timing-function: var(--ease-move);
+}
+
+/* The site header stands still while pages change. */
+.site-header {
+  view-transition-name: site-header;
+}
+
+::view-transition-group(site-header) {
+  z-index: 100;
+  animation: none;
+}
+
+::view-transition-old(site-header) {
+  display: none;
+}
+
+::view-transition-new(site-header) {
+  animation: none;
+}
+
+/* ---------- 5. Panel: the same hand, quicker. Work is not made to wait. ---------- */
+@keyframes panel-rise {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 0.9rem, 0);
+  }
+}
+
+.panel-page > * {
+  animation: panel-rise 460ms var(--ease-move) backwards;
+}
+
+.panel-page > :nth-child(2) {
+  animation-delay: 60ms;
+}
+
+.panel-page > :nth-child(n + 3) {
+  animation-delay: 120ms;
+}
+
+.panel-page :is(ul, tbody, dl) > :is(li, tr, div) {
+  animation: panel-rise 420ms var(--ease-move) calc(var(--n, 0) * 32ms + 120ms) backwards;
+}
+
+/* ---------- 6. Less motion: nothing travels, blocks only fade in ---------- */
+@media (prefers-reduced-motion: reduce) {
+  html:not([data-motion="full"]) {
+    & *,
+    & *::before,
+    & *::after {
+      animation-duration: 1ms !important;
+      animation-delay: 0ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 1ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+html[data-motion="calm"] {
+  & *,
+  & *::before,
+  & *::after {
+    animation-duration: 1ms !important;
+    animation-delay: 0ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 1ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  & .marquee-track {
+    animation: none !important;
+  }
+
+  &::view-transition-old(*),
+  &::view-transition-new(*),
+  &::view-transition-group(*) {
+    animation-duration: 1ms !important;
+    animation-delay: 0ms !important;
+  }
+
+  & .enter,
+  & [data-reveal][data-seen] {
+    animation: fade-in 500ms ease-out backwards !important;
+  }
+}

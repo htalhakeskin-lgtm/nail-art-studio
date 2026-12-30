@@ -1,9 +1,8 @@
-import { CalendarHeart, Clock } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import type { Route } from "next";
 import Link from "next/link";
 import { connection } from "next/server";
 
-import { Button } from "@/components/ui/button";
 import {
   addDays,
   getAvailabilityContext,
@@ -58,27 +57,29 @@ export async function NearestSlots({
   return (
     <NearestSlotsFrame service={service}>
       {slots.length === 0 ? (
-        <p className="mt-6 rounded-xl border border-dashed bg-surface p-5">
+        <p className="rounded-md border border-dashed p-5">
           Önümüzdeki günlerde boş saat görünmüyor. Başka bir hizmet için randevu sayfasına bakın ya
           da WhatsApp&apos;tan yazın.
         </p>
       ) : (
-        <ul className="mt-6 grid gap-3 sm:grid-cols-3">
+        <ul className="grid gap-3 sm:grid-cols-3">
           {slots.map((slot) => (
             <li key={slot.start.toISOString()}>
               <Link
                 href={
                   `/randevu?hizmet=${service.slug}&tarih=${slot.date}&saat=${slot.clock}#adim-bilgi` as Route
                 }
-                className="flex min-h-16 items-center justify-between gap-3 rounded-2xl border bg-surface px-5 py-4 shadow-sm transition-transform hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring motion-reduce:transition-none"
+                className="btn-fill flex min-h-20 items-center justify-between gap-3 rounded-md border px-5 py-4 [--fill:var(--primary)] [--tap:var(--primary-foreground)]"
               >
                 <span>
-                  <span className="block text-sm text-muted-foreground">
+                  <span className="mb-1 block text-sm">
                     {dayLabel(slot.date, today, slot.start)}
                   </span>
-                  <span className="font-display text-2xl">{slot.clock}</span>
+                  <span className="font-display text-3xl leading-none font-bold tabular-nums">
+                    {slot.clock}
+                  </span>
                 </span>
-                <CalendarHeart aria-hidden="true" className="size-5 text-brand" />
+                <ArrowRight aria-hidden="true" className="size-5" />
               </Link>
             </li>
           ))}
@@ -96,23 +97,23 @@ function NearestSlotsFrame({
   children: React.ReactNode;
 }) {
   return (
-    <section aria-labelledby="en-yakin-saatler" className="container-page pb-4">
-      <div className="rounded-[1.75rem] bg-surface-muted p-5 sm:p-8">
-        <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
-          <div>
-            <h2 id="en-yakin-saatler" className="text-2xl font-medium md:text-3xl">
-              En yakın boş saatler
-            </h2>
-            <p className="mt-1 flex items-center gap-2 text-muted-foreground">
-              <Clock aria-hidden="true" className="size-4" />
-              {service.name} · {formatDuration(service.durationMinutes)}
-            </p>
-          </div>
-          <Button asChild variant="outline" size="lg">
-            <Link href="/randevu">Başka hizmet ya da gün seçin</Link>
-          </Button>
+    <section aria-labelledby="en-yakin-saatler" className="on-ink">
+      <div className="container-page grid gap-6 py-9 lg:grid-cols-[1fr_1.9fr] lg:items-center lg:gap-16 lg:py-12">
+        <div>
+          <h2 id="en-yakin-saatler" className="text-2xl font-bold md:text-3xl">
+            En yakın boş saatler
+          </h2>
+          <p className="mt-2 text-muted-foreground">
+            {service.name}, {formatDuration(service.durationMinutes)}.
+          </p>
+          <Link
+            href="/randevu"
+            className="inline-flex min-h-11 items-center font-semibold text-foreground"
+          >
+            <span className="link-line">Başka hizmet ya da gün seçin</span>
+          </Link>
         </div>
-        {children}
+        <div>{children}</div>
       </div>
     </section>
   );
@@ -127,9 +128,9 @@ export function NearestSlotsSkeleton({
   if (!service) return null;
   return (
     <NearestSlotsFrame service={service}>
-      <ul aria-hidden="true" className="mt-6 grid gap-3 sm:grid-cols-3">
+      <ul aria-hidden="true" className="grid gap-3 sm:grid-cols-3">
         {Array.from({ length: SLOT_COUNT }, (_, index) => (
-          <li key={index} className="h-[4.75rem] rounded-2xl bg-surface/70" />
+          <li key={index} className="h-20 rounded-md bg-surface" />
         ))}
       </ul>
       <p className="sr-only">Boş saatler yükleniyor…</p>

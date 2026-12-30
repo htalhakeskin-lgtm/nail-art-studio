@@ -20,7 +20,7 @@ export default async function EditServicePage({ params }: PageProps<"/panel/hizm
         items={[{ label: "Hizmetler", href: "/panel/hizmetler" }]}
         current={service.name}
       />
-      <h1 className="mt-4 text-3xl font-medium break-words">{service.name}</h1>
+      <h1 className="mt-4 text-3xl font-bold break-words">{service.name}</h1>
       <div className="mt-8">
         <ServiceForm initial={toServiceFormValues(service)} />
       </div>

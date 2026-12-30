@@ -17,7 +17,12 @@ export function GalleryGrid({
   eagerCount?: number;
 }) {
   return (
-    <ul className={cn("grid grid-cols-2 gap-3 sm:gap-5 md:grid-cols-3 lg:grid-cols-4", className)}>
+    <ul
+      className={cn(
+        "grid grid-cols-2 gap-x-3 gap-y-8 sm:gap-x-6 sm:gap-y-12 md:grid-cols-3 lg:grid-cols-4",
+        className,
+      )}
+    >
       {items.map((item, index) => (
         <li key={item.slug}>
           <GalleryCard item={item} sizes={gridSizes} eager={index < eagerCount} />

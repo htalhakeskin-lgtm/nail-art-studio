@@ -26,7 +26,7 @@ export default async function LeadsPage({ searchParams }: PageProps<"/panel/tale
 
   return (
     <>
-      <h1 className="text-3xl font-medium">Talepler</h1>
+      <h1 className="text-3xl font-bold">Talepler</h1>
       <p className="mt-2 text-muted-foreground">
         Sitedeki iletişim formundan gelen mesajlar. Yanıtladığınız talebi “Yanıtlandı” olarak
         işaretleyin.

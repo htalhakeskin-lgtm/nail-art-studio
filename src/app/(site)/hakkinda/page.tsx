@@ -1,15 +1,14 @@
 import { Camera, MessageCircle } from "lucide-react";
 import type { Metadata } from "next";
 
-import { Breadcrumbs } from "@/components/common/breadcrumbs";
 import { FramedImage } from "@/components/common/framed-image";
 import { MarkdownContent } from "@/components/common/markdown";
+import { PageHeader } from "@/components/common/page-header";
 import { JsonLd } from "@/components/common/safe-html";
 import { Button } from "@/components/ui/button";
 import { demoImages } from "@/content/demo-images";
 import { getContentBlock } from "@/features/content";
 import { getSiteSettings, instagramHref, personData, whatsappHref } from "@/features/site";
-import { env } from "@/lib/env";
 import { absoluteUrl, jsonLd, pageMetadata } from "@/lib/seo";
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -28,7 +27,7 @@ export default async function AboutPage() {
   const instagram = instagramHref(settings);
 
   return (
-    <article className="container-page section-y">
+    <article>
       <JsonLd
         json={jsonLd(
           personData(settings, {
@@ -37,44 +36,35 @@ export default async function AboutPage() {
           }),
         )}
       />
-      <Breadcrumbs items={[{ label: "Hakkında", href: "/hakkinda" }]} />
-
-      <header className="mt-8 grid items-end gap-10 lg:grid-cols-[1fr_1.1fr] lg:gap-16">
-        <div>
-          {/* Editable text may hold English words: no CSS uppercase under lang="tr" ("NAİL"). */}
-          <p className="text-sm font-semibold tracking-[0.12em] text-muted-foreground">
-            {about.eyebrow}
-          </p>
-          <h1 className="mt-3 text-4xl font-medium tracking-tight md:text-6xl">
-            {settings.company.owner}
-          </h1>
-          <div className="max-w-prose text-lg text-muted-foreground">
+      <PageHeader
+        title={settings.company.owner}
+        crumbs={[{ label: "Hakkında", href: "/hakkinda" }]}
+        lead={
+          <>
+            {/* Editable text may hold English words: no CSS uppercase under lang="tr" ("NAİL"). */}
+            <p className="font-semibold text-brand">{about.eyebrow}</p>
             <MarkdownContent>{about.intro}</MarkdownContent>
-          </div>
-          {env.DEMO_MODE && (
-            <p
-              role="note"
-              className="mt-6 rounded-lg border border-warning/30 bg-warning-muted px-4 py-3 text-sm"
-            >
-              Bu metin örnektir; işletmecinin kendi anlatımıyla değiştirilecek. Görseller
-              temsilîdir.
-            </p>
-          )}
-        </div>
-        <FramedImage image={demoImages.aboutPalette} sizes="(min-width: 1024px) 36rem, 100vw" lcp />
-      </header>
+          </>
+        }
+      />
+      <div className="container-page">
+        <FramedImage
+          image={demoImages.aboutTable}
+          sizes="(min-width: 1024px) 60rem, 100vw"
+          lcp
+          className="-mx-4 rounded-none sm:mx-0 sm:rounded-md lg:ml-auto lg:max-w-[60rem]"
+          imageClassName="aspect-[4/3] object-cover object-[50%_60%] lg:aspect-[2/1]"
+        />
+      </div>
 
-      <section aria-labelledby="yaklasim" className="mt-16 md:mt-24">
-        <h2 id="yaklasim" className="text-3xl font-medium md:text-4xl">
+      <section aria-labelledby="yaklasim" className="container-page section-y">
+        <h2 id="yaklasim" className="display-section">
           Nasıl çalışıyoruz
         </h2>
-        <ol className="mt-8 grid gap-8 md:grid-cols-3">
-          {about.sections.map((section, index) => (
-            <li key={section.title} className="border-t-2 border-brand pt-5">
-              <p className="font-display text-sm text-brand tabular-nums">
-                {String(index + 1).padStart(2, "0")}
-              </p>
-              <h3 className="mt-2 text-xl font-medium">{section.title}</h3>
+        <ol data-stagger className="mt-10 grid gap-10 md:grid-cols-3 md:gap-12">
+          {about.sections.map((section) => (
+            <li key={section.title} className="border-t pt-5">
+              <h3 className="text-2xl font-bold">{section.title}</h3>
               <div className="text-muted-foreground">
                 <MarkdownContent>{section.body}</MarkdownContent>
               </div>
@@ -85,9 +75,9 @@ export default async function AboutPage() {
 
       <section
         aria-label="İletişim"
-        className="mt-16 grid items-center gap-10 md:mt-24 md:grid-cols-[1fr_1.2fr] md:gap-16"
+        className="container-page grid items-center gap-10 pb-(--section-y) md:grid-cols-[1fr_1.2fr] md:gap-20"
       >
-        <FramedImage image={demoImages.aboutPainting} sizes="(min-width: 768px) 40vw, 100vw" />
+        <FramedImage image={demoImages.aboutBrush} sizes="(min-width: 768px) 40vw, 100vw" />
         <div>
           <div className="max-w-prose text-lg">
             <MarkdownContent>{about.closing}</MarkdownContent>

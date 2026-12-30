@@ -79,7 +79,7 @@ export function StudioMap({ lat, lng, label, className }: StudioMapProps) {
         ref={container}
         role="region"
         aria-label={`Harita: ${label}`}
-        className="relative h-72 w-full overflow-hidden rounded-[1.5rem] bg-linear-to-br from-lila via-surface-muted to-nane md:h-96"
+        className="relative h-72 w-full overflow-hidden rounded-lg bg-surface-muted md:h-96"
       >
         {state !== "ready" && (
           <p className="absolute inset-0 flex items-center justify-center p-6 text-center text-sm font-semibold text-muted-foreground">

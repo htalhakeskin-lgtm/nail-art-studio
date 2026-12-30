@@ -1,6 +1,6 @@
 # Yönetim Paneli
 
-> **Durum:** v1.0 · **Son güncelleme:** 2026-10-16
+> **Durum:** v1.2 · **Son güncelleme:** 2026-12-23
 > **Kararlar:** [Bölüm 11](#11-kararlar)
 
 ## 1. Bu belge ne işe yarar
@@ -19,7 +19,7 @@ Panelin iskeletini ve ekran desenlerini tanımlar: kabuk, pano, liste, detay, fo
 
 | Öğe | Masaüstü | Telefon |
 |---|---|---|
-| Gezinme | Sol yan menü (gruplu, daraltılabilir) | Alt sekme çubuğu (en fazla 5; fazlası "Daha fazla") |
+| Gezinme | Sol yan menü (gruplu, daraltılabilir). Modüller **yatay üst menüye dizilmez**: modül sayısı arttıkça üst menü satır kırar (nail-art-studio). | Alt sekme çubuğu (en fazla 5; fazlası "Daha fazla") |
 | Üst çubuk | Genel arama (⌘K / Ctrl+K komut paleti S3+), bildirimler, kullanıcı menüsü, "Siteyi görüntüle" | Başlık + geri + sayfa eylemi |
 | Sayfa başlığı | Başlık, kısa açıklama, birincil eylem (sağda) | Başlık; birincil eylem sağ altta yüzen düğme |
 | Demo | Üstte "Demo panel: değişiklikler her gece sıfırlanır" şeridi | Aynı |
@@ -89,6 +89,25 @@ Ayarlar `site_settings` tablosundadır ([02 §4](02-mimari.md#4-yapılandırma-d
 - Panel içi bildirim listesi okundu / okunmadı; bildirim ilgili kayda götürür.
 - Müşteriye giden mesajlar (randevu onayı, hatırlatma, sipariş durumu) şablonla; şablon değişkenleri listelenir; gönderim kayda bağlı etkinliğe yazılır.
 
+## 9a. Paylaşılan cihaz, roller ve canlı ekranlar
+
+İşletme içi uygulamalarda (kasa / sipariş tableti, mutfak ekranı, resepsiyon) panel tek bir hesabın aracı değildir. Golden Börekçilik'ten çıkan kurallar:
+
+- **Personel en az yetkiyle çalışır.** İzin tablosu planda (§5.2) ve kodda aynıdır; ikisini karşılaştıran bir birim testi vardır. Personel yalnızca günlük işi görür (masalar, sipariş, ürünü aç / kapat). Raporlar, ciro, menü ve ayarlar yöneticidedir.
+- **Yönetici oturumuyla açık bırakılan ortak cihaz PIN ile kilitlenir.**
+  - PIN tanımlıysa yöneticiye özel her ekran ve işlem o cihazda PIN girilene kadar kapalıdır. Kilit izinden türetilir (personelde olmayan izin = PIN arkasında) ve **sunucuda** denetlenir: sayfa kilit ekranına yönlendirir, eylem `locked` döner, dışa aktarma 403 verir.
+  - Süre yalnızca yönetici ekranında dokunuş ya da tuşla uzar; canlı yenileme süreyi uzatmaz.
+  - İstemcideki örtü, Next 16'nın önceki sayfaları gizli tuttuğu (Activity) durumda da görünür olan içeriği kapatır.
+- **Her kilidin, kilidin arkasında kalmayan bir kurtarma yolu olur.**
+  - "PIN'i unuttum" bağlantısı, kilitli cihazda da açık olan PIN sayfasına götürür; sayfa hesap şifresini ister.
+  - Bu sayfadaki yanlış şifreler yanlış PIN'lerle aynı sayaçta sayılır ([05 §3](05-sunucu-ve-api.md#3-eylem-sarmalayıcıları)).
+  - Yönetici şifresi unutulursa: önce e-postayla sıfırlama, olmazsa sunucudaki tek seferlik betik (runbook).
+  - Kurtarma yolunu açmak için korunan bölümün tamamı açılmaz. Kurtarmaya giden tek sayfa ve onun işlemleri açılır.
+- **"Aktif kullanıcı" kişi sayar, oturum saymaz.** Aynı kişinin her girişi ve her cihazı ayrı oturumdur. Liste kişiye göre gruplanır, gerekirse "n cihazda açık" yazar.
+- **Seyrek ve geri dönüşü zor eylemler yoğun şeritte durmaz.** Çıkış, veri silme ve sıfırlama Ayarlar'da durur ve onay ister. Kasadaki dar üst şerit en sık işe ayrılır.
+- **Sık iş için yöneticinin düzenlediği kısayol.** Sipariş ekranında "Hızlı" bölümü, otomatik "Popüler"in önünde durur; içeriğini ve sırasını yönetici Ayarlar'dan belirler.
+- **Canlı ekran** ([12 §4](12-performans.md#4-render-ve-veri), PF-09): olay işaretiyle yalnızca etkilenen ekran yenilenir. Birden çok cihazla "dokunuş başına istek" ölçülür.
+
 ## 10. Sistem ekranları
 
 | Ekran | Seviye | İçerik |
@@ -109,9 +128,14 @@ Ayarlar `site_settings` tablosundadır ([02 §4](02-mimari.md#4-yapılandırma-d
 | AP-03 | Silme | Çöp kutusu + onay | Müşteri hatası geri alınabilir; destek yükü azalır. |
 | AP-04 | Pano | Önce bekleyen işler | Panel bir rapor değil iş aracı. |
 | AP-05 | Ekran desenleri | Tek liste / detay standardı | Her modül aynı davranır; öğrenme yükü bir kez. |
+| AP-07 | Paylaşılan cihaz | İzinden türeyen, sunucuda denetlenen PIN kilidi; kilidin dışında, şifreli ve sayaçlı kurtarma yolu | Golden: kasadaki tablet yönetici oturumuyla açık; PIN unutulunca Ayarlar da kilitli kalıyordu (D-062). |
+| AP-08 | Aktif kullanıcı | Kişi başına bir satır | Golden'da 1 kişi "12 aktif personel" göründü (D-062). |
+| AP-06 | Masaüstü gezinme | Yalnızca yan menü | nail-art-studio'da yatay üst menü geniş ekranda iki satıra bölündü; yan menü modül sayısıyla ölçeklenir. |
 
 ## 12. Değişiklik kaydı
 
 | Tarih | Sürüm | Değişiklik |
 |---|---|---|
 | 2026-10-16 | v1.0 | İlk sürüm. |
+| 2026-10-23 | v1.1 | Masaüstünde yalnızca yan menü (AP-06). |
+| 2026-12-23 | v1.2 | Paylaşılan cihaz, PIN kilidi ve kurtarma yolu, aktif kullanıcı sayımı, seyrek eylemlerin yeri, canlı ekran (§9a, AP-07, AP-08). |

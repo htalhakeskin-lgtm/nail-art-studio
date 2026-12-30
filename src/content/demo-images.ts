@@ -2,7 +2,7 @@
  * Demo images (17-icerik §5): the single registry for files in public/demo, their alt text and
  * licence. scripts/images/build-demo-images.ts crops and encodes them from the Pexels
  * originals; docs/gorsel-kaynaklari.md lists the same entries. All are representative stock
- * ("temsilî"), never presented as Bahadır Karasu's own work or hands (RSK-01, RSK-03, K-28).
+ * ("temsilî"), never presented as Bahadır Karasu's own work or hands (RSK-01, RSK-03, K-45).
  */
 export type DemoImageSource = {
   /** Folder name under the download directory passed to the build script. */
@@ -32,8 +32,8 @@ const pexels = (slug: string, creator: string): DemoImageSource => ({
   licence: "Pexels License",
 });
 
-/** 4:5 portrait, the largest crop every chosen original allows (1333 px short side). */
-const PORTRAIT = { width: 1064, height: 1330 } as const;
+/** 4:5 portrait at the largest variant the loader serves: sharp on a 2× laptop (GK-04). */
+const PORTRAIT = { width: 1600, height: 2000 } as const;
 
 /** Gallery works: 4:5 portrait, crop chosen by sharp's attention strategy. */
 const portrait = (src: DemoImage["src"], alt: string, source: DemoImageSource): DemoImage => ({
@@ -45,42 +45,130 @@ const portrait = (src: DemoImage["src"], alt: string, source: DemoImageSource): 
 });
 
 export const demoImages = {
+  // ── Page images: one role each (GK-03) ────────────────────────────────────────────────────
+  everyone: {
+    src: "/demo/herkes-siyah-kazak",
+    width: 1600,
+    height: 1067,
+    position: "centre",
+    alt: "Siyah kazaklı bir el; siyah ojeli kısa tırnaklar ve gümüş yüzükler, açık gri fon",
+    source: pexels(
+      "a-person-in-black-long-sleeve-shirt-with-black-nail-polish-8259481",
+      "Valeriia Miller",
+    ),
+  },
+  aboutTable: {
+    ...PORTRAIT,
+    src: "/demo/hakkinda-masa",
+    position: "centre",
+    alt: "Siyah eldivenli eller masada çalışıyor; yanda renk kartelası ve lamba",
+    source: pexels("person-wearing-black-gloves-making-nails-3997390", "cottonbro studio"),
+  },
+  aboutBrush: {
+    ...PORTRAIT,
+    src: "/demo/hakkinda-firca",
+    position: "centre",
+    alt: "Siyah eldivenli el ince fırçayla tırnağa renk sürüyor",
+    source: pexels(
+      "person-in-black-leather-gloves-holding-red-and-black-tool-3997385",
+      "cottonbro studio",
+    ),
+  },
+  hygieneGloves: {
+    ...PORTRAIT,
+    src: "/demo/hijyen-eldiven",
+    position: "centre",
+    alt: "Siyah eldivenli eller temiz bir masada tırnak hazırlığı yapıyor",
+    source: pexels("person-holding-black-hand-spinner-3997391", "cottonbro studio"),
+  },
+  colourBottles: {
+    ...PORTRAIT,
+    src: "/demo/renk-siseleri",
+    position: "south",
+    alt: "Yan yana beş oje şişesi: yeşil, bej, gri, mavi ve fuşya",
+    source: pexels(
+      "colorful-nail-polish-bottles-on-minimalist-background-29100882",
+      "April Choitz",
+    ),
+  },
+  careBottle: {
+    ...PORTRAIT,
+    src: "/demo/bakim-sise",
+    position: "centre",
+    alt: "Kapağı açık yeşil oje şişesi ve yanında fırçası",
+    source: pexels("shallow-focus-photography-of-teal-nail-lacquer-755993", "Jess Bailey Designs"),
+  },
+  careFile: {
+    ...PORTRAIT,
+    src: "/demo/bakim-torpu",
+    position: "attention",
+    alt: "Eldivenli el, ojesiz bir tırnağı törpüyle şekillendiriyor",
+    source: pexels("close-up-shot-of-a-person-getting-a-nail-file-7755212", "RDNE Stock project"),
+  },
+
+  // ── Gallery works ─────────────────────────────────────────────────────────────────────────
+  galleryCobaltFrench: portrait(
+    "/demo/galeri-kobalt-french",
+    "Doğal zeminde uçları kobalt mavisi french tırnaklar",
+    pexels("close-up-of-woman-hands-12653044", "Marianna Hambardzumyan"),
+  ),
+  galleryFreeColour: portrait(
+    "/demo/galeri-serbest-renk",
+    "Yeşil fonda açık bir el; her tırnakta ayrı renk ve desen",
+    pexels("close-up-shot-of-a-hand-with-colorful-nail-polish-5871817", "cottonbro studio"),
+  ),
+  galleryAnthracite: portrait(
+    "/demo/galeri-antrasit",
+    "Siyah kumaş üzerinde metal parlaklığında antrasit tırnaklar",
+    pexels("close-up-of-hand-on-textured-black-fabric-29144422", "Meshack Emmanuel Kazanshyi"),
+  ),
+  galleryBlackClassic: portrait(
+    "/demo/galeri-siyah-klasik",
+    "Siyah beyaz karede parlak siyah ojeli kısa tırnaklar",
+    pexels("grayscale-photo-of-a-hand-with-nail-polish-13490006", "Olha Mychka"),
+  ),
+  galleryMilk: portrait(
+    "/demo/galeri-sut-beyazi",
+    "Kısa kare formda süt beyazı tırnaklar",
+    pexels("a-person-with-white-nail-polish-12653042", "Marianna Hambardzumyan"),
+  ),
+  galleryNatural: portrait(
+    "/demo/galeri-dogal-ton",
+    "Gri yeşil kumaş üzerinde doğal tonda, kısa ve bakımlı tırnaklar",
+    pexels("close-up-photo-person-s-hand-4963818", "kaboompics.com"),
+  ),
+  galleryRedClassic: portrait(
+    "/demo/galeri-klasik-kirmizi",
+    "Beyaz masa üzerinde klasik kırmızı ojeli kısa tırnaklar",
+    pexels("person-with-red-nail-polish-3997386", "cottonbro studio"),
+  ),
+  galleryBurgundy: portrait(
+    "/demo/galeri-koyu-bordo",
+    "Bej fonda koyu bordo, badem formda tırnaklar",
+    pexels("photo-of-a-person-with-nail-polish-touching-her-arm-7020090", "Yan Krukau"),
+  ),
   heroDots: {
     src: "/demo/hero-puantiye",
-    ...PORTRAIT,
+    width: 1333,
+    height: 1666,
     position: "attention",
     alt: "Pembe, sarı, mavi ve beyaz tırnaklarda renkli puantiye nail art",
     source: pexels("a-person-holding-bottles-of-nail-polish-7066298", "locrifa"),
   },
   heroBloom: {
     src: "/demo/hero-pembe-cicek",
-    ...PORTRAIT,
+    width: 1480,
+    height: 1850,
     position: "attention",
     alt: "Şeker pembesi taşlı tırnaklar ve elin üzerinde pembe bir krizantem",
     source: pexels("pink-flower-and-woman-manicure-20715643", "mehrab zahedbeigi"),
   },
   heroBlossom: {
-    src: "/demo/hero-bahar",
     ...PORTRAIT,
+    src: "/demo/hero-bahar",
     position: "centre",
     alt: "Pastel turkuaz tırnaklar ve pembe bahar çiçekleri",
     source: pexels("hand-touching-flowers-17323334", "Valeria Boltneva"),
-  },
-  aboutPalette: {
-    src: "/demo/hakkinda-renk-paleti",
-    width: 1200,
-    height: 800,
-    position: "centre",
-    alt: "Pembe havlu üzerinde yelpaze biçiminde renk kartelası; bir parmak renk seçiyor",
-    source: pexels("finger-pointing-at-nail-color-palette-7755241", "RDNE Stock project"),
-  },
-  aboutPainting: {
-    src: "/demo/hakkinda-pembe-oje",
-    width: 1200,
-    height: 900,
-    position: "centre",
-    alt: "Tırnaklara şeker pembesi oje sürülüyor; yanda açık oje şişesi",
-    source: pexels("woman-s-pink-pedicure-973405", "Element5 Digital"),
   },
 
   galleryLilacPink: portrait(
@@ -153,11 +241,14 @@ export const demoImages = {
     "Uzun badem tırnaklarda turkuaz mermer deseni",
     pexels("close-up-of-stylish-turquoise-nail-art-34971940", "Salim Da"),
   ),
-  gallerySwirlBanana: portrait(
-    "/demo/galeri-siyah-beyaz-girdap",
-    "Mavi muz heykeli tutan elde siyah, beyaz ve sarı girdap desenli tırnaklar",
-    pexels("hand-holdin-5875946", "cottonbro studio"),
-  ),
+  /** Also the home page's hero (plan §11): the crop keeps the whole hand. */
+  gallerySwirlBanana: {
+    ...PORTRAIT,
+    src: "/demo/galeri-siyah-beyaz-girdap",
+    position: "south",
+    alt: "Mavi muz heykeli tutan elde siyah, beyaz ve sarı girdap desenli kısa tırnaklar",
+    source: pexels("hand-holdin-5875946", "cottonbro studio"),
+  },
   gallerySpeckled: portrait(
     "/demo/galeri-sari-benekli",
     "Nude tırnaklarda sarı lekeler ve siyah benekler; elde yeşil yaprak",

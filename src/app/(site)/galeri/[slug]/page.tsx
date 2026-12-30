@@ -1,11 +1,10 @@
-import { ArrowLeft, ArrowRight, CalendarHeart, MessageCircle } from "lucide-react";
+import { ArrowLeft, ArrowRight, CalendarCheck, MessageCircle } from "lucide-react";
 import type { Metadata, Route } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 
 import { Breadcrumbs } from "@/components/common/breadcrumbs";
-import { Sparkle } from "@/components/common/pastel-blobs";
 import { JsonLd } from "@/components/common/safe-html";
 import { Button } from "@/components/ui/button";
 import {
@@ -23,6 +22,7 @@ import {
   Swatch,
   toCardData,
   workImageData,
+  WorkImageTransition,
 } from "@/features/gallery";
 import { BeforeAfter } from "@/features/gallery/client";
 import { getSiteSettings, whatsappHref } from "@/features/site";
@@ -91,7 +91,7 @@ export default async function GalleryWorkPage({ params }: PageProps<"/galeri/[sl
   );
 
   return (
-    <article className="container-page section-y">
+    <article className="container-page pt-6 pb-(--section-y) md:pt-8">
       <JsonLd
         json={jsonLd(
           workImageData(item, {
@@ -110,40 +110,39 @@ export default async function GalleryWorkPage({ params }: PageProps<"/galeri/[sl
       />
 
       <div className="mt-8 grid gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:gap-16">
-        <div className="mx-auto w-full max-w-md rounded-[2rem] bg-surface p-2.5 shadow-glow lg:max-w-none">
-          <Image
-            src={item.imagePath}
-            width={item.imageWidth}
-            height={item.imageHeight}
-            alt={item.imageAlt}
-            sizes="(min-width: 1024px) 36rem, (min-width: 480px) 28rem, 100vw"
-            loading="eager"
-            fetchPriority="high"
-            className="h-auto w-full rounded-[1.5rem]"
-          />
+        <div className="-mx-4 w-auto self-start overflow-hidden sm:mx-0 sm:rounded-md lg:sticky lg:top-24">
+          <WorkImageTransition slug={item.slug}>
+            <Image
+              src={item.imagePath}
+              width={item.imageWidth}
+              height={item.imageHeight}
+              alt={item.imageAlt}
+              sizes="(min-width: 1024px) 38rem, 100vw"
+              loading="eager"
+              fetchPriority="high"
+              className="h-auto w-full"
+            />
+          </WorkImageTransition>
         </div>
 
         <div className="lg:pt-6">
           <p className="flex flex-wrap items-center gap-2 text-sm font-semibold">
             <span className="inline-flex items-center gap-1.5 text-brand tabular-nums">
-              <Sparkle className="size-3.5" />
               {formatWorkNumber(item.number)}
             </span>
             <Link
               href={`/galeri${galleryQuery({ style: item.style })}` as Route}
-              className="inline-flex min-h-11 items-center rounded-full bg-accent px-3 hover:bg-surface-muted lg:min-h-8"
+              className="inline-flex min-h-11 items-center rounded-md bg-accent px-3 hover:text-brand lg:min-h-8"
             >
               {galleryStyleLabels[item.style]}
             </Link>
           </p>
-          <h1 className="mt-3 text-4xl font-medium tracking-tight break-words md:text-5xl">
-            {item.title}
-          </h1>
+          <h1 className="mt-3 display-page break-words">{item.title}</h1>
           {item.description && (
             <p className="mt-4 max-w-prose text-lg text-muted-foreground">{item.description}</p>
           )}
 
-          <dl className="mt-8 grid grid-cols-2 gap-4 rounded-[1.5rem] bg-surface-muted p-5 sm:grid-cols-3">
+          <dl className="mt-8 grid grid-cols-2 gap-x-6 gap-y-5 border-y py-6 sm:grid-cols-3">
             <div>
               <dt className="text-xs font-bold text-muted-foreground">Teknik</dt>
               <dd className="mt-1 font-semibold">{galleryTechniqueLabels[item.technique]}</dd>
@@ -176,7 +175,7 @@ export default async function GalleryWorkPage({ params }: PageProps<"/galeri/[sl
           <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
             <Button asChild size="lg">
               <Link href={`/randevu?tasarim=${item.slug}#adim-gun` as Route}>
-                <CalendarHeart aria-hidden="true" />
+                <CalendarCheck aria-hidden="true" />
                 Bu tasarımı istiyorum
               </Link>
             </Button>
@@ -200,7 +199,7 @@ export default async function GalleryWorkPage({ params }: PageProps<"/galeri/[sl
 
           {env.DEMO_MODE && item.isRepresentative && item.creditName && (
             <p className="mt-6 text-xs text-muted-foreground">
-              Temsilî görsel, stüdyonun kendi işi değildir. Fotoğraf:{" "}
+              Temsilî görsel. Fotoğraf:{" "}
               {item.creditUrl ? (
                 <a
                   href={item.creditUrl}
@@ -221,7 +220,7 @@ export default async function GalleryWorkPage({ params }: PageProps<"/galeri/[sl
 
       {item.beforeImagePath && item.beforeImageAlt && (
         <section aria-labelledby="oncesi-sonrasi" className="mt-14 max-w-md">
-          <h2 id="oncesi-sonrasi" className="text-3xl font-medium">
+          <h2 id="oncesi-sonrasi" className="text-3xl font-bold">
             Öncesi / sonrası
           </h2>
           <div className="mt-5">
@@ -262,7 +261,7 @@ export default async function GalleryWorkPage({ params }: PageProps<"/galeri/[sl
 
       {similar.length > 0 && (
         <section aria-labelledby="benzer-isler" className="mt-14">
-          <h2 id="benzer-isler" className="text-3xl font-medium">
+          <h2 id="benzer-isler" className="text-3xl font-bold">
             Benzer işler
           </h2>
           <GalleryGrid items={similar} className="mt-6" eagerCount={0} />

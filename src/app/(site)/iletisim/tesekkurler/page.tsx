@@ -3,7 +3,6 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Suspense } from "react";
 
-import { Sparkle } from "@/components/common/pastel-blobs";
 import { TrackEvent } from "@/components/common/site-analytics";
 import { Button } from "@/components/ui/button";
 import { isLeadCode } from "@/features/leads";
@@ -32,7 +31,7 @@ async function RequestCode({
   return (
     <>
       {code && (
-        <p className="mt-6 rounded-[1.25rem] bg-surface-muted px-5 py-4">
+        <p className="mt-6 rounded-lg bg-surface-muted px-5 py-4">
           Talep numaranız: <strong className="font-display text-xl tabular-nums">{code}</strong>
         </p>
       )}
@@ -58,9 +57,8 @@ export default function ContactThanksPage({ searchParams }: PageProps<"/iletisim
       <div className="mx-auto max-w-xl text-center">
         <TrackEvent name="lead_submitted" />
         <CheckCircle2 aria-hidden="true" className="mx-auto size-12 text-success" />
-        <h1 className="mt-4 text-4xl font-medium tracking-tight md:text-5xl">
+        <h1 className="mt-4 text-4xl font-bold tracking-tight md:text-5xl">
           Mesajınız bize ulaştı
-          <Sparkle className="ml-2 inline size-6 text-primary" />
         </h1>
         <p className="mt-4 text-lg text-muted-foreground">
           Çalışma saatlerinde genellikle aynı gün, seçtiğiniz kanaldan dönüyoruz.

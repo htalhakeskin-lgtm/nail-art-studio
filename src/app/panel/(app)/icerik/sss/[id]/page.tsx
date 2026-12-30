@@ -17,7 +17,7 @@ export default async function EditFaqPage({ params }: PageProps<"/panel/icerik/s
   return (
     <>
       <Breadcrumbs items={[{ label: "İçerik", href: "/panel/icerik" }]} current="Soruyu düzenle" />
-      <h1 className="mt-4 text-3xl font-medium">Soruyu düzenle</h1>
+      <h1 className="mt-4 text-3xl font-bold">Soruyu düzenle</h1>
       <div className="mt-8">
         <FaqForm
           initial={{

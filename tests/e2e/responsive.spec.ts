@@ -1,7 +1,7 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test } from "@playwright/test";
 
-import { findOverflow, findSmallInputs, findSmallTargets } from "./checks";
+import { findOverflow, findSmallInputs, findSmallTargets, settled } from "./checks";
 import { publicRoutes, widths } from "./routes";
 
 /**
@@ -31,13 +31,17 @@ for (const route of publicRoutes) {
       test(`axe has no serious or critical violations at ${width}px`, async ({ page }) => {
         await page.setViewportSize({ width, height: 900 });
         await page.goto(route);
+        await settled(page);
         const results = await new AxeBuilder({ page })
           .withTags(["wcag2a", "wcag2aa", "wcag21aa", "wcag22aa"])
           .analyze();
         const blocking = results.violations.filter(
           (v) => v.impact === "serious" || v.impact === "critical",
         );
-        expect(blocking.map((v) => `${v.id}: ${v.nodes.length} node(s)`)).toEqual([]);
+        // The node and the measured colours, so a failure in CI can be understood from the log.
+        expect(
+          blocking.flatMap((v) => v.nodes.map((n) => `${v.id}: ${n.html} ${n.failureSummary}`)),
+        ).toEqual([]);
       });
     }
   });

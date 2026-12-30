@@ -104,7 +104,7 @@ export function ContactForm({ sourcePath = "/iletisim" }: { sourcePath?: string 
             <label
               key={channel}
               className={cn(
-                "inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-full border bg-surface px-4 text-sm font-semibold has-checked:border-transparent has-checked:bg-primary has-checked:text-primary-foreground has-focus-visible:outline-2 has-focus-visible:outline-ring",
+                "inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-md border bg-surface px-4 text-sm font-semibold has-checked:border-transparent has-checked:bg-primary has-checked:text-primary-foreground has-focus-visible:outline-2 has-focus-visible:outline-ring",
                 channelError && "border-danger",
               )}
             >

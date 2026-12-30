@@ -40,7 +40,7 @@ export function BusinessSettingsForm({ initial }: { initial: BusinessSettingsVal
     focusFirstInvalid(event.currentTarget, errors);
   }
 
-  const legend = "font-display text-xl font-medium";
+  const legend = "font-display text-xl font-semibold";
 
   return (
     <form action={action} onSubmit={onSubmit} noValidate className="max-w-2xl space-y-10">

@@ -7,6 +7,24 @@ import type { Page } from "@playwright/test";
 
 const MIN_TARGET = 44;
 
+/**
+ * Scripts have started and entrance animations are over. The "motion is off" bar arrives with
+ * the scripts; measuring contrast while it slides in between gives colours nobody ever sees.
+ */
+export async function settled(page: Page) {
+  await page
+    .waitForFunction(() => document.documentElement.dataset.live === "1", null, { timeout: 5000 })
+    .catch(() => null); // pages without the motion layer
+  await page.evaluate(async () => {
+    await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+    const finite = document
+      .getAnimations()
+      .filter((animation) => animation.effect?.getComputedTiming().endTime !== Infinity);
+    const over = Promise.allSettled(finite.map((animation) => animation.finished));
+    await Promise.race([over, new Promise((resolve) => setTimeout(resolve, 3000))]);
+  });
+}
+
 export async function findOverflow(page: Page) {
   return page.evaluate(() => {
     const root = document.documentElement;

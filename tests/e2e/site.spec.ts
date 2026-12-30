@@ -50,7 +50,7 @@ test("about page shows the operator, the approach and a matching breadcrumb", as
   await page.goto("/hakkinda");
   await expect(page.getByRole("heading", { level: 1, name: "Bahadır Karasu" })).toBeVisible();
   await expect(page.getByRole("heading", { level: 2, name: "Nasıl çalışıyoruz" })).toBeVisible();
-  await expect(page.getByRole("note").filter({ hasText: "Bu metin örnektir" })).toBeVisible();
+  await expect(page.getByRole("note").filter({ hasText: "metinler" })).toBeVisible();
 
   const crumbs = page.getByRole("navigation", { name: "Sayfa yolu" });
   await expect(crumbs.getByRole("link", { name: "Ana sayfa" })).toHaveAttribute("href", "/");

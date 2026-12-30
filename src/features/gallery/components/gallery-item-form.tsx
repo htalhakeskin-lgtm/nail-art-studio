@@ -224,7 +224,7 @@ export function GalleryItemForm({ initial }: { initial?: GalleryItemFormInitial 
           {GALLERY_COLORS.map((color) => (
             <label
               key={color}
-              className="inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-full border bg-surface px-3 text-sm font-semibold has-checked:border-transparent has-checked:bg-primary has-checked:text-primary-foreground"
+              className="inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-md border bg-surface px-3 text-sm font-semibold has-checked:border-transparent has-checked:bg-primary has-checked:text-primary-foreground"
             >
               <input
                 type="checkbox"
