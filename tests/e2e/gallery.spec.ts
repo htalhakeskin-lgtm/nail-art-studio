@@ -99,7 +99,10 @@ test.describe("gallery work page", () => {
   }) => {
     await page.goto("/galeri/gokkusagi-stiletto");
     await expect(page.getByRole("heading", { level: 1, name: "Gökkuşağı stiletto" })).toBeVisible();
-    await expect(page.getByText("No. 003").first()).toBeVisible();
+    // The database hands out work numbers, so a fresh one numbers the seed differently.
+    const label = page.getByText(/^No\. \d{3}$/).first();
+    await expect(label).toBeVisible();
+    const number = (await label.textContent()) ?? "";
     await expect(page.getByText("Protez tırnak").first()).toBeVisible();
 
     await expect(page.getByRole("link", { name: "Bu tasarımı istiyorum" })).toHaveAttribute(
@@ -110,7 +113,7 @@ test.describe("gallery work page", () => {
     const href = (await request.getAttribute("href")) ?? "";
     expect(href).toMatch(/^https:\/\/wa\.me\/905423115888\?text=/);
     const message = new URL(href).searchParams.get("text") ?? "";
-    expect(message).toContain("Galerideki şu tasarımı istiyorum: No. 003 · Gökkuşağı stiletto");
+    expect(message).toContain(`Galerideki şu tasarımı istiyorum: ${number} · Gökkuşağı stiletto`);
     expect(message).toContain("/galeri/gokkusagi-stiletto");
 
     await expect(page.getByText(/Temsilî görsel/)).toBeVisible();

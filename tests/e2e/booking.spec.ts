@@ -121,7 +121,7 @@ test.describe("sending a booking", () => {
     await expect(page.getByText("Onay bekliyor")).toBeVisible();
     // Next.js keeps the previous page hidden in the DOM for instant back navigation.
     await expect(
-      page.getByText("Referans tasarım · No. 001").filter({ visible: true }),
+      page.getByText(/Referans tasarım · No\. \d{3}/).filter({ visible: true }),
     ).toBeVisible();
 
     const share = page.getByRole("link", { name: "WhatsApp'tan ilet" });
