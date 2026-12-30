@@ -80,6 +80,7 @@ export {
   type TimeOff,
 } from "./queries";
 export { requestAppointment, submitAppointmentForm } from "./request-actions";
-export { appointmentRequestSchema, bookingChannelLabels } from "./request-schema";
+export { bookingChannelLabels } from "./request-fields";
+export { appointmentRequestSchema } from "./request-schema";
 export { bookingModeLabels, timeOffKindLabels, weekdayLabels, WEEKDAYS } from "./schemas";
 export { createManageToken, hashManageToken, isManageToken } from "./server/token";

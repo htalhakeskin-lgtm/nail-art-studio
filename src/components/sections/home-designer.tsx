@@ -1,6 +1,7 @@
 import Link from "next/link";
 
 import { SplitText } from "@/components/motion/split-text";
+import { TeaserHand, teaserIdea } from "@/features/designer";
 import { DesignerTeaser } from "@/features/designer/client";
 
 /** Home §5b (REQ-023): the designer in one picture, in the cobalt room. */
@@ -33,7 +34,9 @@ export function HomeDesigner() {
             </li>
           </ul>
         </div>
-        <DesignerTeaser />
+        <DesignerTeaser first={teaserIdea(0)}>
+          <TeaserHand at={0} />
+        </DesignerTeaser>
       </div>
     </section>
   );

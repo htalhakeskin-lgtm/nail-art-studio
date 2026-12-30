@@ -4,21 +4,7 @@ import { LEAD_STATUSES } from "@/config/leads";
 import { ruleMessages } from "@/config/rules";
 import { toE164TR } from "@/lib/phone";
 
-export const PREFERRED_CHANNELS = ["whatsapp", "telefon", "eposta"] as const;
-export type PreferredChannel = (typeof PREFERRED_CHANNELS)[number];
-
-export const preferredChannelLabels: Record<PreferredChannel, string> = {
-  whatsapp: "WhatsApp",
-  telefon: "Telefon",
-  eposta: "E-posta",
-};
-
-/** Label for a stored channel value; unknown values are shown as they are. */
-export function preferredChannelLabel(value: string): string {
-  return (PREFERRED_CHANNELS as readonly string[]).includes(value)
-    ? preferredChannelLabels[value as PreferredChannel]
-    : value;
-}
+import { PREFERRED_CHANNELS } from "./contact-fields";
 
 export type LeadStatus = (typeof LEAD_STATUSES)[number];
 
@@ -97,22 +83,6 @@ export const contactFormSchema = z
   });
 
 export type ContactFormValues = z.input<typeof contactFormSchema>;
-
-/** FormData → schema input; shared by the browser check and the server action. */
-export function contactFormValues(formData: FormData): ContactFormValues {
-  const text = (name: string) => {
-    const value = formData.get(name);
-    return typeof value === "string" ? value : "";
-  };
-  return {
-    name: text("name"),
-    phone: text("phone"),
-    email: text("email"),
-    message: text("message"),
-    preferredChannel: text("preferredChannel") as PreferredChannel,
-    sourcePath: text("sourcePath") || undefined,
-  };
-}
 
 export const leadStatusSchema = z.object({ id: z.uuid(), status: z.enum(LEAD_STATUSES) });
 export const leadNoteSchema = z.object({

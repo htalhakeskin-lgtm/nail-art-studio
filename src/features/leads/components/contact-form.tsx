@@ -2,23 +2,18 @@
 
 import { Send } from "lucide-react";
 import Link from "next/link";
-import { type SubmitEvent, useActionState, useState } from "react";
+import { useActionState } from "react";
 
 import { FormField } from "@/components/common/form-field";
 import { SpamGuard } from "@/components/common/spam-guard";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
-import { focusFirstInvalid, issuesToFieldErrors } from "@/lib/form";
+import { useFormCheck } from "@/lib/use-form-check";
 import { cn } from "@/lib/utils";
 
 import { type ContactFormState, submitContactForm } from "../actions";
-import {
-  contactFormSchema,
-  contactFormValues,
-  PREFERRED_CHANNELS,
-  preferredChannelLabels,
-} from "../schemas";
+import { contactFormValues, PREFERRED_CHANNELS, preferredChannelLabels } from "../contact-fields";
 
 /**
  * UC-07 contact form (SCR-010). Checked with the server's schema before sending; typed text
@@ -30,28 +25,17 @@ export function ContactForm({ sourcePath = "/iletisim" }: { sourcePath?: string 
     submitContactForm,
     {},
   );
-  const [clientErrors, setClientErrors] = useState<Record<string, string>>({});
+  const { errors: clientErrors, formProps } = useFormCheck(
+    () => import("../schemas").then((module) => module.contactFormSchema),
+    contactFormValues,
+  );
   const values = state.values;
   const serverErrors = state.error?.fieldErrors;
   const errorFor = (name: string) => clientErrors[name] ?? serverErrors?.[name]?.[0];
   const channelError = errorFor("preferredChannel");
 
-  function onSubmit(event: SubmitEvent<HTMLFormElement>) {
-    const parsed = contactFormSchema.safeParse(
-      contactFormValues(new FormData(event.currentTarget)),
-    );
-    if (parsed.success) {
-      setClientErrors({});
-      return;
-    }
-    event.preventDefault();
-    const errors = issuesToFieldErrors(parsed.error);
-    setClientErrors(errors);
-    focusFirstInvalid(event.currentTarget, errors);
-  }
-
   return (
-    <form action={action} onSubmit={onSubmit} noValidate className="relative space-y-5">
+    <form action={action} {...formProps} className="relative space-y-5">
       {state.error && state.error.code !== "validation" && (
         <p role="alert" className="rounded-lg bg-danger-muted px-4 py-3 font-semibold text-danger">
           {state.error.message}

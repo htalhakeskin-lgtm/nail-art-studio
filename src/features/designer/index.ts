@@ -1,5 +1,6 @@
 export { DesignSummary } from "./components/design-summary";
 export { Hand, NailRow } from "./components/hand";
+export { TeaserHand, teaserIdea } from "./components/teaser-ideas";
 export {
   decodeDesign,
   defaultDesign,

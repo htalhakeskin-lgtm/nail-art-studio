@@ -19,7 +19,12 @@ export async function SiteHeader() {
   return (
     <header className="site-header sticky top-0 z-40 border-b bg-background/95 backdrop-blur">
       <div className="container-page flex h-16 items-center justify-between gap-4">
-        <Link href="/" className="group flex min-h-11 items-center gap-3 leading-none">
+        {/* Not prefetched: every page would pay for the home page's own scripts. */}
+        <Link
+          href="/"
+          prefetch={false}
+          className="group flex min-h-11 items-center gap-3 leading-none"
+        >
           <LogoMark className="h-9 w-7 shrink-0" />
           <span>
             <span className="block font-display text-lg font-bold tracking-tight">

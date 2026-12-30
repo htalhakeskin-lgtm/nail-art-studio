@@ -161,7 +161,7 @@ export const defaultDesign: Design = {
 export type Preset = { name: string; design: Design };
 
 /** Starting points; each one is a finished idea that can be changed from there. */
-export const presets: readonly Preset[] = [
+export const presets: readonly [Preset, ...Preset[]] = [
   { name: "Kobalt atölye", design: defaultDesign },
   {
     name: "Satranç",

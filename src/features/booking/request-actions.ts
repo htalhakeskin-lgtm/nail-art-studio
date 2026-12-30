@@ -26,11 +26,8 @@ import { describeAppointmentTime } from "./domain/messages";
 import { appointmentStatusLabels } from "./domain/status";
 import { addDays, addMinutes, istanbulDate, istanbulDateTime } from "./domain/time";
 import { getAvailabilityContext, getBookableStaff } from "./queries";
-import {
-  appointmentRequestSchema,
-  type AppointmentRequestValues,
-  appointmentRequestValues,
-} from "./request-schema";
+import { appointmentRequestValues } from "./request-fields";
+import { appointmentRequestSchema, type AppointmentRequestValues } from "./request-schema";
 import { createManageToken } from "./server/token";
 import { writeSlot } from "./server/write-slot";
 
