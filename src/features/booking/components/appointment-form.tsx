@@ -26,6 +26,8 @@ type AppointmentFormProps = {
   serviceName: string;
   startsAt: string;
   referenceWork?: string;
+  /** Code of a design drawn in the designer (REQ-023). */
+  design?: string;
   instant: boolean;
 };
 
@@ -44,6 +46,7 @@ export function AppointmentForm({
   serviceName,
   startsAt: initialStartsAt,
   referenceWork,
+  design,
   instant,
 }: AppointmentFormProps) {
   const [state, action, pending] = useActionState<AppointmentFormState, FormData>(
@@ -78,6 +81,7 @@ export function AppointmentForm({
       <input type="hidden" name="serviceId" value={serviceId} />
       <input type="hidden" name="startsAt" value={startsAt} />
       {referenceWork && <input type="hidden" name="referenceWork" value={referenceWork} />}
+      {design && <input type="hidden" name="design" value={design} />}
 
       <div className="rounded-lg bg-surface-muted p-4">
         <p className="text-sm font-semibold text-muted-foreground">Özet</p>

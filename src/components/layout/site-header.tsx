@@ -3,7 +3,8 @@ import Link from "next/link";
 
 import { LogoMark } from "@/components/common/logo-mark";
 import { Button } from "@/components/ui/button";
-import { siteNav } from "@/config/navigation";
+import { exploreNav, siteNav } from "@/config/navigation";
+import { BoardLink } from "@/features/board/client";
 import { getSiteSettings, instagramHref, phoneHref, whatsappHref } from "@/features/site";
 
 import { MobileMenu } from "./mobile-menu";
@@ -29,8 +30,9 @@ export async function SiteHeader() {
             </span>
           </span>
         </Link>
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-1 md:gap-2">
           <SiteNav items={siteNav} />
+          <BoardLink />
           <Button asChild variant="outline" className="hidden xl:inline-flex">
             <a href={whatsappHref(settings)}>
               <MessageCircle aria-hidden="true" />
@@ -45,6 +47,7 @@ export async function SiteHeader() {
           </Button>
           <MobileMenu
             items={siteNav}
+            more={exploreNav}
             whatsappHref={whatsappHref(settings)}
             phoneHref={phoneHref(settings)}
             instagramHref={instagramHref(settings)}

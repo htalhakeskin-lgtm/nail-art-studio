@@ -1,5 +1,6 @@
 import { z } from "zod";
 
+import { DESIGN_CODE } from "@/config/design";
 import { toE164TR } from "@/lib/phone";
 
 export const BOOKING_CHANNELS = ["whatsapp", "telefon"] as const;
@@ -19,6 +20,8 @@ export const appointmentRequestSchema = z.object({
     .string()
     .regex(/^[a-z0-9-]{1,80}$/)
     .optional(),
+  // BR-TSR-001: only a complete design code from the designer.
+  design: z.string().regex(DESIGN_CODE).optional(),
   name: z
     .string()
     .trim()
@@ -52,10 +55,12 @@ export function appointmentRequestValues(formData: FormData): AppointmentRequest
     return typeof value === "string" ? value : "";
   };
   const referenceWork = text("referenceWork");
+  const design = text("design");
   return {
     serviceId: text("serviceId"),
     startsAt: text("startsAt"),
     ...(referenceWork ? { referenceWork } : {}),
+    ...(design ? { design } : {}),
     name: text("name"),
     phone: text("phone"),
     email: text("email"),

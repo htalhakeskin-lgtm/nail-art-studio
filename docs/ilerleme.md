@@ -1,10 +1,10 @@
 # İlerleme — Nail Art Studios · Bahadır Karasu
 
-> **Son güncelleme:** 2026-12-30 · **Faz:** 4 (ikinci tur, D-13…D-16) · **Sıradaki:** D-14
+> **Son güncelleme:** 2026-12-30 · **Faz:** 4 (ikinci tur, D-13…D-16) · **Sıradaki:** D-15
 
 ## Şu an
 
-- **Etkin dilim:** D-13 "Kobalt Atölye" (PR açılıyor)
+- **Etkin dilim:** D-14 "Tasarla, renkler, pano, hizmet bul"
 - **İkinci tur (2026-12-30):** Kullanıcı daha unisex bir tema, animasyon ve rakip analiziyle çok daha kapsamlı bir site istedi (tam yetki, bitene kadar durma). Kararlar K-45…K-48, kapsam REQ-023…033; dört dilim, dört PR.
 - **İlk tur sonu:** Faz 7 portfolyo: 15 ekran görüntüsü (`pnpm screenshots`; randevu akışı ve panel randevu detayı için adlandırılmış hazırlık adımları), 3 mockup + LinkedIn varyantları, `portfolyo/portfolyo.md` (ölçülmüş rakamlar, 2026-10-23), README kapak ve öne çıkanlar. Çekimde görülen sorun düzeltildi: panel üst menüsü 1440 px'te iki satıra bölünüyordu → menü 1024 px'ten itibaren, seyrek kullanılan Onaylar / Demo kutusu yalnızca "Bugün" listesinde, logo ve kullanıcı adı geniş ekranda tam
 - **Faz 8:** "Sisteme taşı" işaretli 57 ders 24 başlıkta toplanıp web-proje `DERSLER.md` tablosuna **Öneri** olarak eklendi (D-012…D-035) ve kalibrasyon tablosuna bu proje yazıldı. Standartlar, iskelet ve şablonlar değiştirilmedi.
@@ -54,13 +54,19 @@
 | D-11 | SEO katmanı denetimi + ölçüm | `ImageObject` (eser), `Person` (Hakkında), `Service` (D-03) şemaları (REQ-020); başlık ≤ 60 / açıklama ≤ 160 sığdırma ve tüm site haritası için denetim; Vercel Web Analytics (çerezsiz, birinci taraf) + dönüşüm olayları (REQ-021); onay kayıtları ekranı + CSV (REQ-019, SCR-111); onaysız üçüncü taraf istek ve çerez yok e2e (K-41) | S | P0 (denetim) + P1 | ✅ | ✅ 360 / 1280 | 9 birim + 3 entegrasyon + 20 e2e |
 | D-12 | Cila + kalite paketi | CSS hareket (kolaj, kaydırmayla belirme, tutamaç), yazı tipi kırpma, `client` / `forms` girişleri, galeri 12'şerli, Lighthouse CI + bütçeler, panel `error` / `loading`, randevu iskeleti, bölüm hata sınırı, kaydedilmemiş değişiklik uyarısı (REQ-022, K-43) | M | P1 | ✅ | ✅ 360 / 1280 | 3 e2e + Lighthouse CI |
 | D-13 | "Kobalt Atölye": tema + hareket + bağımlılıklar | Yeni token'lar, yazı tipi, logo ve ikonlar, tüm herkese açık sayfalar + panel; hareket katmanı (21-hareket); 8 yeni eser, ojesiz bakım hizmeti, "Tırnağın cinsiyeti yok"; standart kopyası ve bağımlılık güncellemesi; tarihe bağlı testler (K-45, K-46, K-48) | L | P1 | ✅ | ✅ 390 / 1440 | `motion`, `interaction`, `gorsel-kalitesi` e2e; renk çiftleri |
-| D-14 | Tasarla, renkler, pano, hizmet bul | REQ-023…026; `polish_colors`, `appointments.design` (`0010`) | L | P1 | ☐ | | |
+| D-14 | Tasarla, renkler, pano, hizmet bul | REQ-023…026; `polish_colors`, `appointments.design` (`0010`) | L | P1 | ✅ | | |
 | D-15 | Bekleme listesi, doğrulanmış yorum, hediye / grup, duyuru, rehber, hatırlama | REQ-027…032; `waitlist_entries`, `guides`, ek sütunlar (`0011`) | L | P1 | ☐ | | |
 | D-16 | Panel müşteriler + istatistik, kılavuz, portfolyo | REQ-033; admin kılavuzu, ekran görüntüleri, kalite kapıları | M | P1 | ☐ | | |
 
 **P1 onaylanmazsa:** D-10 yalnızca P0 parçalarıyla (seçki + öncesi / sonrası bölümü) D-08'e katılır; REQ-011…022 P2'ye iner.
 
 ## Etkin dilim planı
+
+**D-14 — Tasarla, renkler, pano, hizmet bul** (✅ 2026-12-30)
+- Kabul kriterleri: REQ-023…026. Tasarım adreste taşınır ve bozuk kod hata vermez; renk süzgeci adreste; hizmet bulucu JavaScript olmadan sonuca ulaşır; pano sunucuya hiçbir şey göndermez; çizim randevuda ve panelde görünür.
+- Dosyalar: `src/features/{designer,colors,board,finder}/`, `src/app/(site)/{tasarla,renkler,hizmet-bul,ilham-panom}/`, `src/app/panel/(app)/renkler/`, `src/components/sections/{home-designer,board-view}.tsx`, `drizzle/0010_colors_and_design.sql`.
+- Testler: `design.test.ts`, `board.test.ts`, `finder.test.ts`, `filters.test.ts`, `polish-colors.test.ts`, `booking-request.test.ts` (BR-TSR-001), `designer.spec.ts`; yeni yollar `routes.ts`'te.
+- Bu dilimde bulunan hata: aynı saate eşzamanlı iki kayıt PostgreSQL'de bazen kilitlenme (`40P01`) olarak bitiyordu; kaybeden kullanıcı genel hata görüyordu. `writeSlot` yeniden dener, kullanıcı en yakın boş saatleri görür.
 
 **D-13 — "Kobalt Atölye"** (✅ 2026-12-30)
 - Kabul kriterleri: pembe / pastel zemin, degrade ve süs yok; tek vurgu rengi; her sayfada baskın bir görsel ya da başlık; basılan her denetim yanıt verir; azaltılmış harekette site sakin açılır ve açma anahtarı görünür; görseller DPR 2'de keskin ve iki rolde kullanılmıyor; Lighthouse bütçeleri aşılmıyor.
@@ -339,3 +345,6 @@ Kod değişmez; yapılandırma, içerik ve yasal adımlar. Gerçek müşteri yay
 - **`vercel blob create-store` `.env.local`'ı değiştirir** → Komut geliştirme ortam değişkenlerini çekip `.env.local`'a yazdı: yerel `DATABASE_URL` ve `DATABASE_URL_UNPOOLED` canlı Neon'a döndü (drizzle önce UNPOOLED'ı okuyor: `db:migrate` canlıya giderdi), `.gitignore`'a `.env*` eklendi. Fark edilip hemen geri alındı. Önerilen: Vercel CLI'nın env yazan her komutundan önce `.env.local` yedeği ve sonra fark denetimi. Belge: 16-ortamlar §6. **Sisteme taşı.**
 - **Vercel'de sunucu eylemiyle dosya yükleme** → İstek gövdesi ~4,5 MB ile sınırlı, Next varsayılanı 1 MB. Tarayıcıda küçültme + `serverActions.bodySizeLimit` + sunucuda yeniden kodlama. Belge: 11-guvenlik (yükleme), 12-performans. **Sisteme taşı.**
 - **pnpm audit: yaması olmayan dolaylı açık** → `braces` (eslint-config-next zinciri, yalnızca geliştirme). Standart muafiyete izin veriyor ama biçim tanımlı değil; `pnpm-workspace.yaml` → `auditConfig.ignoreGhsas` + gerekçe + gözden geçirme tarihi örneği eklenmeli. Belge: 15-git-ve-ci §6. **Sisteme taşı.**
+- **Dışlama kısıtında eşzamanlı yazma kilitlenme olarak da bitebilir** → `23P01` yanında `40P01` yakalanıp işlem yeniden denenmeli; yalnızca `23P01` beklemek ara sıra genel hata gösterir. Belge: 04-veri. **Sisteme taşı.**
+- **Test, tohumun ürettiği kimlik numarasını sabit beklememeli** → Yerelde eski, CI'da boş veritabanı vardı; numaralar farklı çıktı. Değer sayfadan okunur. Belge: 14-test. **Sisteme taşı.**
+- **axe, giriş hareketi ve sonradan gelen çubuk bitmeden ölçmemeli** → `settled(page)`: betikler başladı, sonlu animasyonlar bitti. Belge: 14-test, 21-hareket. **Sisteme taşı.**

@@ -116,6 +116,7 @@ export type ManagedAppointment = {
   serviceSlug: string;
   refillIntervalDays: number | null;
   reference: { slug: string; title: string; number: number; imagePath: string } | null;
+  design: string | null;
 };
 
 /**
@@ -139,6 +140,7 @@ export async function getAppointmentByTokenHash(
       serviceName: services.name,
       serviceSlug: services.slug,
       refillIntervalDays: services.refillIntervalDays,
+      design: appointments.design,
       referenceSlug: galleryItems.slug,
       referenceTitle: galleryItems.title,
       referenceNumber: galleryItems.number,
@@ -161,6 +163,7 @@ export async function getAppointmentByTokenHash(
     serviceName: row.serviceName,
     serviceSlug: row.serviceSlug,
     refillIntervalDays: row.refillIntervalDays,
+    design: row.design,
     reference:
       row.referenceSlug && row.referenceTitle && row.referenceNumber && row.referenceImage
         ? {

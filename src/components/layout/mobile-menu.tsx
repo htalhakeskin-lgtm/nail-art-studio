@@ -12,6 +12,7 @@ import { cn } from "@/lib/utils";
 
 type MobileMenuProps = {
   items: readonly NavItem[];
+  more: readonly NavItem[];
   whatsappHref: string;
   phoneHref: string;
   instagramHref: string | null;
@@ -21,7 +22,13 @@ type MobileMenuProps = {
  * Phone menu (07-mobil §4): side drawer on a native modal dialog (focus trap, Esc, scroll lock).
  * Links close the drawer; contact actions repeat the bottom bar for reach.
  */
-export function MobileMenu({ items, whatsappHref, phoneHref, instagramHref }: MobileMenuProps) {
+export function MobileMenu({
+  items,
+  more,
+  whatsappHref,
+  phoneHref,
+  instagramHref,
+}: MobileMenuProps) {
   const pathname = usePathname();
   const links: readonly NavItem[] = [{ href: "/", label: "Ana sayfa" }, ...items];
   const drawer = useRef<DrawerHandle>(null);
@@ -84,6 +91,23 @@ export function MobileMenu({ items, whatsappHref, phoneHref, instagramHref }: Mo
                   </li>
                 );
               })}
+            </ul>
+            <ul className="mt-3 border-t pt-3">
+              {more.map((link) => (
+                <li key={link.href}>
+                  <Link
+                    href={link.href}
+                    onClick={close}
+                    aria-current={pathname === link.href ? "page" : undefined}
+                    className={cn(
+                      "flex min-h-11 items-center rounded-md px-3 font-semibold hover:bg-surface-muted",
+                      pathname === link.href && "text-brand",
+                    )}
+                  >
+                    {link.label}
+                  </Link>
+                </li>
+              ))}
             </ul>
           </nav>
           <div className="mt-auto flex flex-col gap-2 border-t px-5 py-5">

@@ -119,7 +119,7 @@ Ayrıntı: [arastirma.md](arastirma.md)
 | PRJ-04 | **Tasarla:** ele dokunarak tasarım (tırnak biçimi, uzunluk, ten tonu, bitiş, tırnak başına renk ve desen); paylaşılabilir bağlantı; WhatsApp'a ve randevuya taşınır | yeni | 1 | 1 | 1 | 0 | 1 | 4 | M (3) | P1 | D-14 | REQ-023 |
 | PRJ-05 | **Renk kütüphanesi:** stüdyodaki renkler, aile ve bitiş süzgeci, elde deneme; panelden yönetim | yeni | 1 | 1 | 1 | 0 | 1 | 4 | M (3) | P1 | D-14 | REQ-024 |
 | V-34 | "Hangi hizmet bana uygun?" seçicisi | S | 1 | 1 | 0 | 0 | 1 | 3 | S (1) | P1 | D-14 | REQ-025 |
-| V-23 | "İlham panom": cihazda saklanan favoriler, WhatsApp'tan paylaşma, randevuya not | S | 1 | 1 | 0 | 0 | 1 | 3 | S (1) | P1 | D-14 | REQ-026 |
+| V-23 | "İlham panom": cihazda saklanan favoriler, WhatsApp'tan paylaşma, tasarımdan doğrudan randevu | S | 1 | 1 | 0 | 0 | 1 | 3 | S (1) | P1 | D-14 | REQ-026 |
 | PRJ-06 | **Bekleme listesi:** dolu gün için talep; panelde sırayla arama | yeni | 1 | 1 | 1 | 0 | 1 | 4 | M (3) | P1 | D-15 | REQ-027 |
 | V-01 | Doğrulanmış yorum: tamamlanan randevunun gizli bağlantısından; denetimden sonra yayımlanır | Ö | 1 | 1 | 1 | 0 | 1 | 4 | S (1) | P1 | D-15 | REQ-028 |
 | PRJ-07 | Hediye kartı ve grup randevusu talebi (ödemesiz; talep kutusuna düşer) | yeni | 1 | 1 | 1 | 0 | 1 | 4 | S (1) | P1 | D-15 | REQ-029 |
@@ -161,7 +161,7 @@ Ayrıntı: [arastirma.md](arastirma.md)
 | REQ-023 | Ziyaretçi kendi tasarımını kurar | Biçim, uzunluk, ten tonu, bitiş; tırnak seçip renk ve desen verme; "hepsine uygula", "karıştır", geri al; durum adreste, bağlantı aynı tasarımı açar; klavyeyle tam kullanım; "Bu tasarımla randevu al" ve WhatsApp özeti; panelde randevu detayında çizim görünür | BR-TSR-001 | SCR-018, 006, 103 |
 | REQ-024 | Renkler görülür ve denenir | Aile + bitiş süzgeci adreste; seçilen renk el çiziminde ve "Bu renkle tasarla" ile Tasarla'da açılır; panelde ekle / düzenle / gizle / sırala | BR-RNK-001 | SCR-019, 113 |
 | REQ-025 | Kararsız ziyaretçi doğru hizmeti bulur | 4 soru, her adım bir ekran; sonuçta 1 ana + 2 alternatif hizmet ve nedeni; geri dönülebilir; JavaScript olmadan da ilerler | — | SCR-020 |
-| REQ-026 | İşler ve tasarımlar bir panoda toplanır | Kalp düğmesi galeride ve eserde; pano yalnızca bu cihazda; WhatsApp mesajı eser numaralarını taşır; "Panoyu temizle" | BR-PNO-001 | SCR-021 |
+| REQ-026 | İşler ve tasarımlar bir panoda toplanır | Yer imi düğmesi galeride, eserde, renklerde ve Tasarla'da; pano yalnızca bu cihazda; WhatsApp mesajı eser numaralarını taşır; "Panoyu temizle" | BR-PNO-001 | SCR-021 |
 | REQ-027 | Dolu gün için sıraya girilir | Randevu akışında dolu günde "Bekleme listesine yazıl"; hizmet, gün, dilim, ad, telefon; panelde açık kayıtlar, WhatsApp ile haber, randevuya çevirme | BR-BKL-001, 002 | SCR-022, 114 |
 | REQ-028 | Yalnızca gelen müşteri yorum yazar | Tamamlanan randevunun bağlantısında tek yorum; denetlenmeden görünmez; sitede "Randevuyla doğrulandı"; örnek yorumla karışmaz; `Review` şeması yok | BR-YRM-001 | SCR-008, 107 |
 | REQ-029 | Hediye kartı ve grup talebi iletilir | Canlı kart önizlemesi; tutar yok; talep kutusunda türü ve ayrıntısı görünür | BR-TLP-001 | SCR-023, 024, 109 |
@@ -700,4 +700,5 @@ Kapılar: [kalite-kapilari.md](kalite-kapilari.md) (kurulumda S2'ye göre işare
 | 2026-10-22 | v0.14 | D-11: K-41 (şemalar, başlık sığdırma, Web Analytics + olaylar, onay kayıtları ekranı), K-42 (`partialPrefetching` kapalı) |
 | 2026-10-22 | v0.15 | D-12: K-43 (CSS hareket, yazı tipi, paket bölme, galeri sayfalama, Lighthouse CI, hata / yükleniyor durumları, kaydedilmemiş değişiklik uyarısı) |
 | 2026-10-22 | v0.16 | Faz 5: K-44 (Ayarlar ekranı, paylaşım görseli); kalite kapısı raporu |
+| 2026-12-30 | v0.18 | D-14: pano düğmesi yer imi oldu; pano öğeleri randevuya not yerine kendi bağlantısıyla eklenir; "Hizmet bul" 1–4 soru; üst menüde SSS yerine Tasarla, SSS alt bilgi ve telefon menüsünde |
 | 2026-12-30 | v0.17 | İkinci tur: K-45 (konsept), K-46 (hareket), K-47 (kapsam: REQ-023…033, SCR-018…025, 113…117), K-48 (standartlar, bağımlılıklar) |

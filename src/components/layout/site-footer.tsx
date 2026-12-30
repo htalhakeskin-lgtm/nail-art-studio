@@ -3,6 +3,7 @@ import Link from "next/link";
 
 import { PhoneLink } from "@/components/common/phone-link";
 import { MotionSwitch } from "@/components/motion/motion-switch";
+import { exploreNav, siteNav } from "@/config/navigation";
 import {
   getSiteSettings,
   instagramHref,
@@ -20,7 +21,8 @@ const legalLinks = [
   { href: "/randevu-kosullari", label: "Randevu ve İptal Koşulları" },
 ] as const;
 
-const linkClass = "inline-flex min-h-11 items-center underline-offset-4 hover:underline lg:min-h-8";
+const linkClass =
+  "inline-flex min-h-11 min-w-11 items-center underline-offset-4 hover:underline lg:min-h-8";
 
 export async function SiteFooter() {
   const settings = await getSiteSettings();
@@ -40,7 +42,7 @@ export async function SiteFooter() {
           {company.name}
         </p>
       </div>
-      <div className="container-page grid gap-10 py-12 md:grid-cols-2 lg:grid-cols-[1.2fr_1.3fr_1fr_1fr]">
+      <div className="container-page grid gap-10 py-12 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-[1.1fr_1.2fr_1fr_1fr_1.1fr]">
         <div>
           <p className="max-w-xs text-lg">{company.tagline}</p>
           {instagram && (
@@ -95,6 +97,19 @@ export async function SiteFooter() {
             ))}
           </dl>
         </div>
+
+        <nav aria-label="Site haritası">
+          <h2 className="text-lg font-bold">Keşfedin</h2>
+          <ul className="mt-2">
+            {[...siteNav.slice(0, 3), ...exploreNav].map((link) => (
+              <li key={link.href}>
+                <Link href={link.href} className={linkClass}>
+                  {link.label}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </nav>
 
         <nav aria-label="Yasal">
           <h2 className="text-lg font-bold">Yasal</h2>

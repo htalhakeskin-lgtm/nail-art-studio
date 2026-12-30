@@ -202,6 +202,21 @@ describe("requestAppointment (UC-01, REQ-001)", () => {
     expect(await db.select().from(appointments)).toHaveLength(1);
   });
 
+  it("BR-TSR-001: keeps a drawn design and refuses anything else", async () => {
+    const [slot = ""] = await freeSlots();
+    const design = `1ko3p${"-1f45d8dffffff".repeat(5)}`;
+    expect(
+      await requestAppointment(visitor(slot, { design: "1ko3p-1f45d8dffffff" })),
+    ).toMatchObject({ code: "validation" });
+    const result = await requestAppointment(visitor(slot, { design }));
+    expect(result.ok).toBe(true);
+    if (!result.ok) return;
+    const managed = await getAppointmentByTokenHash(hashManageToken(result.data.token), new Date());
+    expect(managed?.design).toBe(design);
+    // The table holds the same rule.
+    await expect(db.update(appointments).set({ design: "<b>" })).rejects.toThrow();
+  });
+
   it("BR-RND-006: at most two upcoming appointments per phone (P-06)", async () => {
     // 12 steps (3 h) apart: never inside the previous booking plus its cleaning buffer.
     const slots = await freeSlots(25);

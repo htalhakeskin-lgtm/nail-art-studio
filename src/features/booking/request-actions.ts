@@ -136,6 +136,7 @@ export const requestAppointment = publicAction({
               note: input.note || null,
               preferredChannel: input.preferredChannel,
               referenceGalleryItemId: work?.id ?? null,
+              design: input.design ?? null,
               source: "online",
               manageTokenHash: manage.hash,
               // P-09: the link works until 30 days after the appointment.
