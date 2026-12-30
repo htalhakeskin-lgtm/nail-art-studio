@@ -12,7 +12,7 @@ export default function NewServicePage() {
         items={[{ label: "Hizmetler", href: "/panel/hizmetler" }]}
         current="Yeni hizmet"
       />
-      <h1 className="mt-4 text-3xl font-medium">Yeni hizmet</h1>
+      <h1 className="mt-4 text-3xl font-bold">Yeni hizmet</h1>
       <div className="mt-8">
         <ServiceForm />
       </div>

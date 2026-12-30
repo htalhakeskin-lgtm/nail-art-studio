@@ -58,7 +58,7 @@ export default async function LeadDetailPage({
   return (
     <>
       <Breadcrumbs items={[{ label: "Talepler", href: "/panel/talepler" }]} current={lead.code} />
-      <h1 className="mt-4 text-3xl font-medium break-words">{lead.name}</h1>
+      <h1 className="mt-4 text-3xl font-bold break-words">{lead.name}</h1>
       <p className="mt-1 text-sm text-muted-foreground tabular-nums">
         {lead.code} · {formatDateTime(lead.createdAt)}
         {lead.sourcePath && ` · Sayfa: ${lead.sourcePath}`}

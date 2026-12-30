@@ -9,7 +9,7 @@ export default function SiteError({ error, retry }: ErrorPageProps) {
   return (
     <section className="container-page section-y">
       <div className="mx-auto max-w-prose text-center">
-        <h1 className="text-3xl font-medium md:text-4xl">Bir sorun oluştu</h1>
+        <h1 className="text-3xl font-bold md:text-4xl">Bir sorun oluştu</h1>
         <p className="mt-4 text-muted-foreground">
           Sayfa şu an açılamadı. Birkaç saniye sonra tekrar deneyebilirsiniz.
           {error.digest && <> Destek kodu: {error.digest}</>}
@@ -18,13 +18,13 @@ export default function SiteError({ error, retry }: ErrorPageProps) {
           <button
             type="button"
             onClick={retry}
-            className="min-h-12 rounded-full bg-primary px-6 font-semibold text-primary-foreground"
+            className="min-h-12 rounded-md bg-primary px-6 font-semibold text-primary-foreground"
           >
             Tekrar dene
           </button>
           <Link
             href="/"
-            className="inline-flex min-h-12 items-center rounded-full border border-input px-6 font-semibold"
+            className="inline-flex min-h-12 items-center rounded-md border border-input px-6 font-semibold"
           >
             Ana sayfaya dön
           </Link>

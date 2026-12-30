@@ -30,7 +30,7 @@
 
 ## 2. Hedef kitle ve karar yolculuğu
 
-Ağırlıkla Kadıköy / Moda'da yaşayan ya da çalışan 20–40 yaş arası kadınlar; çoğu Instagram'dan gelir ve siteyi telefondan açar.
+Ağırlıkla Kadıköy / Moda'da yaşayan ya da çalışan 20–40 yaş arası, tırnağına özenen herkes (K-45); çoğu Instagram'dan gelir ve siteyi telefondan açar.
 
 | Aşama | Ziyaretçinin sorusu | Sitenin cevabı |
 |---|---|---|
@@ -110,6 +110,26 @@ Kullanıcı randevu sistemini öne aldı; plan §5 (V-30, A-16, PRJ-01…03) ve 
 | Yerli rakiplerde online takvim var mı? | Kadıköy'de kendi sitesinde gerçek müsaitlik gösteren stüdyo bulunamadı; platformlar (Armut, uygulama tabanlı stüdyolar) ya da form / DM kullanılıyor ([Armut](https://armut.com/atasehir-nail-art), [Ala Beaute](https://apps.apple.com/us/app/ala-beaute/id6449082094)) | §2'deki "boşluk" bulgusu geçerli: gerçek müsaitlik + galeriden randevu fark yaratır |
 | Saat dilimi | Türkiye 2016'dan beri sabit UTC+3 (yaz saati yok) | Yine de hesaplar `Europe/Istanbul` ile yapılır, UTC saklanır (BR-RND-015); kural değişirse kod değişmez |
 
+## 10. İkinci tur rakip analizi (2026-12-30)
+
+Soru: site neden "dişil" duruyor, rakiplerde olup burada olmayan ne var, Kadıköy'de boş alan neresi?
+
+| Site | Görünüm | Burada olmayan özellik | Karar |
+|---|---|---|---|
+| [Townhouse](https://www.townhouse.co.uk/) (Londra) | Tam genişlikte makro fotoğraf, nötr zemin | Renk kütüphanesi ve elde deneme, nail art lookbook, hediye kartı, grup / etkinlik, puan | Renk kütüphanesi + deneme (REQ-024), hediye kartı ve grup talebi (REQ-029); puan hesap ister, alınmadı |
+| [Paintbox](https://paint-box.com/) (New York) | Siyah beyaz, makro giriş | Dergi, hediye kartı, takma tırnak | Rehber (REQ-031); ürün satışı kapsam dışı |
+| [Chillhouse](https://chillhouse.com/), [Sundays](https://dearsundays.com/) (New York) | Nötr | Sadakat, hediye, topluluk | Hediye talebi; sadakat alınmadı |
+| [Maya Nail Beauty](https://www.mayanail.com/en) (Osmanbey) | Klasik salon | 4 dil, fiyat listesi, hediye, blog | Çok dil P2 |
+| [Cansu Cihaner](https://www.cansucihanerbeauty.com/) (Nişantaşı) | Açık pembe | 9 hizmet sayfası, kısa form | Var |
+
+**Bulgular**
+
+- İncelenen yerli sitelerde pembe / altın ve "kadınlara özel" dil hâkim. Cinsiyetsiz konumlanan ya da erkek bakımını açıkça sunan bir Kadıköy stüdyo sitesi bulunamadı; Fresha ve Armut ilanlarında "erkek manikürü" ayrı bir satır olarak geçiyor. Londra'da Boys in Polish bu boşluğu dolduran örnek.
+- Kadıköy'de canlı online takvim, hediye kartı, renk kütüphanesi ya da tasarım aracı olan stüdyo sitesi bulunamadı.
+- Dolu güne talep bırakma (bekleme listesi) randevu platformlarında yaygın, stüdyo sitelerinde yok.
+
+**Konsept adayları:** (1) *Kobalt Atölye*: alçı beyazı, mürekkep, tek pigment, makro fotoğraf (seçildi, K-45). (2) *Asfalt*: koyu zemin, fosforlu tek vurgu, sokak dili; elendi, tırnak renklerini bozuyor ve Bahadır Karasu'nun sakin diline uymuyor.
+
 ## Kaynaklar
 
 - Cansu Cihaner Nail Studio — https://www.cansucihanerbeauty.com/ — 2026-10-16
@@ -138,3 +158,7 @@ Kullanıcı randevu sistemini öne aldı; plan §5 (V-30, A-16, PRJ-01…03) ve 
 - Paraşüt, İYS hakkında — https://www.parasut.com/blog/ileti-yonetim-sistemi-hakkinda-bilmeniz-gerekenler — 2026-10-22
 - Armut, nail art ilanları — https://armut.com/atasehir-nail-art — 2026-10-22
 - Ala Beaute uygulaması — https://apps.apple.com/us/app/ala-beaute/id6449082094 — 2026-10-22
+- Townhouse — https://www.townhouse.co.uk/ — 2026-12-30
+- Paintbox — https://paint-box.com/ — 2026-12-30
+- Chillhouse — https://chillhouse.com/ — 2026-12-30
+- Sundays — https://dearsundays.com/ — 2026-12-30

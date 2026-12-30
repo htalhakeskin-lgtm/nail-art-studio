@@ -12,7 +12,7 @@ export default async function EditStepsPage() {
   return (
     <>
       <Breadcrumbs items={[{ label: "İçerik", href: "/panel/icerik" }]} current="Hijyen kartı" />
-      <h1 className="mt-4 text-3xl font-medium">Hijyen kartı</h1>
+      <h1 className="mt-4 text-3xl font-bold">Hijyen kartı</h1>
       <div className="mt-8">
         <StepsForm
           blockKey="hygiene"

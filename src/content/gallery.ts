@@ -11,7 +11,8 @@ import type { DemoImageKey } from "./demo-images";
  * Demo gallery (17-icerik §3, plan §19): representative Pexels photos (docs/gorsel-kaynaklari.md)
  * labelled as works. Every row is `isRepresentative` and shown with a "temsilî" note; the real
  * works replace them through the panel (D-09). Order here is the gallery order and the order
- * the work numbers are issued in. Edge cases: one unpublished draft, one long title.
+ * the work numbers are issued in. K-45: works that suit every
+ * customer lead; the sweetest ones stay as drafts. Edge cases: drafts, one long title.
  */
 export type SeedGalleryItem = {
   slug: string;
@@ -29,6 +30,102 @@ export type SeedGalleryItem = {
 
 export const seedGalleryItems: SeedGalleryItem[] = [
   {
+    slug: "kobalt-french",
+    title: "Kobalt french",
+    description:
+      "Doğal zemin, uçlarda tek fırça darbesiyle kobalt mavisi. French'in en net, en grafik hâli.",
+    style: "french",
+    colors: ["mavi", "nude"],
+    length: "orta",
+    technique: "jel",
+    durationMinutes: 90,
+    image: "galleryCobaltFrench",
+    featured: true,
+  },
+  {
+    slug: "serbest-renk",
+    title: "Serbest renk",
+    description:
+      "Her parmak kendi rengini seçer: yeşil, hardal, turuncu ve el boyaması iki desen. Kural yok.",
+    style: "rengarenk",
+    colors: ["yesil", "sari", "turuncu", "kirmizi"],
+    length: "kisa",
+    technique: "kalici-oje",
+    durationMinutes: 80,
+    image: "galleryFreeColour",
+    featured: true,
+  },
+  {
+    slug: "antrasit",
+    title: "Antrasit",
+    description:
+      "Siyahla gri arasında, metal parlaklığında tek renk. Takım elbiseye de deri cekete de uyar.",
+    style: "sade",
+    colors: ["siyah"],
+    length: "orta",
+    technique: "jel",
+    durationMinutes: 60,
+    image: "galleryAnthracite",
+    featured: true,
+  },
+  {
+    slug: "siyah-klasik",
+    title: "Klasik siyah",
+    description: "Kısa tırnakta parlak siyah kalıcı oje. En çok istenen tek renk.",
+    style: "sade",
+    colors: ["siyah"],
+    length: "kisa",
+    technique: "kalici-oje",
+    durationMinutes: 45,
+    image: "galleryBlackClassic",
+    featured: true,
+  },
+  {
+    slug: "sut-beyazi",
+    title: "Süt beyazı",
+    description: "Kısa kare formda yarı örtücü beyaz. Temiz, sakin ve ofise uygun.",
+    style: "sade",
+    colors: ["beyaz"],
+    length: "kisa",
+    technique: "kalici-oje",
+    durationMinutes: 45,
+    image: "galleryMilk",
+  },
+  {
+    slug: "dogal-ton",
+    title: "Doğal ton",
+    description:
+      "Tırnağın kendi rengine en yakın ton. Bakımlı görünsün ama oje dikkat çekmesin diyenlere.",
+    style: "sade",
+    colors: ["nude"],
+    length: "kisa",
+    technique: "kalici-oje",
+    durationMinutes: 45,
+    image: "galleryNatural",
+  },
+  {
+    slug: "klasik-kirmizi",
+    title: "Klasik kırmızı",
+    description: "Kısa oval formda tam örtücü kırmızı. Zamansız ve iddialı.",
+    style: "sade",
+    colors: ["kirmizi"],
+    length: "kisa",
+    technique: "kalici-oje",
+    durationMinutes: 45,
+    image: "galleryRedClassic",
+  },
+  {
+    slug: "koyu-bordo",
+    title: "Koyu bordo",
+    description: "Neredeyse siyaha varan bordo; badem formda, yüksek parlaklıkta.",
+    style: "sade",
+    colors: ["kirmizi", "siyah"],
+    length: "orta",
+    technique: "kalici-oje",
+    durationMinutes: 60,
+    image: "galleryBurgundy",
+  },
+  {
     slug: "renkli-puantiye",
     title: "Renkli puantiye",
     description:
@@ -39,7 +136,6 @@ export const seedGalleryItems: SeedGalleryItem[] = [
     technique: "kalici-oje",
     durationMinutes: 75,
     image: "heroDots",
-    featured: true,
   },
   {
     slug: "seker-pembesi-tasli",
@@ -52,7 +148,7 @@ export const seedGalleryItems: SeedGalleryItem[] = [
     technique: "jel",
     durationMinutes: 90,
     image: "heroBloom",
-    featured: true,
+    published: false,
   },
   {
     slug: "gokkusagi-stiletto",
@@ -65,7 +161,6 @@ export const seedGalleryItems: SeedGalleryItem[] = [
     technique: "protez",
     durationMinutes: 150,
     image: "galleryRainbow",
-    featured: true,
   },
   {
     slug: "altin-cizgili-french",
@@ -78,7 +173,6 @@ export const seedGalleryItems: SeedGalleryItem[] = [
     technique: "jel",
     durationMinutes: 120,
     image: "galleryGoldFrench",
-    featured: true,
   },
   {
     slug: "turkuaz-mermer",
@@ -91,7 +185,6 @@ export const seedGalleryItems: SeedGalleryItem[] = [
     technique: "protez",
     durationMinutes: 140,
     image: "galleryTurquoiseMarble",
-    featured: true,
   },
   {
     slug: "kirmizi-kalpler",
@@ -104,7 +197,7 @@ export const seedGalleryItems: SeedGalleryItem[] = [
     technique: "kalici-oje",
     durationMinutes: 75,
     image: "galleryHearts",
-    featured: true,
+    published: false,
   },
   {
     slug: "lila-pembe",
@@ -117,6 +210,7 @@ export const seedGalleryItems: SeedGalleryItem[] = [
     technique: "kalici-oje",
     durationMinutes: 60,
     image: "galleryLilacPink",
+    published: false,
   },
   {
     slug: "pastel-inci",
@@ -139,6 +233,7 @@ export const seedGalleryItems: SeedGalleryItem[] = [
     technique: "kalici-oje",
     durationMinutes: 45,
     image: "heroBlossom",
+    published: false,
   },
   {
     slug: "pembe-sade",
@@ -150,6 +245,7 @@ export const seedGalleryItems: SeedGalleryItem[] = [
     technique: "kalici-oje",
     durationMinutes: 45,
     image: "galleryPinkPlain",
+    published: false,
   },
   {
     slug: "mandalina",
@@ -206,6 +302,7 @@ export const seedGalleryItems: SeedGalleryItem[] = [
     technique: "jel",
     durationMinutes: 75,
     image: "galleryLilacTips",
+    published: false,
   },
   {
     slug: "turkuaz-badem",
@@ -228,6 +325,7 @@ export const seedGalleryItems: SeedGalleryItem[] = [
     technique: "jel",
     durationMinutes: 90,
     image: "galleryPinkFade",
+    published: false,
   },
   {
     slug: "baby-boomer",
@@ -261,6 +359,7 @@ export const seedGalleryItems: SeedGalleryItem[] = [
     technique: "jel",
     durationMinutes: 100,
     image: "galleryRedWave",
+    featured: true,
   },
   {
     slug: "leopar",
@@ -305,6 +404,7 @@ export const seedGalleryItems: SeedGalleryItem[] = [
     technique: "jel",
     durationMinutes: 120,
     image: "galleryCharms",
+    featured: true,
   },
   {
     slug: "minimal-cizim",

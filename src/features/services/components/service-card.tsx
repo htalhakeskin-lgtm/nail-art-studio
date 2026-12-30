@@ -1,4 +1,4 @@
-import { ArrowRight, Clock, Sparkles } from "lucide-react";
+import { ArrowRight, Clock, Hourglass } from "lucide-react";
 import type { Route } from "next";
 import Image from "next/image";
 import Link from "next/link";
@@ -20,20 +20,20 @@ export function ServiceCard({
   return (
     <Link
       href={`/hizmetler/${service.slug}` as Route}
-      className="group flex h-full gap-4 rounded-[1.5rem] bg-surface p-3 shadow-glow transition-transform duration-(--duration-base) ease-(--ease-out) hover:-translate-y-0.5 sm:flex-col sm:p-4"
+      className="lift group flex h-full gap-4 overflow-hidden rounded-md border bg-surface p-3"
     >
       {service.coverImagePath && (
         <Image
           src={service.coverImagePath}
-          width={1064}
-          height={1330}
+          width={1600}
+          height={2000}
           alt=""
-          sizes="(min-width: 640px) 18rem, 6rem"
-          className="h-28 w-24 shrink-0 rounded-[1.1rem] object-cover sm:h-44 sm:w-full"
+          sizes="7rem"
+          className="h-36 w-28 shrink-0 rounded-sm object-cover"
         />
       )}
-      <span className="flex min-w-0 flex-1 flex-col">
-        <span className="font-display text-lg leading-snug font-medium break-words sm:text-xl">
+      <span className="flex min-w-0 flex-1 flex-col pr-1">
+        <span className="font-display text-lg leading-tight font-bold tracking-tight break-words sm:text-xl">
           {service.name}
         </span>
         <span className="mt-1 line-clamp-3 text-sm text-muted-foreground">{service.summary}</span>
@@ -44,7 +44,7 @@ export function ServiceCard({
           </span>
           {service.durabilityText && (
             <span className="inline-flex items-center gap-1">
-              <Sparkles aria-hidden="true" className="size-3.5 text-brand" />
+              <Hourglass aria-hidden="true" className="size-3.5 text-brand" />
               {service.durabilityText}
             </span>
           )}
@@ -53,10 +53,7 @@ export function ServiceCard({
           <span className={price ? "font-semibold" : "text-muted-foreground"}>
             {price ?? CONTACT_FOR_PRICE}
           </span>
-          <ArrowRight
-            aria-hidden="true"
-            className="size-4 shrink-0 text-brand transition-transform group-hover:translate-x-0.5"
-          />
+          <ArrowRight aria-hidden="true" className="size-4 shrink-0 text-brand" />
         </span>
       </span>
     </Link>

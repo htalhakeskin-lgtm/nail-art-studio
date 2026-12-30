@@ -11,7 +11,7 @@ export default async function EditAboutPage() {
   return (
     <>
       <Breadcrumbs items={[{ label: "İçerik", href: "/panel/icerik" }]} current="Hakkında metni" />
-      <h1 className="mt-4 text-3xl font-medium">Hakkında metni</h1>
+      <h1 className="mt-4 text-3xl font-bold">Hakkında metni</h1>
       <p className="mt-2 max-w-prose text-muted-foreground">
         Kaydettiğinizde Hakkında sayfası ve ana sayfadaki “Stüdyo” bölümü hemen güncellenir.
       </p>

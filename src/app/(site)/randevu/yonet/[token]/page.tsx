@@ -15,7 +15,6 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { connection } from "next/server";
 
-import { Sparkle } from "@/components/common/pastel-blobs";
 import { TrackEvent } from "@/components/common/site-analytics";
 import { Button } from "@/components/ui/button";
 import {
@@ -137,9 +136,8 @@ export default async function ManageAppointmentPage({
           <div className="text-center">
             <TrackEvent name="booking_completed" />
             <CheckCircle2 aria-hidden="true" className="mx-auto size-12 text-success" />
-            <h1 className="mt-4 text-4xl font-medium tracking-tight md:text-5xl">
+            <h1 className="mt-4 text-4xl font-bold tracking-tight md:text-5xl">
               {appointment.status === "confirmed" ? "Randevunuz alındı" : "Talebiniz alındı"}
-              <Sparkle className="ml-2 inline size-6 text-primary" />
             </h1>
             <p className="mt-4 text-lg text-muted-foreground">
               {appointment.status === "confirmed"
@@ -148,7 +146,7 @@ export default async function ManageAppointmentPage({
             </p>
           </div>
         )}
-        {!isNew && <h1 className="text-4xl font-medium tracking-tight md:text-5xl">Randevunuz</h1>}
+        {!isNew && <h1 className="text-4xl font-bold tracking-tight md:text-5xl">Randevunuz</h1>}
 
         {result === "iptal" && (
           <p
@@ -168,7 +166,7 @@ export default async function ManageAppointmentPage({
           </p>
         )}
 
-        <div className="mt-8 rounded-[1.75rem] bg-surface p-5 shadow-glow md:p-7">
+        <div className="mt-8 rounded-lg border bg-surface p-5 md:p-7">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <p className="font-display text-2xl tabular-nums">{appointment.code}</p>
             <span
@@ -220,14 +218,14 @@ export default async function ManageAppointmentPage({
           </dl>
 
           {appointment.reference && (
-            <div className="mt-5 flex items-center gap-3 rounded-[1.25rem] bg-surface-muted p-3">
+            <div className="mt-5 flex items-center gap-3 rounded-lg bg-surface-muted p-3">
               <Image
                 src={appointment.reference.imagePath}
                 width={1064}
                 height={1330}
                 alt=""
                 sizes="4rem"
-                className="h-20 w-16 shrink-0 rounded-[0.9rem] object-cover"
+                className="h-20 w-16 shrink-0 rounded-lg object-cover"
               />
               <p className="min-w-0 text-sm">
                 <span className="block font-semibold text-brand tabular-nums">
@@ -266,7 +264,7 @@ export default async function ManageAppointmentPage({
         {/* Reschedule / cancel (UC-03, BR-RND-007) */}
         {active && (
           <section aria-labelledby="degisiklik" className="mt-10">
-            <h2 id="degisiklik" className="text-2xl font-medium">
+            <h2 id="degisiklik" className="text-2xl font-bold">
               Değişiklik
             </h2>
             {manageable ? (
@@ -292,7 +290,7 @@ export default async function ManageAppointmentPage({
 
                 {action === "ertele" && reschedule && (
                   <div id="ertele" className="mt-6 scroll-mt-24">
-                    <h3 className="text-xl font-medium">Yeni gün</h3>
+                    <h3 className="text-xl font-semibold">Yeni gün</h3>
                     <DayStrip
                       days={reschedule.days}
                       today={istanbulDate(now)}
@@ -301,7 +299,7 @@ export default async function ManageAppointmentPage({
                     />
                     {reschedule.date && (
                       <div id="yeni-saat" className="mt-6 scroll-mt-24">
-                        <h3 className="text-xl font-medium">Yeni saat</h3>
+                        <h3 className="text-xl font-semibold">Yeni saat</h3>
                         <p className="text-sm text-muted-foreground">
                           {formatDate(new Date(`${reschedule.date}T12:00:00Z`), "withWeekday")}
                         </p>
@@ -315,10 +313,7 @@ export default async function ManageAppointmentPage({
                       </div>
                     )}
                     {reschedule.chosen && (
-                      <div
-                        id="onay"
-                        className="mt-6 scroll-mt-24 rounded-[1.25rem] bg-surface-muted p-4"
-                      >
+                      <div id="onay" className="mt-6 scroll-mt-24 rounded-lg bg-surface-muted p-4">
                         <p className="font-semibold">
                           Yeni saat: {describeAppointmentTime(reschedule.chosen.start)}
                         </p>
@@ -339,13 +334,13 @@ export default async function ManageAppointmentPage({
                 )}
 
                 {action === "iptal" && (
-                  <div id="iptal" className="mt-6 scroll-mt-24 rounded-[1.25rem] border p-4">
+                  <div id="iptal" className="mt-6 scroll-mt-24 rounded-lg border p-4">
                     <CancelForm token={token} />
                   </div>
                 )}
               </>
             ) : (
-              <div role="note" className="mt-3 rounded-[1.25rem] bg-warning-muted p-4 text-sm">
+              <div role="note" className="mt-3 rounded-lg bg-warning-muted p-4 text-sm">
                 <p className="font-semibold">
                   Randevunuza {settings.booking.manageCutoffHours} saatten az kaldığı için
                   değişiklik buradan yapılamıyor.
@@ -371,11 +366,8 @@ export default async function ManageAppointmentPage({
 
         {/* Refill reminder (PRJ-03, REQ-012, BR-RND-013) */}
         {refill && appointment.status !== "cancelled" && (
-          <section
-            aria-labelledby="yenileme"
-            className="mt-10 rounded-[1.5rem] bg-linear-to-br from-accent via-surface-muted to-nane p-5"
-          >
-            <h2 id="yenileme" className="inline-flex items-center gap-2 text-xl font-medium">
+          <section aria-labelledby="yenileme" className="mt-10 rounded-lg bg-surface-muted p-5">
+            <h2 id="yenileme" className="inline-flex items-center gap-2 text-xl font-semibold">
               <RefreshCw aria-hidden="true" className="size-5 text-brand" />
               Yenileme zamanı
             </h2>

@@ -11,7 +11,7 @@ export default async function NewTestimonialPage() {
   return (
     <>
       <Breadcrumbs items={[{ label: "Yorumlar", href: "/panel/yorumlar" }]} current="Yeni yorum" />
-      <h1 className="mt-4 text-3xl font-medium">Yeni yorum</h1>
+      <h1 className="mt-4 text-3xl font-bold">Yeni yorum</h1>
       <div className="mt-8">
         <TestimonialForm services={services.map(({ id, name }) => ({ id, name }))} />
       </div>

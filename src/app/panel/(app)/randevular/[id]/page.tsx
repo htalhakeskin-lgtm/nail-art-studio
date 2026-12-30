@@ -100,7 +100,7 @@ export default async function AppointmentDetailPage({
         current={appointment.code}
       />
       <div className="mt-4 flex flex-wrap items-center gap-3">
-        <h1 className="text-3xl font-medium break-words">{appointment.customerName}</h1>
+        <h1 className="text-3xl font-bold break-words">{appointment.customerName}</h1>
         <span
           className={cn(
             "rounded-full px-3 py-1 text-sm font-semibold",

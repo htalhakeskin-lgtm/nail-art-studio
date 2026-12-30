@@ -43,9 +43,9 @@ test("sections follow the plan order; sample reviews are labelled and never Revi
   expect(order.every((index) => index >= 0)).toBe(true);
   expect(order).toEqual(order.toSorted((a, b) => a - b));
 
-  const reviews = page.getByRole("list", { name: "Yorumlar, yana kaydırılabilir" });
+  const reviews = page.getByRole("list", { name: "Müşteri yorumları" });
   await expect(reviews.getByRole("listitem")).toHaveCount(6);
-  await expect(reviews.getByText("Örnek yorum").first()).toBeVisible();
+  await expect(reviews.getByText("örnek").first()).toBeVisible();
   // Hidden in the seed: never on the page.
   await expect(page.getByText("Burcu E.")).toHaveCount(0);
 
@@ -98,7 +98,7 @@ test.describe("panel: reviews and home blocks", () => {
     }
 
     await page.goto("/");
-    const reviews = page.getByRole("list", { name: "Yorumlar, yana kaydırılabilir" });
+    const reviews = page.getByRole("list", { name: "Müşteri yorumları" });
     await expect(reviews.getByText(name)).toBeVisible();
     await expect(reviews.getByText("Hizmet: Kalıcı oje").first()).toBeVisible();
 

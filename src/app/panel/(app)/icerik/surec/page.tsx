@@ -15,7 +15,7 @@ export default async function EditStepsPage() {
         items={[{ label: "İçerik", href: "/panel/icerik" }]}
         current="Nasıl ilerliyoruz"
       />
-      <h1 className="mt-4 text-3xl font-medium">Nasıl ilerliyoruz</h1>
+      <h1 className="mt-4 text-3xl font-bold">Nasıl ilerliyoruz</h1>
       <div className="mt-8">
         <StepsForm blockKey="process" initial={block} />
       </div>

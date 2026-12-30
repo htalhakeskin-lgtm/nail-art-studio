@@ -9,7 +9,7 @@ export default function NewFaqPage() {
   return (
     <>
       <Breadcrumbs items={[{ label: "İçerik", href: "/panel/icerik" }]} current="Yeni soru" />
-      <h1 className="mt-4 text-3xl font-medium">Yeni soru</h1>
+      <h1 className="mt-4 text-3xl font-bold">Yeni soru</h1>
       <div className="mt-8">
         <FaqForm />
       </div>

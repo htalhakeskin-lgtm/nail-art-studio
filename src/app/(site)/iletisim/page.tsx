@@ -1,9 +1,8 @@
 import { Camera, MapPin, MessageCircle, Phone } from "lucide-react";
 import type { Metadata } from "next";
 
-import { Breadcrumbs } from "@/components/common/breadcrumbs";
 import { OpenNow } from "@/components/common/open-now";
-import { PastelBlobs } from "@/components/common/pastel-blobs";
+import { PageHeader } from "@/components/common/page-header";
 import { PhoneLink } from "@/components/common/phone-link";
 import { JsonLd } from "@/components/common/safe-html";
 import { StudioMap } from "@/components/common/studio-map";
@@ -19,7 +18,6 @@ import {
   summarizeWeeklyHours,
   whatsappHref,
 } from "@/features/site";
-import { env } from "@/lib/env";
 import { absoluteUrl, jsonLd, pageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = pageMetadata({
@@ -47,52 +45,49 @@ export default async function ContactPage() {
         json={jsonLd(
           localBusinessData(settings, {
             url: absoluteUrl("/"),
-            image: absoluteUrl("/demo/hero-puantiye-960.webp"),
+            image: absoluteUrl("/demo/galeri-siyah-beyaz-girdap-960.webp"),
           }),
         )}
       />
 
-      <section className="relative isolate overflow-hidden">
-        <PastelBlobs className="opacity-70" />
-        <div className="container-page pt-8 pb-10 md:pt-12">
-          <Breadcrumbs items={[{ label: "İletişim", href: "/iletisim" }]} />
-          <h1 className="mt-8 text-4xl font-medium tracking-tight md:text-6xl">İletişim</h1>
-          <p className="mt-4 max-w-prose text-lg text-muted-foreground">
+      <PageHeader
+        title="İletişim"
+        crumbs={[{ label: "İletişim", href: "/iletisim" }]}
+        lead={
+          <p>
             En hızlı yol WhatsApp: beğendiğiniz tasarımın fotoğrafını gönderin, uygun günü birlikte
             bulalım. Dilerseniz arayın ya da aşağıdaki formdan mesaj bırakın.
           </p>
-          <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
-            <Button asChild size="lg">
-              <a href={whatsappHref(settings)}>
-                <MessageCircle aria-hidden="true" />
-                WhatsApp&apos;tan yazın
+        }
+      >
+        <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+          <Button asChild size="lg">
+            <a href={whatsappHref(settings)}>
+              <MessageCircle aria-hidden="true" />
+              WhatsApp&apos;tan yazın
+            </a>
+          </Button>
+          <Button asChild size="lg" variant="outline">
+            <a href={phoneHref(settings)}>
+              <Phone aria-hidden="true" />
+              Arayın
+            </a>
+          </Button>
+          {instagram && (
+            <Button asChild size="lg" variant="ghost">
+              <a href={instagram} target="_blank" rel="noopener noreferrer">
+                <Camera aria-hidden="true" />
+                Instagram
+                <span className="sr-only"> (yeni sekmede açılır)</span>
               </a>
             </Button>
-            <Button asChild size="lg" variant="outline">
-              <a href={phoneHref(settings)}>
-                <Phone aria-hidden="true" />
-                Arayın
-              </a>
-            </Button>
-            {instagram && (
-              <Button asChild size="lg" variant="outline">
-                <a href={instagram} target="_blank" rel="noopener noreferrer">
-                  <Camera aria-hidden="true" />
-                  Instagram
-                  <span className="sr-only"> (yeni sekmede açılır)</span>
-                </a>
-              </Button>
-            )}
-          </div>
+          )}
         </div>
-      </section>
+      </PageHeader>
 
       <div className="container-page grid gap-10 pb-(--section-y) lg:grid-cols-[1.15fr_1fr] lg:gap-14">
-        <section
-          aria-labelledby="mesaj-baslik"
-          className="rounded-[1.75rem] bg-surface p-5 shadow-glow md:p-8"
-        >
-          <h2 id="mesaj-baslik" className="text-2xl font-medium md:text-3xl">
+        <section aria-labelledby="mesaj-baslik" className="rounded-lg border bg-surface p-5 md:p-8">
+          <h2 id="mesaj-baslik" className="text-2xl font-bold md:text-3xl">
             Mesaj bırakın
           </h2>
           <p className="mt-2 text-muted-foreground">
@@ -104,20 +99,15 @@ export default async function ContactPage() {
         </section>
 
         <section aria-labelledby="studyo-bilgi" className="space-y-6">
-          <div className="rounded-[1.75rem] bg-surface-muted p-5 md:p-8">
-            <h2 id="studyo-bilgi" className="text-2xl font-medium md:text-3xl">
+          <div className="rounded-lg bg-surface-muted p-5 md:p-8">
+            <h2 id="studyo-bilgi" className="text-2xl font-bold md:text-3xl">
               {company.name}
             </h2>
             <OpenNow hours={settings.openingHours} className="mt-4" />
             <address className="mt-5 space-y-1 not-italic">
               <p className="flex items-start gap-2">
                 <MapPin aria-hidden="true" className="mt-1 size-4 shrink-0 text-brand" />
-                <span>
-                  {company.address}
-                  {env.DEMO_MODE && (
-                    <span className="block text-sm text-muted-foreground">(örnek adres)</span>
-                  )}
-                </span>
+                <span>{company.address}</span>
               </p>
               <PhoneLink
                 e164={contact.phone}
@@ -137,7 +127,7 @@ export default async function ContactPage() {
               </p>
             </address>
 
-            <h3 className="mt-6 font-sans text-sm font-bold">Çalışma saatleri</h3>
+            <h3 className="mt-6 text-lg font-bold">Çalışma saatleri</h3>
             <dl className="mt-2 space-y-1">
               {hours.map((row) => (
                 <div key={row.days} className="flex flex-wrap justify-between gap-x-4">
@@ -149,7 +139,7 @@ export default async function ContactPage() {
           </div>
 
           <div>
-            <h3 className="font-sans text-sm font-bold">Yol tarifi alın</h3>
+            <h3 className="text-lg font-bold">Yol tarifi alın</h3>
             <ul className="mt-2 flex flex-wrap gap-2">
               {directionLinks(settings).map((link) => (
                 <li key={link.label}>
@@ -174,7 +164,7 @@ export default async function ContactPage() {
             label={`${company.name}, ${company.district}`}
           />
           <div>
-            <h2 id="ulasim-baslik" className="text-2xl font-medium md:text-3xl">
+            <h2 id="ulasim-baslik" className="text-2xl font-bold md:text-3xl">
               Nasıl gelinir
             </h2>
             <ul className="mt-4 space-y-3">
@@ -186,11 +176,6 @@ export default async function ContactPage() {
               ))}
             </ul>
             <p className="mt-4 text-sm">{entranceNote}</p>
-            {env.DEMO_MODE && (
-              <p className="mt-2 text-xs text-muted-foreground">
-                Adres örnek olduğu için harita yalnızca Moda bölgesini gösterir.
-              </p>
-            )}
           </div>
         </div>
       </section>

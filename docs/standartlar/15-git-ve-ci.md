@@ -1,6 +1,6 @@
 # Git ve CI
 
-> **Durum:** v1.0 · **Son güncelleme:** 2026-10-16
+> **Durum:** v1.2 · **Son güncelleme:** 2026-12-23
 > **Kararlar:** [Bölüm 10](#10-kararlar)
 
 ## 1. Bu belge ne işe yarar
@@ -55,16 +55,18 @@ Yapay zekâ asistanıyla yazılan commit'lerde araç atıf satırları (`Co-Auth
 
 Typecheck, test ve build kancada çalışmaz (yavaşlık kanca atlama alışkanlığı doğurur); CI'dadır. Kanca kolaylıktır, yetki kaynağı CI'dır. Yapılandırma: [iskelet/lefthook.yml](../iskelet/lefthook.yml).
 
+**Kancaların kurulduğu doğrulanır.** Vercel ve CI'da `.git` olmadığı için `prepare` betiği hata yutar (`lefthook install || true`); aynı yutma yerelde de olursa proje kancasız kalır ve kimse fark etmez. Mehmet Elmas'ta kancalar dört gün boyunca, onlarca commit'te hiç çalışmadı: `main`'e doğrudan push yapıldı, gitleaks ve commitlint yerelde atlandı; pnpm güncellemesinden sonraki ilk `pnpm install` kancaları kurunca ilk push reddedildi. Kurulumda ve her yeni makinede `.git/hooks/pre-commit` ile `pre-push` dosyalarının varlığına bakılır; iskeletin `pnpm check`'i bunu `scripts/git/check-hooks.mjs` ile denetler (CI'da atlanır).
+
 ## 6. Bağımlılıklar
 
 | Konu | Kural |
 |---|---|
 | Ekleme | Planda olmayan kütüphane sorulmadan eklenmez. Eklenmeden önce: bakım durumu, lisans (MIT / Apache / BSD / ISC tercih), boyut, aynı işi gören mevcut araç var mı. Gerekçe PR açıklamasında. |
 | Sabitleme | `pnpm-lock.yaml` depoda; `packageManager` alanı ile pnpm sürümü sabit; Node sürümü `.nvmrc`. |
-| Bekleme süresi | `pnpm-workspace.yaml`: `minimumReleaseAge: 4320` (3 gün). Acil güvenlik düzeltmesi `minimumReleaseAgeExclude` ile tek tek. `create-next-app@latest` birkaç saatlik bir sürümü seçebilir; bu durumda 3 günden eski en yeni sürüme sabitlenir ([iskelet/README](../iskelet/README.md)). |
-| Kurulum betikleri | pnpm 10 bağımlılıkların kurulum betiklerini varsayılan olarak çalıştırmaz. Betiği gerekmeyenler `ignoredBuiltDependencies`'e (sharp, unrs-resolver, esbuild, lefthook), gerçekten gerekenler gerekçesiyle `onlyBuiltDependencies`'e yazılır. |
+| Bekleme süresi | `pnpm-workspace.yaml`: `minimumReleaseAge: 4320` (3 gün). Acil güvenlik düzeltmesi `minimumReleaseAgeExclude` ile tek tek. `create-next-app@latest` birkaç saatlik bir sürümü seçebilir; bu durumda 3 günden eski en yeni sürüme sabitlenir ([iskelet/README](../iskelet/README.md)). Seçilen sürüm `pnpm audit`'ten geçmeden kurulum bitmez: 2026-10-16'da bu kuralla seçilen Next.js 16.4.0'da birkaç gün sonra kritik açıklar duyuruldu (yama 16.4.1). |
+| Kurulum betikleri | pnpm bağımlılıkların kurulum betiklerini varsayılan olarak çalıştırmaz. pnpm 11+ `pnpm-workspace.yaml` → `allowBuilds` haritasını kullanır: betiği gerekmeyenler `false` (sharp, unrs-resolver, esbuild, lefthook; lefthook kancaları `prepare` ile kurulur), gerçekten gerekenler gerekçesiyle `true`. Eski `ignoredBuiltDependencies` / `onlyBuiltDependencies` pnpm 10'dadır. |
 | Güncelleme | Dependabot haftalık (pazartesi), küçük + yama tek PR'da gruplu, büyük sürüm ayrı; `cooldown` 3 gün (büyük sürüm 7). Güvenlik güncellemesi beklemez. |
-| Denetim | CI'da `pnpm audit --audit-level=high`; yüksek / kritik açık birleştirmeyi engeller (geçici muafiyet gerekçe + tarihle). |
+| Denetim | CI'da `pnpm audit --audit-level=high`; yüksek / kritik açık birleştirmeyi engeller (geçici muafiyet gerekçe + tarihle). Denetim `packageManager` alanındaki pnpm'in kendisini de tarar (`packageManagerDependencies>pnpm`): kod değişmeden CI kırmızıya dönebilir; çözüm `packageManager` sürümünü yükseltip `pnpm install` ile kilit dosyasını yenilemektir (Mehmet Elmas, GHSA-jg5c-8mvg-5wph). |
 | GitHub Actions | Dış eylemler tam commit kimliğiyle sabitlenir (`uses: actions/checkout@<sha> # v5`); Dependabot bunları da günceller. |
 | Kaldırma | Kullanılmayan bağımlılık ayda bir taranır ve kaldırılır [Ö]. |
 
@@ -77,12 +79,15 @@ Typecheck, test ve build kancada çalışmaz (yavaşlık kanca atlama alışkanl
 | `static` | `pnpm install --frozen-lockfile` → `lint` → `typecheck` → `format:check` | ✓ |
 | `test` | PostgreSQL servis konteyneri → migration → `pnpm test` (birim + entegrasyon) | ✓ |
 | `build` | `pnpm build` (sahte ama geçerli ortam değişkenleriyle); rota boyutları özeti | ✓ |
-| `e2e` | build → seed → Playwright (mobil + masaüstü, axe, taşma) → hata olursa iz ve ekran görüntüsü yüklenir | `build` sonrası |
+| `e2e` | build → seed → Playwright (mobil + masaüstü, axe, taşma, görsel kalite, SEO temeli) → hata olursa iz ve ekran görüntüsü yüklenir; ardından Lighthouse CI (`pnpm lighthouse`, aynı derleme) | `build` sonrası |
 | `security` | gitleaks (PR commit'leri), `pnpm audit` | ✓ |
 
 - İş akışı izinleri en düşük: `permissions: contents: read`.
 - `concurrency` ile aynı dalda yeni push eski çalışmayı iptal eder.
-- pnpm deposu ve Playwright tarayıcıları önbelleğe alınır.
+- pnpm deposu ve Playwright tarayıcıları önbelleğe alınır. `actions/setup-node@v5` package.json'da `packageManager` görünce önbelleği kendiliğinden açar; kurulum yapmayan işte (`security`) kaydedecek depo bulamayıp işi kırar: o işte `package-manager-cache: false`.
+- `lint` ve `typecheck` betikleri önce `next typegen` çalıştırır. Tip bilgili ESLint kuralları `PageProps` / `RouteContext` gibi üretilmiş tiplere dayanır; yerelde `.next/types` hazır olduğu için geçen lint temiz CI'da "error typed value" verir.
+- gitleaks uydurma test parolalarını ve kural belgelerini `generic-api-key` sayabilir: gözden geçirilmiş parmak izleri `.gitleaksignore`'a, her biri bir satır gerekçeyle.
+- **Her push'tan sonra CI sonucuna bakılır** (`gh run list --limit 1`, `gh run view <id> --log-failed`). Mehmet Elmas'ta CI birkaç dilim boyunca kırmızıydı ve fark edilmedi.
 - Haftalık zamanlanmış iş: tüm geçmişte gitleaks, tüm tarayıcılarda (WebKit dahil) e2e.
 - Gizli bilgi gerektiren adımlar (canlı veritabanı, Vercel) PR'da çalışmaz.
 - Yerelde aynı denetimler: `pnpm check` (e2e hariç), `pnpm test:e2e`.
@@ -116,3 +121,5 @@ Typecheck, test ve build kancada çalışmaz (yavaşlık kanca atlama alışkanl
 | Tarih | Sürüm | Değişiklik |
 |---|---|---|
 | 2026-10-16 | v1.0 | İlk sürüm. |
+| 2026-10-23 | v1.1 | e2e işine görsel kalite, SEO temeli ve Lighthouse CI eklendi; kurulumda `pnpm audit` zorunlu. |
+| 2026-12-23 | v1.2 | Mehmet Elmas: kancaların kurulduğu doğrulanır (`check-hooks`); pnpm 11+ `allowBuilds`; denetim pnpm'in kendisini de tarar; `setup-node@v5` otomatik önbelleği; `lint` / `typecheck` önce `next typegen`; `.gitleaksignore`; her push'tan sonra CI'a bakılır. |

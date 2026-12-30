@@ -10,7 +10,7 @@ export default function NewGalleryItemPage() {
   return (
     <>
       <Breadcrumbs items={[{ label: "Galeri", href: "/panel/galeri" }]} current="Yeni iş" />
-      <h1 className="mt-4 text-3xl font-medium">Yeni iş</h1>
+      <h1 className="mt-4 text-3xl font-bold">Yeni iş</h1>
       <p className="mt-2 max-w-prose text-muted-foreground">
         Telefonunuzdaki fotoğrafı doğrudan seçebilirsiniz; boyutu küçültülür, konum bilgisi silinir.
         Müşteri izni olmadan iş yayımlanmaz.

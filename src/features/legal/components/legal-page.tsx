@@ -18,7 +18,7 @@ export async function legalMetadata(key: LegalDocumentKey): Promise<Metadata> {
 export async function LegalPage({ documentKey }: { documentKey: LegalDocumentKey }) {
   const { meta, body } = await getLegalDocument(documentKey);
   return (
-    <article className="container-page section-y">
+    <article className="container-page pt-6 pb-(--section-y) md:pt-8">
       <div className="mx-auto max-w-prose">
         <Breadcrumbs items={[{ label: meta.baslik, href: legalDocuments[documentKey].path }]} />
         {env.DEMO_MODE && (

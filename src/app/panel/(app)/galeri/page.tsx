@@ -25,7 +25,7 @@ export default async function PanelGalleryPage({ searchParams }: PageProps<"/pan
   return (
     <>
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <h1 className="text-3xl font-medium">Galeri</h1>
+        <h1 className="text-3xl font-bold">Galeri</h1>
         <Button asChild size="sm">
           <Link href="/panel/galeri/yeni">
             <Plus aria-hidden="true" />

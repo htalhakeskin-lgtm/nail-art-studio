@@ -1,8 +1,7 @@
 import { MessageCircle } from "lucide-react";
 import type { Metadata } from "next";
 
-import { Breadcrumbs } from "@/components/common/breadcrumbs";
-import { PastelBlobs } from "@/components/common/pastel-blobs";
+import { PageHeader } from "@/components/common/page-header";
 import { Button } from "@/components/ui/button";
 import {
   durationRange,
@@ -13,7 +12,6 @@ import {
   serviceCategoryLabels,
 } from "@/features/services";
 import { getSiteSettings, whatsappHref } from "@/features/site";
-import { env } from "@/lib/env";
 import { pageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = pageMetadata({
@@ -32,42 +30,37 @@ export default async function ServicesPage() {
 
   return (
     <>
-      <section className="relative isolate overflow-hidden">
-        <PastelBlobs className="opacity-70" />
-        <div className="container-page pt-8 pb-10 md:pt-12">
-          <Breadcrumbs items={[{ label: "Hizmetler", href: "/hizmetler" }]} />
-          <h1 className="mt-8 text-4xl font-medium tracking-tight md:text-6xl">Hizmetler</h1>
-          <p className="mt-4 max-w-prose text-lg text-muted-foreground">
-            Kalıcı ojeden protez tırnağa, el boyaması tasarımdan bakıma. Süreler yaklaşıktır;
+      <PageHeader
+        title="Hizmetler"
+        crumbs={[{ label: "Hizmetler", href: "/hizmetler" }]}
+        lead={
+          <p>
+            Ojesiz bakımdan protez tırnağa, el boyaması tasarımdan çıkarmaya. Süreler yaklaşıktır;
             tasarıma göre birlikte netleştiririz.
           </p>
-          {env.DEMO_MODE && (
-            <p className="mt-3 text-sm text-muted-foreground">
-              Hizmet ayrıntıları ve süreler örnektir.
-            </p>
-          )}
-          {groups.length > 1 && (
-            <nav aria-label="Kategoriler" className="mt-6">
-              <ul className="flex flex-wrap gap-2">
-                {groups.map(({ category }) => (
-                  <li key={category}>
-                    <a
-                      href={`#${category}`}
-                      className="inline-flex min-h-11 items-center rounded-full border bg-surface px-4 text-sm font-semibold hover:bg-surface-muted"
-                    >
-                      {serviceCategoryLabels[category]}
-                    </a>
-                  </li>
-                ))}
-              </ul>
-            </nav>
-          )}
-        </div>
-      </section>
+        }
+      >
+        {groups.length > 1 && (
+          <nav aria-label="Kategoriler" className="mt-8">
+            <ul className="flex flex-wrap gap-2">
+              {groups.map(({ category }) => (
+                <li key={category}>
+                  <a
+                    href={`#${category}`}
+                    className="inline-flex min-h-11 items-center rounded-md border border-input bg-surface px-4 text-sm font-semibold hover:border-brand hover:text-brand"
+                  >
+                    {serviceCategoryLabels[category]}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </nav>
+        )}
+      </PageHeader>
 
-      <div className="container-page space-y-14 pb-(--section-y)">
+      <div className="container-page space-y-20 pb-(--section-y)">
         {groups.length === 0 && (
-          <p className="rounded-[1.5rem] border border-dashed bg-surface p-8 text-center">
+          <p className="rounded-lg border border-dashed bg-surface p-8 text-center">
             Hizmetler şu an yüklenemedi. Bilgi için WhatsApp&apos;tan yazabilirsiniz.
           </p>
         )}
@@ -76,17 +69,18 @@ export default async function ServicesPage() {
             key={category}
             id={category}
             aria-labelledby={`baslik-${category}`}
-            className="scroll-mt-24"
+            className="grid scroll-mt-24 gap-x-16 gap-y-7 border-t pt-8 lg:grid-cols-[1fr_2.3fr]"
           >
-            <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
-              <h2 id={`baslik-${category}`} className="text-3xl font-medium">
+            <div className="lg:sticky lg:top-28 lg:self-start">
+              <h2 id={`baslik-${category}`} className="text-3xl font-bold md:text-4xl">
                 {serviceCategoryLabels[category]}
               </h2>
-              <p className="text-sm text-muted-foreground">
-                {serviceCategoryHints[category]} · {durationRange(group)}
+              <p className="mt-2 text-muted-foreground">
+                {serviceCategoryHints[category]}
+                <span className="mt-1 block text-sm font-semibold">{durationRange(group)}</span>
               </p>
             </div>
-            <ul className="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+            <ul data-stagger className="grid gap-4 md:grid-cols-2">
               {group.map((service) => (
                 <li key={service.id}>
                   <ServiceCard service={service} priceDisplay={settings.pricing.display} />
@@ -96,18 +90,15 @@ export default async function ServicesPage() {
           </section>
         ))}
 
-        <section
-          aria-labelledby="fiyat-bilgisi"
-          className="rounded-[2rem] bg-linear-to-br from-accent via-surface-muted to-seftali p-6 md:p-10"
-        >
-          <h2 id="fiyat-bilgisi" className="text-2xl font-medium md:text-3xl">
+        <section aria-labelledby="fiyat-bilgisi" className="rounded-md p-7 on-ink md:p-14">
+          <h2 id="fiyat-bilgisi" className="display-section">
             Fiyat ve tasarım için yazın
           </h2>
           <p className="mt-2 max-w-prose text-muted-foreground">
             Fiyat tasarıma, uzunluğa ve uygulanan tekniğe göre değişir. Beğendiğiniz işin
             fotoğrafını gönderin, size net bilgi verelim.
           </p>
-          <Button asChild size="lg" className="mt-6">
+          <Button asChild size="lg" variant="contrast" className="mt-7">
             <a href={whatsappHref(settings)}>
               <MessageCircle aria-hidden="true" />
               WhatsApp&apos;tan yazın

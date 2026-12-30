@@ -6,6 +6,7 @@ import { SectionBoundary } from "@/components/common/section-boundary";
 import { AboutTeaser } from "@/components/sections/about-teaser";
 import { FaqTeaser } from "@/components/sections/faq-teaser";
 import { HomeBeforeAfter } from "@/components/sections/home-before-after";
+import { HomeEveryone } from "@/components/sections/home-everyone";
 import { HomeGallery } from "@/components/sections/home-gallery";
 import { HomeHero } from "@/components/sections/home-hero";
 import { HomeServices } from "@/components/sections/home-services";
@@ -49,7 +50,7 @@ export default async function HomePage() {
   const slotService = services.find((service) => service.isBookable);
   return (
     <>
-      <HomeHero settings={settings} />
+      <HomeHero settings={settings} works={works} />
       <SectionBoundary title="En yakın boş saatler">
         <Suspense fallback={<NearestSlotsSkeleton service={slotService} />}>
           <NearestSlots service={slotService} settings={settings} />
@@ -58,6 +59,7 @@ export default async function HomePage() {
       <HomeGallery items={works} />
       <HomeBeforeAfter items={works} />
       <HomeServices items={services} settings={settings} />
+      <HomeEveryone />
       <HomeProcess block={process} />
       <HomeHygiene block={hygiene} />
       <AboutTeaser settings={settings} about={about} />
@@ -68,7 +70,7 @@ export default async function HomePage() {
         json={jsonLd(
           localBusinessData(settings, {
             url: absoluteUrl("/"),
-            image: absoluteUrl("/demo/hero-puantiye-960.webp"),
+            image: absoluteUrl("/demo/galeri-siyah-beyaz-girdap-960.webp"),
           }),
         )}
       />

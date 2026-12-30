@@ -1,6 +1,6 @@
 # Mimari ve Klasör Yapısı
 
-> **Durum:** v1.0 · **Son güncelleme:** 2026-10-16
+> **Durum:** v1.1 · **Son güncelleme:** 2026-12-23
 > **Kararlar:** [Bölüm 9](#9-kararlar)
 
 ## 1. Bu belge ne işe yarar
@@ -25,7 +25,10 @@ Her V1 projesinin aynı iskeletle kurulmasını sağlar: klasörler, katmanlar, 
 │   │   ├── schemas.ts              Zod şemaları (istemci + sunucu ortak)
 │   │   ├── domain/                 saf iş kuralları ve hesaplamalar (birim testi hedefi)
 │   │   ├── components/             özelliğe ait bileşenler
-│   │   └── index.ts                dışa açık yüzey
+│   │   ├── jobs.ts                 cron / route handler'ın çağırdığı sunucu işleri (bileşen içe aktarmaz)
+│   │   ├── index.ts                dışa açık yüzey: sunucu + paylaşılan
+│   │   ├── client.ts               Zod'suz ziyaretçi bileşenleri
+│   │   └── forms.ts                form bileşenleri (şemayla)
 │   ├── components/
 │   │   ├── ui/                     shadcn/ui kopyaları
 │   │   ├── common/                 uygulama ortak bileşenleri (EmptyState, MoneyText, StatusBadge…)
@@ -58,7 +61,7 @@ Her V1 projesinin aynı iskeletle kurulmasını sağlar: klasörler, katmanlar, 
 | Eylem | `publicAction` / `userAction` / `adminAction` sarmalayıcısıyla ([05](05-sunucu-ve-api.md)). İstisna fırlatmaz, `Result` döner. |
 | Alan (`domain/`) | Saf fonksiyon; veri ve "şimdi" parametre olarak gelir. Veritabanı, `fetch`, `Date.now()` yok. |
 | Kanallar | Dış iletişim yalnızca `server/channels` üzerinden (demo / canlı ayrımı burada). |
-| Modül sınırı | Bir özellik başka bir özelliğin yalnızca `index.ts`'inden içe aktarır (ESLint ile denetlenir). |
+| Modül sınırı | Bir özellik başka bir özelliğin yalnızca giriş dosyalarından (`index.ts`, `client.ts`, `forms.ts`) içe aktarır (ESLint ile denetlenir; TY-08). Route handler ve cron özelliğin `index.ts`'ini değil `jobs.ts`'ini alır: `index.ts` istemci bileşenleri ve `"use cache"` sorguları taşıdığında Turbopack derlemesi route handler'da düşer. Birden çok özelliğin kullandığı saf yardımcı (saat, aralık) `lib/`'e taşınır; istemci bileşeni başka özelliğin index'inden yardımcı almaz. |
 | İstemci bileşeni | `"use client"` ağacın en küçük yaprağına konur; sayfa bütünü istemci bileşeni olmaz. |
 
 ## 4. Yapılandırma düzeyleri
@@ -100,7 +103,7 @@ export async function send(message: OutboundMessage): Promise<void> {
 
 | Sayfa türü | Strateji |
 |---|---|
-| Vitrin (ana sayfa, hizmetler, blog, ilan detayı) | Statik / önbellekli; içerik değişince `revalidateTag`. Cache Components açıksa statik kabuk + akışla gelen dinamik parçalar. |
+| Vitrin (ana sayfa, hizmetler, blog, ilan detayı) | Statik / önbellekli; içerik panelden değişince `updateTag` ([05 §3](05-sunucu-ve-api.md#3-eylem-sarmalayıcıları), SA-07). Cache Components açıksa statik kabuk + akışla gelen dinamik parçalar. |
 | Filtreli liste | Kabuk statik, sonuçlar `searchParams`'a göre dinamik (Suspense ile akış). |
 | Form gönderimi, panel, hesap | Dinamik; kişisel veri önbelleğe alınmaz. |
 
@@ -131,3 +134,4 @@ Aynı veriyi bir mobil uygulama ya da üçüncü taraf kullanacaksa: ayrı API (
 | Tarih | Sürüm | Değişiklik |
 |---|---|---|
 | 2026-10-16 | v1.0 | İlk sürüm. |
+| 2026-12-23 | v1.1 | Klasör ağacı üç giriş dosyasıyla (TY-08) hizalandı; `jobs.ts` ve ortak saf yardımcılar `lib/`'de (Mehmet Elmas); vitrin yenilemesi `updateTag` (05 SA-07). |

@@ -55,9 +55,9 @@ export function MobileMenu({ items, whatsappHref, phoneHref, instagramHref }: Mo
         labelledBy="mobil-menu-baslik"
         returnFocus={trigger}
       >
-        <div className="flex h-full flex-col">
+        <div className="flex h-full flex-col overflow-y-auto">
           <div className="flex items-center justify-between border-b px-5 py-3">
-            <h2 id="mobil-menu-baslik" className="text-xl">
+            <h2 id="mobil-menu-baslik" className="text-xl font-bold">
               Menü
             </h2>
             <Button variant="ghost" size="icon" aria-label="Menüyü kapat" onClick={close}>
@@ -75,7 +75,7 @@ export function MobileMenu({ items, whatsappHref, phoneHref, instagramHref }: Mo
                       onClick={close}
                       aria-current={current ? "page" : undefined}
                       className={cn(
-                        "flex min-h-12 items-center rounded-lg px-3 font-display text-xl hover:bg-surface-muted",
+                        "flex min-h-13 items-center rounded-md px-3 font-display text-2xl font-bold tracking-tight hover:bg-surface-muted",
                         current && "text-brand",
                       )}
                     >

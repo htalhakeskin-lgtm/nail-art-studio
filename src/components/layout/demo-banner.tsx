@@ -7,8 +7,9 @@ import { env } from "@/lib/env";
 export function DemoBanner() {
   if (!env.DEMO_MODE) return null;
   return (
-    <div role="note" className="bg-primary px-4 py-2 text-center text-sm text-primary-foreground">
-      Gösterim amaçlı demo — adres, hizmet ayrıntıları, yorumlar, görseller ve randevular örnektir.
+    <div role="note" className="px-4 py-2 text-center text-xs on-ink sm:text-sm">
+      Gösterim amaçlı demo: adres, metinler, hizmet ayrıntıları, yorumlar, görseller ve randevular
+      örnektir.
     </div>
   );
 }

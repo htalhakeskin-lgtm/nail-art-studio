@@ -29,7 +29,7 @@ export default async function SettingsPage({ searchParams }: PageProps<"/panel/a
 
   return (
     <>
-      <h1 className="text-3xl font-medium">Ayarlar</h1>
+      <h1 className="text-3xl font-bold">Ayarlar</h1>
       <p className="mt-2 max-w-prose text-muted-foreground">
         Buradaki bilgiler sitenin üst ve alt bölümünde, WhatsApp bağlantılarında, haritada ve arama
         sonuçlarında kullanılır.
@@ -63,7 +63,7 @@ export default async function SettingsPage({ searchParams }: PageProps<"/panel/a
       </div>
 
       <section aria-labelledby="diger-ayarlar" className="mt-12 max-w-2xl">
-        <h2 id="diger-ayarlar" className="text-xl font-medium">
+        <h2 id="diger-ayarlar" className="text-xl font-semibold">
           Diğer ayarlar
         </h2>
         <ul className="mt-3 space-y-3">

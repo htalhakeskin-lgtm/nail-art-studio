@@ -2,6 +2,7 @@ import { ArrowRight, MessageCircle } from "lucide-react";
 import type { Route } from "next";
 import Link from "next/link";
 
+import { SplitText } from "@/components/motion/split-text";
 import { Button } from "@/components/ui/button";
 import {
   durationRange,
@@ -11,20 +12,10 @@ import {
   serviceCategoryLabels,
 } from "@/features/services";
 import { type SiteSettings, whatsappHref } from "@/features/site";
-import { cn } from "@/lib/utils";
-
-const tileColours = [
-  "bg-lila",
-  "bg-seftali",
-  "bg-nane",
-  "bg-gok",
-  "bg-limon",
-  "bg-accent",
-] as const;
 
 /**
- * Home §5 (plan §6): one card per service category with its duration range, linking to the
- * category on /hizmetler; prices are asked on WhatsApp (K-05).
+ * Home §5 (plan §6): the menu as a list, one line per category with its duration range, linking
+ * to the category on /hizmetler; prices are asked on WhatsApp (K-05).
  */
 export function HomeServices({ items, settings }: { items: Service[]; settings: SiteSettings }) {
   const groups = serviceCategories
@@ -33,52 +24,44 @@ export function HomeServices({ items, settings }: { items: Service[]; settings: 
   if (groups.length === 0) return null;
 
   return (
-    <section aria-labelledby="hizmetler-ozet" className="reveal container-page section-y">
-      <div className="flex flex-wrap items-end justify-between gap-4">
-        <h2 id="hizmetler-ozet" className="text-3xl font-medium md:text-5xl">
-          Hizmetler
-        </h2>
-        <Button asChild variant="outline" size="lg" className="hidden sm:inline-flex">
-          <Link href="/hizmetler">
-            Tüm hizmetler
-            <ArrowRight aria-hidden="true" />
-          </Link>
-        </Button>
-      </div>
-      <ul className="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-        {groups.map(({ category, items: group }, index) => (
-          <li key={category}>
-            <Link
-              href={`/hizmetler#${category}` as Route}
-              className={cn(
-                "flex h-full min-h-28 flex-col justify-between gap-3 rounded-[1.5rem] p-5 transition-transform duration-(--duration-base) ease-(--ease-out) hover:-translate-y-0.5",
-                tileColours[index % tileColours.length],
-              )}
-            >
-              <span>
-                <span className="block font-display text-2xl font-medium">
-                  {serviceCategoryLabels[category]}
+    <section aria-labelledby="hizmetler-ozet" className="border-t bg-surface section-y">
+      <div className="container-page grid gap-10 lg:grid-cols-[1fr_1.9fr] lg:gap-16">
+        <div className="lg:sticky lg:top-28 lg:self-start">
+          <SplitText id="hizmetler-ozet" text="Hizmetler" className="display-section" />
+          <p className="mt-5 max-w-sm text-lg text-muted-foreground">
+            Fiyat tasarıma ve uzunluğa göre değişir. Beğendiğiniz işin fotoğrafını gönderin, net
+            bilgi verelim.
+          </p>
+          <Button asChild size="lg" className="mt-7">
+            <a href={whatsappHref(settings)}>
+              <MessageCircle aria-hidden="true" />
+              Fiyat için WhatsApp
+            </a>
+          </Button>
+        </div>
+        <ul data-stagger className="border-t">
+          {groups.map(({ category, items: group }) => (
+            <li key={category} className="border-b">
+              <Link
+                href={`/hizmetler#${category}` as Route}
+                className="row-fill group flex min-h-24 items-center gap-4 py-5 md:gap-8 md:py-7"
+              >
+                <span className="min-w-0 flex-1">
+                  <span className="block font-display text-2xl leading-tight font-bold tracking-tight md:text-4xl">
+                    {serviceCategoryLabels[category]}
+                  </span>
+                  <span className="mt-1.5 block text-muted-foreground">
+                    {serviceCategoryHints[category]}
+                  </span>
                 </span>
-                <span className="mt-1 block text-sm">{serviceCategoryHints[category]}</span>
-              </span>
-              <span className="flex items-center justify-between text-sm font-semibold">
-                <span>{durationRange(group)}</span>
-                <ArrowRight aria-hidden="true" className="size-4" />
-              </span>
-            </Link>
-          </li>
-        ))}
-      </ul>
-      <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:items-center">
-        <Button asChild size="lg">
-          <a href={whatsappHref(settings)}>
-            <MessageCircle aria-hidden="true" />
-            Fiyat için WhatsApp
-          </a>
-        </Button>
-        <Button asChild variant="outline" size="lg" className="sm:hidden">
-          <Link href="/hizmetler">Tüm hizmetler</Link>
-        </Button>
+                <span className="shrink-0 text-right text-sm font-semibold tabular-nums">
+                  {durationRange(group)}
+                </span>
+                <ArrowRight aria-hidden="true" className="size-6 shrink-0 text-brand" />
+              </Link>
+            </li>
+          ))}
+        </ul>
       </div>
     </section>
   );

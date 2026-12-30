@@ -10,16 +10,16 @@ import remarkGfm from "remark-gfm";
  */
 const components: Components = {
   h1: ({ children }) => (
-    <h1 className="text-3xl font-medium tracking-tight text-foreground md:text-5xl">{children}</h1>
+    <h1 className="text-3xl font-bold tracking-tight text-foreground md:text-5xl">{children}</h1>
   ),
-  h2: ({ children }) => <h2 className="mt-12 text-2xl font-medium md:text-3xl">{children}</h2>,
-  h3: ({ children }) => <h3 className="mt-8 text-xl font-medium">{children}</h3>,
+  h2: ({ children }) => <h2 className="mt-12 text-2xl font-bold md:text-3xl">{children}</h2>,
+  h3: ({ children }) => <h3 className="mt-8 text-xl font-semibold">{children}</h3>,
   p: ({ children }) => <p className="mt-4">{children}</p>,
   ul: ({ children }) => <ul className="mt-4 list-disc space-y-2 pl-5">{children}</ul>,
   ol: ({ children }) => <ol className="mt-4 list-decimal space-y-2 pl-5">{children}</ol>,
   strong: ({ children }) => <strong className="font-semibold">{children}</strong>,
   blockquote: ({ children }) => (
-    <blockquote className="mt-4 border-l-4 border-accent pl-4 italic">{children}</blockquote>
+    <blockquote className="mt-4 border-l-4 border-accent pl-4">{children}</blockquote>
   ),
   code: ({ children }) => (
     <code className="rounded bg-surface-muted px-1 py-0.5 text-[0.9em] break-all">{children}</code>

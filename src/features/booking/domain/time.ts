@@ -5,16 +5,40 @@
  */
 export const BOOKING_TIME_ZONE = "Europe/Istanbul";
 
-function offsetMinutes(at: Date): number {
+// Built once: creating a formatter costs far more than using it.
+const offsetFormat = new Intl.DateTimeFormat("en-US", {
+  timeZone: BOOKING_TIME_ZONE,
+  timeZoneName: "longOffset",
+});
+
+const HOUR = 3_600_000;
+/**
+ * Offset per hour of the instant (rule changes fall on whole hours). One availability request
+ * asks for thousands of conversions inside the same few weeks; without this it took over a second.
+ */
+const offsets = new Map<number, number>();
+
+function readOffset(at: Date): number {
   const name =
-    new Intl.DateTimeFormat("en-US", { timeZone: BOOKING_TIME_ZONE, timeZoneName: "longOffset" })
-      .formatToParts(at)
-      .find((part) => part.type === "timeZoneName")?.value ?? "GMT";
+    offsetFormat.formatToParts(at).find((part) => part.type === "timeZoneName")?.value ?? "GMT";
   const match = /GMT([+-])(\d{2}):(\d{2})/.exec(name);
   if (!match) return 0;
   const minutes = Number(match[2]) * 60 + Number(match[3]);
   return match[1] === "-" ? -minutes : minutes;
 }
+
+function offsetMinutes(at: Date): number {
+  const hour = Math.floor(at.getTime() / HOUR);
+  const known = offsets.get(hour);
+  if (known !== undefined) return known;
+  const minutes = readOffset(at);
+  if (offsets.size > 5000) offsets.clear();
+  offsets.set(hour, minutes);
+  return minutes;
+}
+
+/** The instant shifted so that its UTC fields read as Istanbul wall-clock time. */
+const asWallClock = (at: Date) => new Date(at.getTime() + offsetMinutes(at) * 60_000).toISOString();
 
 /** "2026-10-27" + "10:30" in Istanbul → the UTC instant. */
 export function istanbulDateTime(date: string, clock: string): Date {
@@ -26,22 +50,12 @@ export function istanbulDateTime(date: string, clock: string): Date {
 
 /** Istanbul calendar date (YYYY-MM-DD) of an instant. */
 export function istanbulDate(at: Date): string {
-  return new Intl.DateTimeFormat("en-CA", {
-    timeZone: BOOKING_TIME_ZONE,
-    year: "numeric",
-    month: "2-digit",
-    day: "2-digit",
-  }).format(at);
+  return asWallClock(at).slice(0, 10);
 }
 
 /** Istanbul wall-clock "HH:MM" of an instant. */
 export function istanbulClock(at: Date): string {
-  return new Intl.DateTimeFormat("en-GB", {
-    timeZone: BOOKING_TIME_ZONE,
-    hour: "2-digit",
-    minute: "2-digit",
-    hourCycle: "h23",
-  }).format(at);
+  return asWallClock(at).slice(11, 16);
 }
 
 /** ISO weekday (1 = Monday … 7 = Sunday) of a calendar date. */

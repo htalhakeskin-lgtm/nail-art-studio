@@ -1,4 +1,4 @@
-import { CalendarHeart } from "lucide-react";
+import { CalendarCheck } from "lucide-react";
 import type { Route } from "next";
 import Link from "next/link";
 
@@ -15,7 +15,7 @@ export function HomeBeforeAfter({ items }: { items: GalleryItem[] }) {
   if (!work?.beforeImagePath || !work.beforeImageAlt) return null;
 
   return (
-    <section aria-labelledby="oncesi-sonrasi" className="reveal container-page section-y">
+    <section aria-labelledby="oncesi-sonrasi" className="container-page section-y">
       <div className="grid items-center gap-8 md:grid-cols-[1fr_1.1fr] md:gap-16">
         <div className="mx-auto w-full max-w-md">
           <BeforeAfter
@@ -26,7 +26,7 @@ export function HomeBeforeAfter({ items }: { items: GalleryItem[] }) {
           />
         </div>
         <div>
-          <h2 id="oncesi-sonrasi" className="text-3xl font-medium md:text-5xl">
+          <h2 id="oncesi-sonrasi" className="display-section">
             Öncesi / sonrası
           </h2>
           <p className="mt-4 max-w-prose text-lg text-muted-foreground">
@@ -36,7 +36,7 @@ export function HomeBeforeAfter({ items }: { items: GalleryItem[] }) {
           <div className="mt-8 flex flex-col gap-3 sm:flex-row">
             <Button asChild size="lg">
               <Link href={`/randevu?tasarim=${work.slug}` as Route}>
-                <CalendarHeart aria-hidden="true" />
+                <CalendarCheck aria-hidden="true" />
                 Bu tasarımı istiyorum
               </Link>
             </Button>

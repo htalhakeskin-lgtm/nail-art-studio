@@ -1,23 +1,26 @@
 # Arayüz ve Tasarım Sistemi
 
-> **Durum:** v1.0 · **Son güncelleme:** 2026-10-16
+> **Durum:** v1.4 · **Son güncelleme:** 2026-12-23
 > **Kararlar:** [Bölüm 12](#12-kararlar)
 
 ## 1. Bu belge ne işe yarar
 
-Her projenin görsel dilini token'lar, bileşen kuralları, ekran durumları ve hareket ilkeleriyle tanımlar. Mobil kurallar [07-mobil](07-mobil.md)'de, erişilebilirlik [08-erisilebilirlik](08-erisilebilirlik.md)'tedir.
+Her projenin görsel dilini token'lar, bileşen kuralları, ekran durumları ve hareket ilkeleriyle tanımlar. Bu belge yapıyı verir; **kalite çıtası, konsept süreci ve görsel seçimi** [20-gorsel-kalite](20-gorsel-kalite.md)'dedir. Mobil kurallar [07-mobil](07-mobil.md)'de, erişilebilirlik [08-erisilebilirlik](08-erisilebilirlik.md)'tedir.
 
 ## 2. Tasarım ilkeleri
 
-1. **Sektöre özgü, şablon gibi değil.** Her projenin bir "imza öğesi" vardır (plan §11): diş kliniğinde gülüş öncesi / sonrası kaydırıcısı, restoranda menüden masaya akış, emlakta harita + ilan bölünmüş görünümü. Hazır tema görünümü (mor degrade, üç eşit kart, genel stok fotoğraf) kabul edilmez.
+1. **Önce konsept.** Her projenin adlı bir konsepti (plan §11.1; "Sinematik lüks" gibi) ve bir "imza öğesi" vardır: diş kliniğinde gülüş öncesi / sonrası kaydırıcısı, restoranda menüden masaya akış, emlakta harita + ilan bölünmüş görünümü. Hazır tema görünümü (degrade leke, parıltı süsü, pastel renkli eşit kartlar, genel stok fotoğraf) kabul edilmez; denetim listesi [20 §4](20-gorsel-kalite.md#4-profesyonel-görünüm-çıtası)'tedir.
 2. **Önce içerik ve eylem.** Her sayfada tek bir birincil eylem vardır ve ilk ekranda görünür (Ara, Randevu al, Teklif iste).
 3. **Yararlı zenginlik.** Zenginlik süsle değil işlevle gelir: fiyat hesaplayıcı, uygunluk takvimi, karşılaştırma, filtre, harita. Süs öğesi ancak işlevsel öğeler tamamlandıktan sonra eklenir.
 4. **Tutarlılık token'dan gelir.** Renk, yazı, aralık, yarıçap, gölge kodda elle yazılmaz; yalnızca token sınıfları kullanılır.
 5. **Durumsuz ekran yoktur.** Her veri gösteren ekran yükleniyor, boş, hata ve (varsa) kısmi durumlarıyla tasarlanır.
+6. **Görüntüye bakılarak biter.** Bir ekran kodu okunarak değil, ekran görüntüsü incelenerek onaylanır ([20 §7](20-gorsel-kalite.md#7-görsel-inceleme-turu)).
 
 ## 3. Tasarım tokenları
 
 Token'lar `src/app/globals.css` içinde CSS değişkeni olarak tanımlanır ve Tailwind 4 `@theme` ile sınıfa dönüşür. Tema presetleri yalnızca değişkenleri değiştirir (`[data-theme="…"]`).
+
+**Tanımsız token işareti:** Prettier'ın Tailwind eklentisi tanımadığı sınıfı listenin başına alır. Biçimlendirmeden sonra başa kaymış bir sınıf (`bg-muted` gibi) projede olmayan bir token'dır ve hiçbir stil üretmez; Levha'da rapor çubuklarının izi bu yüzden görünmüyordu (D-052). Projenin token adları (`surface-muted`, `border`…) kullanılır.
 
 | Grup | Token'lar | Kural |
 |---|---|---|
@@ -75,7 +78,7 @@ Token'lar `src/app/globals.css` içinde CSS değişkeni olarak tanımlanır ve T
 
 | Bileşen | Kural |
 |---|---|
-| Düğme | Varyantlar: `default` (birincil), `secondary`, `outline`, `ghost`, `destructive`, `link`. Ekranda tek birincil. Yükleniyorken metin korunur, yanına dönen ikon gelir, düğme devre dışı kalır. Yalnızca ikonlu düğmede `aria-label`. |
+| Düğme | Varyantlar: `default` (birincil), `secondary`, `outline`, `ghost`, `destructive`, `link`. Ekranda tek birincil. İkincil düğme çerçeveli ya da yalnızca metindir; soluk gri / pembe-gri dolgu devre dışı gibi okunur, kullanılmaz (GK-15). Yükleniyorken metin korunur, yanına dönen ikon gelir, düğme devre dışı kalır. Yalnızca ikonlu düğmede `aria-label`. |
 | Bağlantı / düğme ayrımı | Sayfa değiştiren öğe `<a>` (`Link`), eylem yapan öğe `<button>`. |
 | Kart | Tıklanabilir kartta tüm kart tek bağlantıdır (içte ikinci bağlantı yok ya da "stretched link" deseni). |
 | Diyalog | Mobilde alt çekmece (`Drawer`), masaüstünde ortada (`Dialog`). Yıkıcı işlem onayı nesnenin adını içerir: "‘Diş beyazlatma’ hizmeti arşivlensin mi?" |
@@ -83,13 +86,13 @@ Token'lar `src/app/globals.css` içinde CSS değişkeni olarak tanımlanır ve T
 | Rozet | Durum rengi anlam token'ından; renk tek başına anlam taşımaz, metin de vardır. |
 | Tablo | Masaüstünde tablo, mobilde kart listesi ([07 §5](07-mobil.md#5-tablolar-ve-yoğun-veri)). |
 | Sayı | Para, tarih, telefon yalnızca `MoneyText`, `DateText`, `PhoneLink` ortak bileşenleriyle. |
-| Harita | Tembel yüklenir; yüklenmeden önce statik önizleme + "Haritayı göster" düğmesi; altında metin adres ve "Yol tarifi al" bağlantısı. |
+| Harita | Tembel yüklenir; yüklenmeden önce statik önizleme + "Haritayı göster" düğmesi; altında metin adres ve "Yol tarifi al" bağlantısı. Harita kutusu `ResizeObserver` ile izlenir, boy değişince `resize()` + yeniden sığdırma (düzen oturmadan kurulan tuval ilk boyutunda kalır). Haritanın kendi denetimleri (yakınlaştır 29 px, iğne 27 × 41) 44 px kuralına göre büyütülür. |
 
 ## 7. Ekran durumları
 
 | Durum | Desen |
 |---|---|
-| Yükleniyor | İçeriğin şeklinde iskelet (`Skeleton`); 300 ms'den kısa yüklemede gösterilmez. Sayfa düzeyinde `loading.tsx`. |
+| Yükleniyor | İçeriğin şeklinde iskelet (`Skeleton`); 300 ms'den kısa yüklemede gösterilmez. Herkese açık sayfalarda sayfa düzeyinde `loading.tsx`; hızlı yanıt veren oturumlu panelde yedek yerine tıklanan bağlantıda gösterge ([12 PF-10](12-performans.md#9-kararlar)). |
 | Boş | Neden boş + ne yapılabilir + birincil eylem. "Henüz hizmet eklenmedi. İlk hizmetinizi ekleyin." Filtre sonucu boşsa "Filtreleri temizle". |
 | Hata | Ne oldu + tekrar dene + destek kodu. Sayfa düzeyinde `error.tsx`, bölüm düzeyinde hata sınırı. |
 | Kısmi | Bir bölüm hata verirse sayfanın geri kalanı çalışır (ör. yorumlar yüklenemedi, sayfa açık). |
@@ -105,20 +108,30 @@ Token'lar `src/app/globals.css` içinde CSS değişkeni olarak tanımlanır ve T
 - Uzun formlar adımlara bölünür (en fazla 5 alan / adım), ilerleme göstergesiyle; girilen veri adımlar arasında korunur.
 - Gönderim sonrası teşekkür ekranı sonraki adımı söyler: "Talebiniz alındı (RND-2026-0042). 30 dakika içinde sizi arayacağız."
 - Tarih seçici Türkçe, hafta pazartesi başlar; kapalı günler seçilemez.
+- **Dönen ziyaretçi formu yeniden doldurmaz.** Telefonla tanınan bir müşteriden ad yeniden istenmez (sunucu, doğrulamadan sonra kayıtlı adı kullanır); kullanıcı izin verirse ad ve telefon cihazda (`localStorage`) hatırlanır ve form açılırken alanlara yazılır. Önce tanıtıcı alan (telefon), sonra ad gelir. Hatırlama kutusu görünür ve varsayılan işaretli, "Bilgilerimi unut" bir dokunuş ([10 §5](10-yasal-ve-kvkk.md#5-çerezler)). Alanlara yazma düzen kaydırmaz (alanlar baştan yerinde, yalnızca değer değişir).
+- **Devre dışı görünüm opaklıkla değil token rengiyle.** Saydamlıkla soluklaştırılmış metin axe kontrastına takılır; devre dışı ve ikincil metin için ayrı token (`--muted-foreground`) kullanılır.
 
 ## 9. Hareket
 
-- Yalnızca `transform` ve `opacity` canlandırılır; düzen kaydıran özellik (width, height, top, margin) canlandırılmaz.
-- Süreler: geri bildirim 150 ms, geçiş 250 ms, büyük sahne 400 ms; 600 ms'yi aşan arayüz animasyonu yok.
-- `prefers-reduced-motion: reduce` iken kaydırma sahneleri, paralaks ve otomatik oynayan döngüler kapanır; Lenis devre dışı kalır; geçişler anında olur.
+**Asıl kurallar [21-hareket](21-hareket.md)'tedir** (katmanlar, denetimlerin yanıtı, süreler, azaltılmış hareket). Burada yalnızca arayüz bileşenini ilgilendiren özet durur:
+
+- Basılan ve seçilen her denetim yanıt verir; durum gerçek `aria-*` niteliğiyle taşınır, denetimde `transition-colors` yerine `.press` kullanılır.
+- Düzen kaydıran özellik (width, height, top, margin) canlandırılmaz.
+- Azaltılmış harekette kaydırma sahneleri, paralaks ve döngüler kapanır; Lenis yüklenmez.
 - Otomatik kaydırılan karusel yoktur; varsa durdurma düğmesi ve görünür kontrolleri vardır.
 - Kaydırmayla tetiklenen giriş animasyonları bir kez oynar ve içeriği gizli bırakmaz (JS yüklenmezse içerik görünür).
+- **Kaydırmaya bağlı CSS animasyonu (`animation-timeline: view()`) yalnızca hareket (`transform`) taşır, saydamlık taşımaz.** Saydamlık, öğe görünür alana girene dek içeriği gizler. Sonuçları:
+  - Tam sayfa ekran görüntüsünde ve yazdırmada bölümler boş çıkar.
+  - axe yarı saydam metni kontrast hatası sayar.
+  - Genel "reduce" sıfırlaması bu animasyonu durdurmaz.
+
+  Kural `@media (prefers-reduced-motion: no-preference)` içinde yazılır. Playwright varsayılanı `reducedMotion: "reduce"`; hareket ayrı bir testte sınanır. Bu ders nail-art-studio'da ve Golden'da ayrı ayrı görüldü.
 - [S] Ağır sahne (Lenis, büyük Motion zinciri) yalnızca masaüstünde ve performans bütçesi ölçülerek.
 
 ## 10. Görsel ve ikon
 
 - İkon seti tek: lucide. İkon tek başına anlam taşımaz (metin ya da `aria-label`).
-- Fotoğraflar sektöre özgü ve tutarlı tonda; lisansı kaydedilir ([17 §5](17-icerik-ve-demo-verisi.md#5-görseller)).
+- Fotoğraflar konsepte uygun, seri gibi tutarlı ve yeterli çözünürlükte seçilir; arama, kabul ölçütleri ve teslim [20 §5–6](20-gorsel-kalite.md#5-görsel-araştırma-ve-seçim)'dadır, lisans kaydı [17 §5](17-icerik-ve-demo-verisi.md#5-görseller)'tedir.
 - Her görselin en-boy oranı sabittir (`aspect-*`), yüklenirken düzen kaymaz.
 - Logo SVG; favicon seti ve `manifest.ts` her projede.
 - Karanlık mod [Ö]: varsayılan değildir; seçilirse tüm token'lar için ayrı değer, sistem tercihine uyum ve elle geçiş.
@@ -138,11 +151,20 @@ Token'lar `src/app/globals.css` içinde CSS değişkeni olarak tanımlanır ve T
 | AR-01 | Renk disiplini | Tek hâkim renk + nötrler + anlam renkleri | Revnak'taki sade, güven veren görünüm; brifin "tutarlı tasarım" isteği. |
 | AR-02 | Token kaynağı | CSS değişkeni + Tailwind 4 `@theme` | Tema panelden değişebilir (VetFlow). |
 | AR-03 | Büyük harf | Yalnızca CSS, kısa etikette | ERP ui.md'deki büyük harfli etiket kuralı Türkçe İ / ı sorununa açıktı; kural daraltıldı. |
-| AR-04 | Animasyon | `transform` / `opacity`, ≤ 400 ms (sahne hariç) | Performans + erişilebilirlik. |
+| AR-04 | Animasyon | Özellikler ve süreler [21 §5](21-hareket.md#5-kurallar) (HR-01, HR-03) | Performans + erişilebilirlik. v1.5'te 400 ms sınırı girişler için kalktı. |
 | AR-05 | Toast | Hata toast'la gösterilmez | Kaybolan hata mesajı okunamaz; erişilebilirlik. |
+| AR-06 | Konsept | Plan §11'de adlı konsept + değerli token tablosu | nail-art-studio'da "zarif ve sıcak" gibi bir sıfat konsept yerine geçti ve sonuç pastel bir şablon oldu. Revnak'ta adlı konsept tutarlı ve seçkin bir sonuç verdi. Ayrıntı [20 SY-01](20-gorsel-kalite.md#9-kararlar). **[+]** |
+| AR-07 | İkincil düğme | Çerçeveli ya da metin | nail-art-studio'da soluk dolgulu ikincil düğmeler devre dışı gibi göründü. |
+| AR-09 | Kaydırmaya bağlı animasyon | Yalnızca `transform`, `no-preference` içinde | Saydamlık görüntüde / yazdırmada içeriği gizledi ve kontrastı bozdu (D-018, Golden'da ikinci kez). |
+| AR-08 | Alt bilgi imzası | Son satırda "Created by Talha Keskin", sitenin etiket stiliyle (`site-credit.tsx`) | Kullanıcı isteği (Levha K-78, D-054); ayrıntı [17 §3](17-icerik-ve-demo-verisi.md#3-kurgusal-kimlikler). |
 
 ## 13. Değişiklik kaydı
 
 | Tarih | Sürüm | Değişiklik |
 |---|---|---|
 | 2026-10-16 | v1.0 | İlk sürüm. |
+| 2026-10-23 | v1.1 | İlke 1 "önce konsept" oldu, ilke 6 eklendi; görsel seçimi 20-gorsel-kalite'ye bağlandı; AR-06, AR-07. |
+| 2026-10-30 | v1.2 | Tanımsız token işareti (D-052); alt bilgi imzası (AR-08, D-054). |
+| 2026-12-23 | v1.3 | Kaydırmaya bağlı animasyonda saydamlık yok (AR-09, D-018). |
+| 2026-12-23 | v1.4 | Panelde `loading.tsx` yerine bağlantı göstergesi; harita `ResizeObserver` ve denetim boyutu; dönen ziyaretçi formu; devre dışı görünüm token rengiyle (Mehmet Elmas). |
+| 2026-12-30 | v1.5 | §9 özetlendi, ayrıntı 21-hareket'e taşındı; AR-04 değişti. |

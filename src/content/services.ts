@@ -53,22 +53,22 @@ export const seedServices: SeedService[] = [
           "Doğru hazırlık ve doğru çıkarma ile tırnak zarar görmez. Çıkarırken asla kazımayız; ürünü eriterek alırız.",
       },
     ],
-    image: "galleryPinkPlain",
+    image: "galleryRedClassic",
   },
   {
     slug: "french-kalici-oje",
     name: "French kalıcı oje",
     category: "kalici-oje",
     summary: "Klasik beyaz uçlu ya da renkli uçlu french, kalıcı oje ile.",
-    suitableFor: "Sade ama özenli bir görünüm isteyenler; düğün, mezuniyet gibi özel günler.",
-    body: "Hazırlıktan sonra nude ya da pembe baz sürülür, uç çizgisi ince fırçayla elde çizilir. Uç rengini ve kalınlığını birlikte seçeriz.",
+    suitableFor: "Net ve özenli bir görünüm isteyenler; iş, düğün ya da mezuniyet için.",
+    body: "Hazırlıktan sonra doğal tonda bir baz sürülür, uç çizgisi ince fırçayla elde çizilir. Uç rengini ve kalınlığını birlikte seçeriz.",
     aftercare: "- Uçları kapı, kutu açmak için kullanmayın.\n- Kütikül yağını düzenli sürün.",
     durabilityText: "Ortalama 2–3 hafta",
     durationMinutes: 75,
     refillIntervalDays: 21,
     priceMinor: 80000,
     faqs: [],
-    image: "galleryClassicFrench",
+    image: "galleryCobaltFrench",
   },
   {
     slug: "ayak-kalici-oje",
@@ -106,7 +106,7 @@ export const seedServices: SeedService[] = [
           "Kalıcı oje renk katıdır; jel ise tırnağa yapı ve dayanıklılık kazandırır. Tırnağınız zayıfsa jel öneririz.",
       },
     ],
-    image: "galleryPearl",
+    image: "galleryMilk",
   },
   {
     slug: "jel-dolgu",
@@ -121,7 +121,7 @@ export const seedServices: SeedService[] = [
     refillIntervalDays: 25,
     priceMinor: 75000,
     faqs: [],
-    image: "galleryNudeGlitter",
+    image: "galleryBurgundy",
   },
   // ── Protez ───────────────────────────────────────────────────────────────────────────────
   {
@@ -166,7 +166,7 @@ export const seedServices: SeedService[] = [
     slug: "el-boyamasi-nail-art",
     name: "El boyaması nail art",
     category: "nail-art",
-    summary: "Çiçek, çizgi, desen ya da tamamen size özel bir tasarım; fırçayla elde çizilir.",
+    summary: "Çizgi, geometri, figür ya da tamamen size özel bir tasarım; fırçayla elde çizilir.",
     suitableFor: "Tırnağında küçük bir sanat eseri taşımak isteyen herkes.",
     body: "Tasarımı randevu başında birlikte seçeriz: Instagram'da beğendiğiniz bir iş, bir renk ya da kıyafetiniz. Kalıcı oje ya da jel üzerine elde çizilir.",
     aftercare: "- Üst kat çizilmesin diye sert yüzeylere sürtmeyin.",
@@ -181,14 +181,14 @@ export const seedServices: SeedService[] = [
           "Elbette. Fotoğrafını WhatsApp'tan önceden gönderirseniz süreyi ve uygulanabilirliğini birlikte konuşuruz.",
       },
     ],
-    image: "galleryLineArt",
+    image: "gallerySpeckled",
   },
   {
     slug: "krom-ve-sim-efekt",
     name: "Krom ve sim efekt",
     category: "nail-art",
     summary: "Ayna parlaklığında krom, inci ya da sim tozları; tek tırnakta ya da tümünde.",
-    suitableFor: "Işıltılı ama sade bir görünüm isteyenler.",
+    suitableFor: "Metal, inci ya da cam etkisi isteyenler.",
     body: "Renk katının üzerine krom ya da sim tozu işlenir ve üst katla sabitlenir.",
     aftercare: "- İlk gün sıcak sudan kaçının.",
     durabilityText: "Ortalama 2–3 hafta",
@@ -196,7 +196,7 @@ export const seedServices: SeedService[] = [
     refillIntervalDays: null,
     priceMinor: 85000,
     faqs: [],
-    image: "galleryGoldGlitter",
+    image: "galleryAnthracite",
   },
   {
     slug: "tas-ve-aksesuar",
@@ -218,7 +218,7 @@ export const seedServices: SeedService[] = [
     name: "Özel tasarım danışmanlığı",
     category: "nail-art",
     summary:
-      "Gelin tırnağı, çekim ya da etkinlik için tasarımı önceden birlikte planladığımız görüşme.",
+      "Düğün, sahne, çekim ya da etkinlik için tasarımı önceden birlikte planladığımız görüşme.",
     suitableFor: "Özel bir gün için tasarımı önceden netleştirmek isteyenler.",
     body: "Tarih, kıyafet ve istediğiniz havayı konuşuruz; gerekirse deneme yaparız. Bu görüşme online randevuyla değil, WhatsApp üzerinden planlanır.",
     aftercare: "",
@@ -227,7 +227,7 @@ export const seedServices: SeedService[] = [
     refillIntervalDays: null,
     priceMinor: 0,
     faqs: [],
-    image: "galleryGoldFrench",
+    image: "galleryOpArt",
     isBookable: false,
   },
   // ── Manikür / pedikür ────────────────────────────────────────────────────────────────────
@@ -244,7 +244,30 @@ export const seedServices: SeedService[] = [
     refillIntervalDays: 14,
     priceMinor: 45000,
     faqs: [],
-    image: "galleryLilacPink",
+    image: "galleryNatural",
+  },
+  {
+    slug: "ojesiz-bakim-manikuru",
+    name: "Ojesiz bakım manikürü",
+    category: "manikur-pedikur",
+    summary: "Şekil, kütikül, törpü ve mat bitiş. Oje yok, parlama yok; yalnızca bakımlı eller.",
+    suitableFor:
+      "Tırnağında renk istemeyen, ellerinin bakımlı görünmesini isteyen herkes; enstrüman çalanlar ve elleriyle çalışanlar için de uygundur.",
+    body: "Tırnaklar kısa ve düzgün bir formda kesilir, kütiküller temizlenir, yüzey mat bırakılacak biçimde düzeltilir. Sertleşen bölgeler yumuşatılır, eller yağ bırakmayan bir kremle nemlendirilir.",
+    aftercare:
+      "- Kütikül yağını haftada iki üç kez sürün.\n- Tırnakları makas yerine törpüyle kısaltın.",
+    durabilityText: "2–3 haftada bir önerilir",
+    durationMinutes: 40,
+    refillIntervalDays: 18,
+    priceMinor: 45000,
+    faqs: [
+      {
+        question: "Erkek müşteriler de geliyor mu?",
+        answer:
+          "Elbette. Hizmetlerimizin hiçbiri cinsiyete göre ayrılmaz; süre ve fiyat bilgisi herkes için aynıdır.",
+      },
+    ],
+    image: "careFile",
   },
   {
     slug: "spa-manikur",
@@ -259,7 +282,7 @@ export const seedServices: SeedService[] = [
     refillIntervalDays: null,
     priceMinor: 60000,
     faqs: [],
-    image: "galleryPinkFade",
+    image: "aboutBrush",
   },
   {
     slug: "pedikur",
@@ -295,7 +318,7 @@ export const seedServices: SeedService[] = [
     refillIntervalDays: 21,
     priceMinor: 130000,
     faqs: [],
-    image: "galleryHearts",
+    image: "galleryRedWave",
   },
   // ── Bakım ────────────────────────────────────────────────────────────────────────────────
   {
@@ -311,6 +334,6 @@ export const seedServices: SeedService[] = [
     refillIntervalDays: null,
     priceMinor: 30000,
     faqs: [],
-    image: "galleryBabyBoomer",
+    image: "careBottle",
   },
 ];

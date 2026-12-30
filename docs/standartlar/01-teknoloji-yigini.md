@@ -1,6 +1,6 @@
 # Teknoloji Yığını
 
-> **Durum:** v1.0 · **Son güncelleme:** 2026-10-16
+> **Durum:** v1.2 · **Son güncelleme:** 2026-12-23
 > **Kararlar:** [Bölüm 6](#6-kararlar)
 
 ## 1. Bu belge ne işe yarar
@@ -25,15 +25,15 @@ Her projede tekrar sorulmayan varsayılan araçları, sürüm politikasını ve 
 | Arayüz | React 19 + React Compiler | Elle `useMemo` / `useCallback` yazma ihtiyacını kaldırır | — |
 | Stil | **Tailwind CSS 4** (CSS içinde `@theme`; Turbopack yükleyicisi `@tailwindcss/turbopack`, create-next-app kurar) | Token'lar CSS değişkeni; tema çalışma anında değişir | — |
 | Bileşenler | **shadcn/ui** (kaynak kod olarak kopyalanır; Base UI temelli varsayılan) + lucide ikonlar | Erişilebilir temel parçalar, tam özelleştirme | Proje Radix tabanlı kurulmuşsa Radix kalır |
-| Form | React Hook Form + Zod resolver; sunucu eylemiyle gönderim | İstemci ve sunucuda aynı şema | Tek alanlı basit formlarda yalnızca `useActionState` |
+| Form | Varsayılan: `useActionState` + HTML kısıtları; sunucu aynı Zod şemasıyla doğrular, alan hatalarını döner. Çok adımlı / anında doğrulamalı formda React Hook Form + Zod resolver, ilk etkileşimde ayrı parça olarak yüklenir | Şema tek kaynak; ilk yük JS'i bütçede kalır ([12 §4](12-performans.md#4-render-ve-veri)) | — |
 | Doğrulama | **Zod 4** | Form, eylem, ortam değişkeni, URL parametresi | — |
 | Veritabanı | **PostgreSQL**: canlı ve önizleme **Neon** (Frankfurt), yerelde **Docker** | Standart, taşınabilir; Neon dalları önizlemeye ayrı veritabanı verir | — |
 | ORM | **Drizzle ORM** + drizzle-kit (migration) | SQL'e yakın, tipli, sunucusuz ortamda hafif; migration SQL dosyası olarak incelenir | — |
 | Veritabanı sürücüsü | `pg` (node-postgres) + Neon'un havuzlu bağlantı adresi | Yerel Docker ve Neon'da **aynı sürücü**; kod değişmez | Edge çalışma ortamı şartsa Neon serverless sürücüsü (ADR) |
 | Kimlik doğrulama | **Better Auth** (veritabanında oturum; şema `auth` CLI paketiyle üretilir) | E-posta / şifre, doğrulama, sıfırlama, 2FA, yönetici eklentisi, hız sınırı tek kütüphanede; veri bizde | Değişmez; S1'de yalnızca tek yönetici hesabıyla, kullanıcı yönetimi ekranı olmadan kurulur ([11 §4](11-guvenlik.md#4-kimlik-doğrulama-ve-oturum)) |
-| E-posta | Resend + React Email | Ücretsiz katman; şablonlar önizlenebilir bileşen | Müşterinin SMTP'si zorunluysa Nodemailer |
+| E-posta | Resend + React Email | Ücretsiz katman; şablonlar önizlenebilir bileşen | Müşterinin SMTP'si zorunluysa Nodemailer; verinin AB'de kalması isteniyorsa Brevo HTTP API ([16 §7](16-ortamlar-ve-yayin.md#7-alan-adı-ve-e-posta)) |
 | Harita | MapLibre GL + OpenFreeMap | Anahtarsız, ücretsiz, markaya göre stil | Yer arama / yorum gerekiyorsa Google |
-| Animasyon | Motion; [S] Lenis | Bileşen geçişleri, kaydırmayla tetiklenen sahneler | Ağır kaydırma sahnesi gerekiyorsa GSAP (bütçe ölçülerek) |
+| Animasyon | İskeletteki hareket katmanı (CSS + Web Animations + React `ViewTransition`) + Lenis; sürükleme ya da yay fiziği gerekirse Motion | Sayfa geçişi, girişler, her denetimin yanıtı ([21](21-hareket.md)) | Ağır kaydırma sahnesi gerekiyorsa GSAP (bütçe ölçülerek) |
 | Tarih | date-fns + `@date-fns/tz` | Gösterim `Europe/Istanbul`; tarayıcı saat diliminden bağımsız | — |
 | Görsel | `next/image`; stok görsel için kaynağın CDN'i (özel loader) | Vercel Hobby'de ayda 5.000 görsel dönüşümü var; dış CDN kotayı harcamaz | — |
 | Dosya depolama | Vercel Blob; çok / büyük / özel dosyada Cloudflare R2 | — | — |
@@ -46,8 +46,9 @@ Her projede tekrar sorulmayan varsayılan araçları, sürüm politikasını ve 
 | Paket yöneticisi | **pnpm** (`packageManager` alanıyla sabit) | Kilit dosyası, `minimumReleaseAge`, kurulum betiklerine açık izin | — |
 | Git kancaları | Lefthook + commitlint + gitleaks | [15-git-ve-ci](15-git-ve-ci.md) | — |
 | CI | GitHub Actions | — | — |
-| Konteyner | Docker Compose (yerel PostgreSQL); [S] uygulama imajı (`output: "standalone"`) | Tek komutla yerel kurulum; Vercel dışına taşınabilirlik | — |
-| Yayın | Vercel (fonksiyon bölgesi `fra1`, Neon ile aynı bölge) | Önizleme bağlantıları, sıfır sunucu yönetimi | Ticari ve Hobby dışı: Pro ya da VPS + Docker ([16 §6](16-ortamlar-ve-yayin.md#6-vercel-ve-barındırma)) |
+| Konteyner | Docker Compose (yerel PostgreSQL); [S] uygulama imajı (`output: "standalone"`) | Tek komutla yerel kurulum; Vercel dışına taşınabilirlik | VPS varyantında üretim de Docker: [iskelet/deploy-vps](../iskelet/deploy-vps/README.md) |
+| Yayın | Vercel (fonksiyon bölgesi `fra1`, Neon ile aynı bölge) | Önizleme bağlantıları, sıfır sunucu yönetimi | Ticari ve Hobby dışı: Pro ya da **VPS varyantı** ([16 §6.1](16-ortamlar-ve-yayin.md#61-vps-varyantı-docker--caddy)). Uzun bağlantı (SSE / `LISTEN`) ya da yurt içi veri şartsa VPS |
+| Gerçek zaman | [S] SSE + PostgreSQL `LISTEN/NOTIFY` (VPS varyantı) | Ek servis yok; olay yalnızca "şu değişti" işareti taşır ([12 PF-09](12-performans.md#9-kararlar)) | Sunucusuz barındırmada yoklama ya da yönetilen gerçek zaman servisi (ADR) |
 | Çok dil | [S] next-intl | — | — |
 | Ödeme | Yalnızca ödeme paketi varsa: iyzico / PayTR (TR), Stripe (yurt dışı) | — | — |
 
@@ -92,9 +93,13 @@ Diyetisyen projesindeki yaklaşım: semantik HTML5, CSS (Flexbox / Grid), vanill
 | TY-05 | Bileşen kütüphanesi | shadcn/ui | Brif "Radix / shadcn tabanlı" öneriyordu; shadcn/ui'ın güncel varsayılanı izlenir. |
 | TY-06 | Paket yöneticisi | pnpm | Revnak npm, VetFlow npm workspaces kullanıyordu; pnpm tedarik zinciri korumaları için seçildi. |
 | TY-07 | Analitik | Çerezsiz varsayılan | Çerez onayı yükünü ve KVKK riskini azaltır. |
+| TY-09 | Barındırma varyantı | Demo Vercel; uzun bağlantılı / yurt içi verili gerçek işletme VPS + Docker + Caddy | Golden Börekçilik'te canlı masa takibi SSE ve `LISTEN/NOTIFY` istedi; Vercel fonksiyonu kalıcı bağlantı taşımaz (D-056). |
+| TY-08 | Form | `useActionState` + HTML kısıtları varsayılan; RHF + Zod yalnızca karmaşık formda ve ayrı parça | nail-art-studio'da istemci doğrulaması iletişim ve randevu sayfalarını 170 KB bütçesinin üstüne (193–204 KB) çıkardı. |
 
 ## 7. Değişiklik kaydı
 
 | Tarih | Sürüm | Değişiklik |
 |---|---|---|
 | 2026-10-16 | v1.0 | İlk sürüm. |
+| 2026-10-23 | v1.1 | Form varsayılanı `useActionState` + HTML kısıtları oldu (TY-08). |
+| 2026-12-23 | v1.2 | VPS varyantı ve gerçek zaman satırı (TY-09); Brevo e-posta seçeneği. |

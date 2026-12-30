@@ -1,6 +1,6 @@
 # Mobil Standardı
 
-> **Durum:** v1.0 · **Son güncelleme:** 2026-10-16
+> **Durum:** v1.3 · **Son güncelleme:** 2026-12-23
 > **Kararlar:** [Bölüm 11](#11-kararlar)
 
 ## 1. Bu belge ne işe yarar
@@ -31,7 +31,8 @@ Playwright projeleri: `mobile` (Pixel 7 profili), `iphone` (iPhone 14 profili, W
 
 | Öğe | Kural |
 |---|---|
-| Üst menü | Mobilde logo + menü düğmesi + (varsa) birincil eylem. Menü tam ekran ya da yandan çekmece; odak tuzağı, `Esc` ile kapanır, açıkken arka plan kaymaz. |
+| Üst menü | Mobilde logo + menü düğmesi + (varsa) birincil eylem. Menü tam ekran ya da yandan çekmece; odak tuzağı, `Esc` ile kapanır, açıkken arka plan kaymaz. **JavaScript yüklenmeden de açılır:** HTML `popover` + `popovertarget` (ya da `<details>`) ile kurulur; düğmenin adı "Menü", menünün `aria-label`'ı "Ana menü"dür ([iskelet](../iskelet/src/components/layout/mobile-nav.tsx)). nail-art-studio'da sayfa tam yüklenmeden dokunulan menü açılmıyordu. |
+| İlk ekran | Telefonda da ilk ekranda baskın bir görsel bulunur ([20 GK-01](20-gorsel-kalite.md#41-görsel-öncülük)). Eylem çubuğu varsa hero'da tek düğme kalır (GK-14). |
 | **Mobil eylem çubuğu** | `<nav aria-label="Hızlı işlemler">`; herkese açık sitede, telefonda altta sabit 2–4 eylem: Ara · WhatsApp · Yol tarifi · Randevu / Teklif. Sektöre göre plan §6'da (sabit öğeler) seçilir. Klavye açıkken gizlenir. İçerik çubuğun altında kalmaz (alt boşluk). |
 | Panel | Telefonda **alt sekme çubuğu** (en fazla 5 sekme; fazlası "Daha fazla"), masaüstünde yan menü. |
 | Geri dönüş | Detay sayfalarında görünür "geri" bağlantısı; liste filtresi ve kaydırma konumu korunur (filtre URL'de). |
@@ -61,6 +62,7 @@ Playwright projeleri: `mobile` (Pixel 7 profili), `iphone` (iPhone 14 profili, W
 - Tam ekran bölümlerde `100vh` değil `100svh` / `100dvh`.
 - Alt sabit öğeler `padding-bottom: env(safe-area-inset-bottom)` ile çentik ve ana ekran çubuğundan korunur.
 - Yatay taşma kaynakları önceden engellenir: uzun kelime / bağlantı / e-posta (`overflow-wrap: anywhere`), sabit genişlikli görsel ve gömülü içerik (`max-w-full`), negatif kenar boşluğu, `100vw` genişlik.
+- **Izgara ve flex çocukları içeriğe göre genişler.** Tek sütunlu ızgara bile `grid` + `gap` ile kurulmuşsa uzun bir satır (ürün adı + kategori + rozet) sütunu 360 px'in ötesine iter. Golden'da bir düzenleyici listesi 360 px'te 502 px genişliğe çıktı. Çözüm: `grid-cols-1` (Tailwind'de `minmax(0, 1fr)`), çocukta `min-w-0`, metinde `truncate` ya da `break-words`.
 - Yatay yön (landscape) telefonda içerik okunur kalır; sabit öğeler ekranın yarısından fazlasını kaplamaz.
 
 ## 8. Telefona özgü yetenekler
@@ -88,7 +90,9 @@ Playwright projeleri: `mobile` (Pixel 7 profili), `iphone` (iPhone 14 profili, W
 - `document.documentElement.scrollWidth <= clientWidth` (yatay taşma yok); taşıyorsa taşan öğeyi raporlar,
 - görünür etkileşimli öğelerin boyutu ≥ 44 × 44 (istisna listesi: metin içi bağlantılar),
 - giriş alanlarında hesaplanmış `font-size` ≥ 16 px,
-- mobil eylem çubuğu ve panel sekme çubuğu görünür ve içeriği örtmüyor.
+- mobil eylem çubuğu ve panel sekme çubuğu görünür ve içeriği örtmüyor,
+- mobil menü JavaScript kapalıyken açılıyor,
+- masaüstü genişliklerinde (1024 / 1280 / 1536) üst başlığın (`banner`) yüksekliği değişmiyor; değişiyorsa menü satır kırıyordur.
 
 Rota listesi `tests/e2e/routes.ts`'tedir; yeni sayfa eklenince bu listeye eklenir (kalite kapısı B).
 
@@ -101,9 +105,15 @@ Rota listesi `tests/e2e/routes.ts`'tedir; yeni sayfa eklenince bu listeye ekleni
 | MB-03 | Mobil eylem çubuğu | Herkese açık sitelerde varsayılan [Z] **[+]** | Yerel işletmelerde dönüşümün büyük kısmı telefonla arama / WhatsApp'tan gelir. |
 | MB-04 | Panel gezinmesi | Telefonda alt sekme çubuğu | Revnak / Bütçe; tek elle kullanım. |
 | MB-05 | Denetim | Otomatik taşma + hedef boyutu testi | "Yapay zekâ mobili unutuyor" sorununu kurala değil teste bağlar **[+]**. |
+| MB-06 | Mobil menü | JS'siz açılan `popover` | nail-art-studio: menü hidrasyondan önce dokunulunca açılmıyordu; yavaş bağlantıda ilk dokunuş kaybolur. |
+| MB-08 | Izgara taşması | `grid-cols-1` / `min-w-0` | Golden'da 360 px'te 502 px'e çıkan liste, e2e taşma testinde yakalandı (D-059). Mehmet Elmas'ta ikinci kez: tek sütunlu `grid` öğesi, metni `truncate` olsa bile min-content genişliğe uzadı. |
+| MB-07 | Başlık kırılması | Masaüstü genişliklerinde banner yüksekliği sabit (testli) | nail-art-studio: panel üst menüsü geniş ekranda iki satıra bölünüyordu; taşma testi bunu görmez. |
 
 ## 12. Değişiklik kaydı
 
 | Tarih | Sürüm | Değişiklik |
 |---|---|---|
 | 2026-10-16 | v1.0 | İlk sürüm. |
+| 2026-10-23 | v1.1 | JS'siz mobil menü, telefonda ilk ekran görseli, başlık kırılması testi (MB-06, MB-07). |
+| 2026-12-23 | v1.2 | Izgara ve flex çocuklarının taşması (MB-08). |
+| 2026-12-23 | v1.3 | MB-08'in ikinci doğrulaması (Mehmet Elmas). |

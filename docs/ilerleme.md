@@ -1,13 +1,14 @@
 # İlerleme — Nail Art Studios · Bahadır Karasu
 
-> **Son güncelleme:** 2026-10-23 · **Faz:** 8 (dersler) · **Sıradaki:** derslerin sisteme taşınması (kullanıcı onayı)
+> **Son güncelleme:** 2026-12-30 · **Faz:** 4 (ikinci tur, D-13…D-16) · **Sıradaki:** D-14
 
 ## Şu an
 
-- **Etkin dilim:** Faz 7 ✅ (PR açık)
-- **Son yapılan:** Faz 7 portfolyo: 15 ekran görüntüsü (`pnpm screenshots`; randevu akışı ve panel randevu detayı için adlandırılmış hazırlık adımları), 3 mockup + LinkedIn varyantları, `portfolyo/portfolyo.md` (ölçülmüş rakamlar, 2026-10-23), README kapak ve öne çıkanlar. Çekimde görülen sorun düzeltildi: panel üst menüsü 1440 px'te iki satıra bölünüyordu → menü 1024 px'ten itibaren, seyrek kullanılan Onaylar / Demo kutusu yalnızca "Bugün" listesinde, logo ve kullanıcı adı geniş ekranda tam
+- **Etkin dilim:** D-13 "Kobalt Atölye" (PR açılıyor)
+- **İkinci tur (2026-12-30):** Kullanıcı daha unisex bir tema, animasyon ve rakip analiziyle çok daha kapsamlı bir site istedi (tam yetki, bitene kadar durma). Kararlar K-45…K-48, kapsam REQ-023…033; dört dilim, dört PR.
+- **İlk tur sonu:** Faz 7 portfolyo: 15 ekran görüntüsü (`pnpm screenshots`; randevu akışı ve panel randevu detayı için adlandırılmış hazırlık adımları), 3 mockup + LinkedIn varyantları, `portfolyo/portfolyo.md` (ölçülmüş rakamlar, 2026-10-23), README kapak ve öne çıkanlar. Çekimde görülen sorun düzeltildi: panel üst menüsü 1440 px'te iki satıra bölünüyordu → menü 1024 px'ten itibaren, seyrek kullanılan Onaylar / Demo kutusu yalnızca "Bugün" listesinde, logo ve kullanıcı adı geniş ekranda tam
 - **Faz 8:** "Sisteme taşı" işaretli 57 ders 24 başlıkta toplanıp web-proje `DERSLER.md` tablosuna **Öneri** olarak eklendi (D-012…D-035) ve kalibrasyon tablosuna bu proje yazıldı. Standartlar, iskelet ve şablonlar değiştirilmedi.
-- **Sıradaki adım:** Kullanıcı onayı: hangi önerilerin standartlara / iskelete işleneceği (sistem sürümü + değişiklik kaydı). Canlıya geçiş, yayın kaydındaki listeyle ve kullanıcı onayıyla.
+- **Bekleyen:** Kullanıcı onayı: hangi önerilerin standartlara / iskelete işleneceği (sistem sürümü + değişiklik kaydı). Canlıya geçiş, yayın kaydındaki listeyle ve kullanıcı onayıyla.
 - **2026-11-03** — Kullanıcı web-proje sistemini güncelledi (v1.2: IC-07 / AR-08, alt bilgi imzası) ve bu projede uygulanmasını istedi. `SiteCredit` eklendi (`src/components/layout/site-credit.tsx`): alt bilgi son satırında, demo notunun karşısında, header'daki sahip etiketiyle aynı stilde "Created by Talha Keskin". Projenin yerel `docs/standartlar/` kopyası 2026-10-23 sürümünde kaldı; bu tek değişiklik ayrıca uygulandı, tam `uyarla` yapılmadı.
 
 ## Gözetimsiz çalışma notları
@@ -16,6 +17,7 @@
 - 2026-10-22 — Kullanıcı "devam et, tam yetkin var, proje bitene kadar ilerleyebilirsin" dedi: P1 dilimleri (D-10…D-12) ve sonraki fazlar onaylı sayıldı (K-17).
 - 2026-10-22 — Kullanıcı görselleri ve renkleri beğenmedi; "pinterestten olabilir" dedi, galeride işlere göre kategori / filtre önerdi, "tam yetkin var". Pinterest lisans ve başkasının işi sorunu nedeniyle kullanılmadı (K-28); kategoriler planda zaten olan galeri dilimine (D-08) taşındı ve dilim öne alındı.
 - 2026-10-16 — `kur` komutu plan onayı sayıldı (K-17). P1 bütçe aşımı ayrıca teyit edilmedi; "tam yetki" beyanıyla dahil sayıldı, D-10'dan önce hatırlatılacak. Açık sorular Q-01…Q-06 cevapsız; varsayımlar geçerli.
+- 2026-12-30 — Kullanıcı ikinci turu istedi: "unisex tema, animasyon, rakip analizi, çok daha kapsamlı, tam yetki, bitince dur". Varsayımlar: konsept onayı ayrıca sorulmadı (K-45); 8 pembe / taşlı eser silinmedi, taslağa çekildi (panelden geri açılabilir); hediye kartı ödeme değil talep; üretim verisi `db:reset` değil `db:seed` ile yenilenir.
 
 ## Faz 3 — Kurulum kaydı
 
@@ -51,10 +53,29 @@
 | D-10 | Ana sayfa tamamlama | En yakın boş saatler (Suspense, istek başına), öncesi / sonrası bölümü, süreç adımları (REQ-015), hijyen kartı (REQ-013), örnek yorumlar + panel Yorumlar (REQ-014, SCR-107), `testimonials` (`0009`); "Şu an açık" (REQ-016) ve ulaşım (REQ-017) D-02'de konum bölümüyle gelmişti (K-40) | M | P1 | ✅ | ✅ 360 / 1280 | 7 entegrasyon + 4 e2e |
 | D-11 | SEO katmanı denetimi + ölçüm | `ImageObject` (eser), `Person` (Hakkında), `Service` (D-03) şemaları (REQ-020); başlık ≤ 60 / açıklama ≤ 160 sığdırma ve tüm site haritası için denetim; Vercel Web Analytics (çerezsiz, birinci taraf) + dönüşüm olayları (REQ-021); onay kayıtları ekranı + CSV (REQ-019, SCR-111); onaysız üçüncü taraf istek ve çerez yok e2e (K-41) | S | P0 (denetim) + P1 | ✅ | ✅ 360 / 1280 | 9 birim + 3 entegrasyon + 20 e2e |
 | D-12 | Cila + kalite paketi | CSS hareket (kolaj, kaydırmayla belirme, tutamaç), yazı tipi kırpma, `client` / `forms` girişleri, galeri 12'şerli, Lighthouse CI + bütçeler, panel `error` / `loading`, randevu iskeleti, bölüm hata sınırı, kaydedilmemiş değişiklik uyarısı (REQ-022, K-43) | M | P1 | ✅ | ✅ 360 / 1280 | 3 e2e + Lighthouse CI |
+| D-13 | "Kobalt Atölye": tema + hareket + bağımlılıklar | Yeni token'lar, yazı tipi, logo ve ikonlar, tüm herkese açık sayfalar + panel; hareket katmanı (21-hareket); 8 yeni eser, ojesiz bakım hizmeti, "Tırnağın cinsiyeti yok"; standart kopyası ve bağımlılık güncellemesi; tarihe bağlı testler (K-45, K-46, K-48) | L | P1 | ✅ | ✅ 390 / 1440 | `motion`, `interaction`, `gorsel-kalitesi` e2e; renk çiftleri |
+| D-14 | Tasarla, renkler, pano, hizmet bul | REQ-023…026; `polish_colors`, `appointments.design` (`0010`) | L | P1 | ☐ | | |
+| D-15 | Bekleme listesi, doğrulanmış yorum, hediye / grup, duyuru, rehber, hatırlama | REQ-027…032; `waitlist_entries`, `guides`, ek sütunlar (`0011`) | L | P1 | ☐ | | |
+| D-16 | Panel müşteriler + istatistik, kılavuz, portfolyo | REQ-033; admin kılavuzu, ekran görüntüleri, kalite kapıları | M | P1 | ☐ | | |
 
 **P1 onaylanmazsa:** D-10 yalnızca P0 parçalarıyla (seçki + öncesi / sonrası bölümü) D-08'e katılır; REQ-011…022 P2'ye iner.
 
 ## Etkin dilim planı
+
+**D-13 — "Kobalt Atölye"** (✅ 2026-12-30)
+- Kabul kriterleri: pembe / pastel zemin, degrade ve süs yok; tek vurgu rengi; her sayfada baskın bir görsel ya da başlık; basılan her denetim yanıt verir; azaltılmış harekette site sakin açılır ve açma anahtarı görünür; görseller DPR 2'de keskin ve iki rolde kullanılmıyor; Lighthouse bütçeleri aşılmıyor.
+- Dosyalar: `src/app/{globals,motion}.css`, `src/app/layout.tsx`, `src/components/{motion,layout,common,sections,ui}/`, `src/content/*`, tüm `src/app/(site)` sayfaları, `src/app/panel/layout.tsx`, `scripts/seed.ts`, `scripts/images/`.
+- Testler: `motion.spec.ts`, `interaction.spec.ts`, `gorsel-kalitesi.spec.ts`, `color.test.ts`, uyarlanan `home`, `gallery`, `site`.
+
+### Görsel inceleme (2026-12-30, 1440 ve 390 px)
+
+| Bulgu | GK | Durum |
+|---|---|---|
+| Pembe zemin, pastel lekeler, kemer ve polaroid çerçeve, yıldız süsü: konsept klişe | GK-01, GK-08 | Düzeltildi (K-45) |
+| Bölümlerin hepsi "başlık + kart ızgarası" | GK-05 | Her bölüme ayrı düzen (plan §6) |
+| Galeri görselleri 1064 px'ten büyütülüyordu | GK-04 | 1600 × 2000 yeniden üretildi |
+| Aynı fotoğraf giriş, stil kartı ve hizmette | GK-07 | Her görsel tek rol |
+| Hizmet kartları dar sütunda sıkışık | GK-05 | Kategori başlığı solda sabit, kartlar 2 sütun |
 
 **D-12 — Cila + kalite paketi** (✅ 2026-10-22)
 - Kabul kriterleri: hareket yalnızca `translate` / `opacity`, azaltılmış harekette çalışan animasyon yok, bölümler sonunda tam görünür; Lighthouse CI'da erişilebilirlik ve en iyi uygulama ≥ 0,95, CLS ≤ 0,1, bütçeler (betik, yazı tipi, görsel, üçüncü taraf) aşılmaz; galeri ilk yük görseli ≤ 300 KB; panel ekranı hata verirse menü kalır ve "Tekrar dene" çıkar; değişmiş formdan çıkarken onay sorulur, değişmemişte sorulmaz.

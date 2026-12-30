@@ -29,7 +29,7 @@ export default async function ConsentsPage({ searchParams }: PageProps<"/panel/o
   return (
     <>
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <h1 className="text-3xl font-medium">Onay kayıtları</h1>
+        <h1 className="text-3xl font-bold">Onay kayıtları</h1>
         {total > 0 && (
           <Button asChild variant="outline" size="sm">
             {/* A file download, not a page: a plain link, never prefetched. */}

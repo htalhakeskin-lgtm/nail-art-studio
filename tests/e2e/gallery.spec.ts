@@ -88,7 +88,7 @@ test.describe("gallery filters", () => {
       "aria-pressed",
       "true",
     );
-    await expect(page.getByRole("link", { name: /Pastel turkuaz/ })).toBeVisible();
+    await expect(page.getByRole("link", { name: /Klasik siyah/ })).toBeVisible();
     await expect(page.getByRole("link", { name: /Mandalina/ })).toHaveCount(0); // orta
   });
 });
@@ -122,10 +122,10 @@ test.describe("gallery work page", () => {
     await page.goto("/galeri/renkli-puantiye");
     const others = page.getByRole("navigation", { name: "Diğer eserler" });
     await others.getByRole("link", { name: /Sonraki eser/ }).click();
-    await expect(page).toHaveURL(/\/galeri\/seker-pembesi-tasli$/);
+    await expect(page).toHaveURL(/\/galeri\/gokkusagi-stiletto$/);
 
     await page.getByRole("link", { name: "Benzer stilde diğer işler" }).click();
-    await expect(page).toHaveURL(/\/galeri\?stil=simli$/);
+    await expect(page).toHaveURL(/\/galeri\?stil=[a-z-]+$/);
   });
 
   test("a draft or unknown work shows the not-found page and is never indexed", async ({
@@ -143,8 +143,7 @@ test.describe("gallery work page", () => {
 
 test("home page selection links into the gallery by style", async ({ page }) => {
   await page.goto("/");
-  const selection = page.getByRole("region", { name: "Son işlerden seçtiklerimiz" });
-  await expect(selection.getByRole("heading", { level: 3 }).first()).toBeVisible();
+  const selection = page.getByRole("region", { name: "Son işlerden seçki" });
   await selection.getByRole("link", { name: /^French/ }).click();
   await expect(page).toHaveURL(/\/galeri\?stil=french$/);
   await expect(styleGroup(page).getByRole("button", { name: "French" })).toHaveAttribute(

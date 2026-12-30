@@ -1,6 +1,6 @@
 # Yasal Uyum ve KVKK
 
-> **Durum:** v1.0 · **Son güncelleme:** 2026-10-16
+> **Durum:** v1.1 · **Son güncelleme:** 2026-12-23
 > **Kararlar:** [Bölüm 11](#11-kararlar)
 
 > **Uyarı:** Bu belge teknik uygulama standardıdır, hukuki görüş değildir. Yasal metin şablonları ([sablonlar/yasal](../sablonlar/yasal/)) başlangıç noktasıdır; canlı projede müşterinin hukuk danışmanı onaylar. Mevzuat değişir: her projenin araştırma fazında ([AKIS Faz 1](../AKIS.md)) sektöre özgü güncel kurallar doğrulanır.
@@ -65,6 +65,8 @@ Her onay ve geri çekme, `consent_records` tablosuna **yalnızca ekleme** ile ya
 - Harita: MapLibre + OpenFreeMap çerez kullanmaz; Google Haritalar gömmesi çerez onayına tabidir.
 - Tercih 12 ay saklanır, sonra yeniden sorulur; politika sürümü değişince yeniden sorulur.
 - Denetim: e2e testi onaysız ilk yüklemede üçüncü taraf istek olmadığını doğrular.
+- **Politika kodla aynı adımda yürür.** Çerez politikası yalnızca çerezleri değil, tarayıcıda saklanan her şeyi (`localStorage`: son randevu, hatırlanan telefon) ve sayfanın gittiği her dış adresi (harita karoları, görsel CDN'i) listeler. Yeni bir şey saklayan ya da yeni bir adrese giden dilim politikayı aynı PR'da günceller; metnin sürümü artar. Mehmet Elmas: politika "herkese açık sayfalarda çerez yok" derken randevudaki telefon doğrulama çerezi on dilim boyunca yazılmamıştı.
+- Zorunlu sayılan ama kişisel veri taşıyan tarayıcı kaydı (cihazda hatırlanan ad / telefon) kullanıcı tarafından görünür biçimde kapatılabilir ("Bilgilerimi bu telefonda hatırla" kutusu + "Bilgilerimi unut").
 
 ## 6. Yurt dışına aktarım ve hizmet sağlayıcılar
 
@@ -133,3 +135,4 @@ Bu satırlar her sektör kataloğunda ayrıntılandırılır ve plan §14'e o pr
 | Tarih | Sürüm | Değişiklik |
 |---|---|---|
 | 2026-10-16 | v1.0 | İlk sürüm. |
+| 2026-12-23 | v1.1 | §5: politika kodla aynı PR'da; `localStorage` ve dış adresler de listelenir; cihazda hatırlanan kişisel veri kapatılabilir (Mehmet Elmas). |

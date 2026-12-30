@@ -22,7 +22,7 @@ export default async function SignInPage({ searchParams }: PageProps<"/panel/gir
         >
           Nail Art Studios
         </p>
-        <h1 className="mt-2 text-3xl font-medium">Panele giriş</h1>
+        <h1 className="mt-2 text-3xl font-bold">Panele giriş</h1>
         <SignInForm returnTo={returnTo} notice={notice} />
       </div>
     </main>

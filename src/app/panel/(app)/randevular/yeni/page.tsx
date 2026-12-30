@@ -74,14 +74,14 @@ export default async function NewAppointmentPage({
         items={[{ label: "Randevular", href: "/panel/randevular" }]}
         current="Elle randevu"
       />
-      <h1 className="mt-4 text-3xl font-medium">Elle randevu</h1>
+      <h1 className="mt-4 text-3xl font-bold">Elle randevu</h1>
       <p className="mt-2 max-w-prose text-muted-foreground">
         Telefonla ya da mesajla gelen randevular için. Sitedeki takvimle aynı saatler geçerlidir;
         kaydedilen randevu onaylı başlar ve sitede o saat kapanır.
       </p>
 
       <section aria-labelledby="elle-hizmet" className="mt-6">
-        <h2 id="elle-hizmet" className="text-xl font-medium">
+        <h2 id="elle-hizmet" className="text-xl font-semibold">
           1. Hizmet
         </h2>
         <div className="mt-3 space-y-4">
@@ -119,7 +119,7 @@ export default async function NewAppointmentPage({
 
       {service && (
         <section aria-labelledby="elle-gun" className="mt-8">
-          <h2 id="elle-gun" className="text-xl font-medium">
+          <h2 id="elle-gun" className="text-xl font-semibold">
             2. Gün ve saat
           </h2>
           <DayStrip
@@ -143,7 +143,7 @@ export default async function NewAppointmentPage({
           aria-labelledby="elle-musteri"
           className="mt-8 max-w-2xl rounded-xl border bg-surface p-5"
         >
-          <h2 id="elle-musteri" className="text-xl font-medium">
+          <h2 id="elle-musteri" className="text-xl font-semibold">
             3. Müşteri
           </h2>
           <p className="mt-1 text-sm text-muted-foreground">

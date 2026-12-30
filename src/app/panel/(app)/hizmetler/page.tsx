@@ -38,7 +38,7 @@ export default async function PanelServicesPage({ searchParams }: PageProps<"/pa
   return (
     <>
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <h1 className="text-3xl font-medium">Hizmetler</h1>
+        <h1 className="text-3xl font-bold">Hizmetler</h1>
         <Button asChild size="sm">
           <Link href="/panel/hizmetler/yeni">
             <Plus aria-hidden="true" />

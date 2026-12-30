@@ -24,7 +24,7 @@ export default async function EditTestimonialPage({ params }: PageProps<"/panel/
         items={[{ label: "Yorumlar", href: "/panel/yorumlar" }]}
         current="Yorumu düzenle"
       />
-      <h1 className="mt-4 text-3xl font-medium">Yorumu düzenle</h1>
+      <h1 className="mt-4 text-3xl font-bold">Yorumu düzenle</h1>
       <div className="mt-8">
         <TestimonialForm
           services={services.map(({ id: serviceId, name }) => ({ id: serviceId, name }))}

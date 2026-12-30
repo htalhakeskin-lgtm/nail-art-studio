@@ -21,3 +21,6 @@ Tam kurallar: docs/standartlar/04-veri.md, 17-icerik-ve-demo-verisi.md
 - Sorgulanan her yabancı anahtar ve filtre kolonunda indeks.
 - Migration: `pnpm db:generate` → SQL'i oku → `pnpm db:migrate`. Canlıda `push` yok. Uygulanmış migration değiştirilmez.
 - Seed: Türkçe, gerçekçi, belirlenimci (sabit tohum), uç durumlu; kurgusal olduğu açık; `pnpm db:reset` ile tekrarlanabilir.
+- Rapor sorgusunda gruplanan ifadedeki sabitler (saat dilimi) parametre değil tek bir `sql.raw` değişkeni; SELECT içindeki bağlantılı alt sorguda dış sütun nitelikli (`sql.raw('"appointments"."customer_id"')`).
+- Better Auth ek alanları `text`'tir; `uuid` kolonla birleştirmede `::text`.
+- Tohum, raporun okuduğu her sütunu (`created_at` dahil) gerçekçi doldurur; yeni alanlar ayrı rastgele akışla üretilir.

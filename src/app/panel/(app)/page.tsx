@@ -65,7 +65,7 @@ export default async function PanelTodayPage() {
     <>
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div>
-          <h1 className="text-3xl font-medium">Bugün</h1>
+          <h1 className="text-3xl font-bold">Bugün</h1>
           <p className="text-muted-foreground">{formatDate(now, "withWeekday")}</p>
         </div>
         <Button asChild size="sm">
@@ -88,7 +88,7 @@ export default async function PanelTodayPage() {
       </ul>
 
       <section aria-labelledby="bugun-ajanda" className="mt-8">
-        <h2 id="bugun-ajanda" className="text-xl font-medium">
+        <h2 id="bugun-ajanda" className="text-xl font-semibold">
           Günün ajandası
         </h2>
         <div className="mt-3">
@@ -97,7 +97,7 @@ export default async function PanelTodayPage() {
       </section>
 
       <section aria-labelledby="onay-bekleyen" className="mt-8">
-        <h2 id="onay-bekleyen" className="text-xl font-medium">
+        <h2 id="onay-bekleyen" className="text-xl font-semibold">
           Onay bekleyenler
         </h2>
         {pending.length === 0 ? (
@@ -148,7 +148,7 @@ export default async function PanelTodayPage() {
       </section>
 
       <section aria-labelledby="diger" className="mt-10">
-        <h2 id="diger" className="text-xl font-medium">
+        <h2 id="diger" className="text-xl font-semibold">
           Diğer
         </h2>
         <p className="mt-1 text-sm text-muted-foreground">

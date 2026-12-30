@@ -1,10 +1,10 @@
 import {
-  CalendarHeart,
+  CalendarCheck,
   ChevronDown,
   Clock,
+  Hourglass,
   MessageCircle,
   RefreshCw,
-  Sparkles,
 } from "lucide-react";
 import type { Metadata, Route } from "next";
 import Image from "next/image";
@@ -25,7 +25,6 @@ import {
   visiblePrice,
 } from "@/features/services";
 import { getSiteSettings, whatsappHref } from "@/features/site";
-import { env } from "@/lib/env";
 import { formatDuration } from "@/lib/format";
 import { markdownToPlainText } from "@/lib/markdown";
 import { absoluteUrl, jsonLd, pageMetadata } from "@/lib/seo";
@@ -83,7 +82,7 @@ export default async function ServicePage({ params }: PageProps<"/hizmetler/[slu
     .slice(0, 3);
 
   return (
-    <article className="container-page section-y">
+    <article className="container-page pt-6 pb-(--section-y) md:pt-8">
       <JsonLd
         json={jsonLd({
           "@type": "Service",
@@ -107,12 +106,10 @@ export default async function ServicePage({ params }: PageProps<"/hizmetler/[slu
           <p className="text-sm font-semibold text-brand">
             {serviceCategoryLabels[service.category]}
           </p>
-          <h1 className="mt-2 text-4xl font-medium tracking-tight break-words md:text-5xl">
-            {service.name}
-          </h1>
+          <h1 className="mt-2 display-page break-words">{service.name}</h1>
           <p className="mt-4 max-w-prose text-lg text-muted-foreground">{service.summary}</p>
 
-          <dl className="mt-6 grid grid-cols-2 gap-4 rounded-[1.5rem] bg-surface-muted p-5 sm:grid-cols-3">
+          <dl className="mt-6 grid grid-cols-2 gap-x-6 gap-y-5 border-y py-6 sm:grid-cols-3">
             <div>
               <dt className="inline-flex items-center gap-1 text-xs font-bold text-muted-foreground">
                 <Clock aria-hidden="true" className="size-3.5" />
@@ -125,7 +122,7 @@ export default async function ServicePage({ params }: PageProps<"/hizmetler/[slu
             {service.durabilityText && (
               <div>
                 <dt className="inline-flex items-center gap-1 text-xs font-bold text-muted-foreground">
-                  <Sparkles aria-hidden="true" className="size-3.5" />
+                  <Hourglass aria-hidden="true" className="size-3.5" />
                   Dayanım
                 </dt>
                 <dd className="mt-1 font-semibold">{service.durabilityText}</dd>
@@ -150,7 +147,7 @@ export default async function ServicePage({ params }: PageProps<"/hizmetler/[slu
             {service.isBookable ? (
               <Button asChild size="lg">
                 <Link href={`/randevu?hizmet=${service.slug}#adim-gun` as Route}>
-                  <CalendarHeart aria-hidden="true" />
+                  <CalendarCheck aria-hidden="true" />
                   Bu hizmet için randevu al
                 </Link>
               </Button>
@@ -180,7 +177,7 @@ export default async function ServicePage({ params }: PageProps<"/hizmetler/[slu
           <div className="mt-10 space-y-10 text-lg">
             {service.suitableFor && (
               <section aria-labelledby="kime-uygun">
-                <h2 id="kime-uygun" className="text-2xl font-medium md:text-3xl">
+                <h2 id="kime-uygun" className="text-2xl font-bold md:text-3xl">
                   Kime uygun
                 </h2>
                 <MarkdownContent>{service.suitableFor}</MarkdownContent>
@@ -188,7 +185,7 @@ export default async function ServicePage({ params }: PageProps<"/hizmetler/[slu
             )}
             {service.body && (
               <section aria-labelledby="nasil-uygulaniyor">
-                <h2 id="nasil-uygulaniyor" className="text-2xl font-medium md:text-3xl">
+                <h2 id="nasil-uygulaniyor" className="text-2xl font-bold md:text-3xl">
                   Nasıl uygulanıyor
                 </h2>
                 <MarkdownContent>{service.body}</MarkdownContent>
@@ -196,7 +193,7 @@ export default async function ServicePage({ params }: PageProps<"/hizmetler/[slu
             )}
             {service.aftercare && (
               <section aria-labelledby="bakim">
-                <h2 id="bakim" className="text-2xl font-medium md:text-3xl">
+                <h2 id="bakim" className="text-2xl font-bold md:text-3xl">
                   Bakım önerileri
                 </h2>
                 <MarkdownContent>{service.aftercare}</MarkdownContent>
@@ -204,7 +201,7 @@ export default async function ServicePage({ params }: PageProps<"/hizmetler/[slu
             )}
             {service.faqs.length > 0 && (
               <section aria-labelledby="hizmet-sss">
-                <h2 id="hizmet-sss" className="text-2xl font-medium md:text-3xl">
+                <h2 id="hizmet-sss" className="text-2xl font-bold md:text-3xl">
                   Sık sorulanlar
                 </h2>
                 <div className="mt-4 divide-y border-y">
@@ -214,7 +211,7 @@ export default async function ServicePage({ params }: PageProps<"/hizmetler/[slu
                         <span>{faq.question}</span>
                         <ChevronDown
                           aria-hidden="true"
-                          className="size-5 shrink-0 text-brand transition-transform duration-(--duration-base) group-open:rotate-180"
+                          className="size-5 shrink-0 text-brand group-open:rotate-180"
                         />
                       </summary>
                       <div className="max-w-prose pb-5 text-base text-muted-foreground">
@@ -230,22 +227,17 @@ export default async function ServicePage({ params }: PageProps<"/hizmetler/[slu
 
         {service.coverImagePath && (
           <div className="order-first lg:order-none">
-            <div className="mx-auto max-w-sm rounded-t-[999px] rounded-b-[2rem] bg-surface p-2.5 shadow-glow lg:sticky lg:top-24">
+            <div className="overflow-hidden rounded-md lg:sticky lg:top-24">
               <Image
                 src={service.coverImagePath}
-                width={1064}
-                height={1330}
+                width={1600}
+                height={2000}
                 alt=""
-                sizes="(min-width: 1024px) 24rem, 80vw"
+                sizes="(min-width: 1024px) 34rem, 100vw"
                 loading="eager"
                 fetchPriority="high"
-                className="h-auto w-full rounded-t-[999px] rounded-b-[1.5rem]"
+                className="aspect-[4/3] h-auto w-full object-cover sm:aspect-[16/10] lg:aspect-[4/5]"
               />
-              {env.DEMO_MODE && (
-                <p className="px-2 pt-2 pb-1 text-center text-xs text-muted-foreground">
-                  Görsel temsilîdir.
-                </p>
-              )}
             </div>
           </div>
         )}
@@ -253,7 +245,7 @@ export default async function ServicePage({ params }: PageProps<"/hizmetler/[slu
 
       {related.length > 0 && (
         <section aria-labelledby="ayni-kategori" className="mt-16">
-          <h2 id="ayni-kategori" className="text-3xl font-medium">
+          <h2 id="ayni-kategori" className="text-3xl font-bold">
             {serviceCategoryLabels[service.category]}: diğer hizmetler
           </h2>
           <ul className="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">

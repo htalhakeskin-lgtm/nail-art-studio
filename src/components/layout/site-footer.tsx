@@ -2,6 +2,7 @@ import { Camera } from "lucide-react";
 import Link from "next/link";
 
 import { PhoneLink } from "@/components/common/phone-link";
+import { MotionSwitch } from "@/components/motion/motion-switch";
 import {
   getSiteSettings,
   instagramHref,
@@ -29,11 +30,19 @@ export async function SiteFooter() {
   const [emailUser, emailDomain] = contact.email.split("@");
 
   return (
-    <footer className="border-t border-border bg-surface-muted">
+    <footer className="on-ink">
+      <div className="container-page pt-16 md:pt-24">
+        <p
+          lang="en"
+          data-reveal="wipe"
+          className="font-display text-[clamp(2.9rem,12.4vw,10rem)] leading-[0.85] font-extrabold tracking-[-0.045em]"
+        >
+          {company.name}
+        </p>
+      </div>
       <div className="container-page grid gap-10 py-12 md:grid-cols-2 lg:grid-cols-[1.2fr_1.3fr_1fr_1fr]">
         <div>
-          <p className="font-display text-2xl font-semibold">{company.name}</p>
-          <p className="mt-2 max-w-xs text-muted-foreground">{company.tagline}</p>
+          <p className="max-w-xs text-lg">{company.tagline}</p>
           {instagram && (
             <a
               href={instagram}
@@ -49,10 +58,9 @@ export async function SiteFooter() {
         </div>
 
         <div>
-          <h2 className="font-sans text-sm font-bold tracking-wide uppercase">İletişim</h2>
+          <h2 className="text-lg font-bold">İletişim</h2>
           <address className="mt-3 not-italic">
             <p>{company.address}</p>
-            {env.DEMO_MODE && <p className="text-sm text-muted-foreground">(örnek adres)</p>}
             <ul className="mt-2">
               <li>
                 <PhoneLink e164={contact.phone} className={linkClass} />
@@ -77,7 +85,7 @@ export async function SiteFooter() {
         </div>
 
         <div>
-          <h2 className="font-sans text-sm font-bold tracking-wide uppercase">Çalışma saatleri</h2>
+          <h2 className="text-lg font-bold">Çalışma saatleri</h2>
           <dl className="mt-3 space-y-2">
             {hours.map((row) => (
               <div key={row.days}>
@@ -89,7 +97,7 @@ export async function SiteFooter() {
         </div>
 
         <nav aria-label="Yasal">
-          <h2 className="font-sans text-sm font-bold tracking-wide uppercase">Yasal</h2>
+          <h2 className="text-lg font-bold">Yasal</h2>
           <ul className="mt-2">
             {legalLinks.map((link) => (
               <li key={link.href}>
@@ -111,7 +119,10 @@ export async function SiteFooter() {
               kayıtları örnektir.
             </p>
           )}
-          <SiteCredit />
+          <div className="flex w-full shrink-0 flex-wrap items-center justify-between gap-x-6 gap-y-1 sm:ml-auto sm:w-auto">
+            <MotionSwitch className="min-h-11 text-sm text-muted-foreground" />
+            <SiteCredit className="text-sm text-muted-foreground" />
+          </div>
         </div>
       </div>
     </footer>

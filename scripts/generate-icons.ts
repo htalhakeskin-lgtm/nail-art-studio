@@ -9,7 +9,7 @@ import path from "node:path";
 import sharp from "sharp";
 
 const root = process.cwd();
-const BACKGROUND = "#f7a9cb";
+const BACKGROUND = "#f5f6f7";
 
 async function main() {
   const svg = await readFile(path.join(root, "src/app/icon.svg"));

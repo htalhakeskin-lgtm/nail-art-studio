@@ -8,7 +8,7 @@ type ErrorPageProps = { error: Error & { digest?: string }; retry: () => void };
 export default function PanelError({ error, retry }: ErrorPageProps) {
   return (
     <div className="max-w-prose">
-      <h1 className="text-3xl font-medium">Bu ekran açılamadı</h1>
+      <h1 className="text-3xl font-bold">Bu ekran açılamadı</h1>
       <p className="mt-3 text-muted-foreground">
         Bağlantı ya da sunucu kaynaklı geçici bir sorun olabilir. Girdiğiniz bilgiler
         kaydedilmediyse tekrar denemeniz gerekebilir.

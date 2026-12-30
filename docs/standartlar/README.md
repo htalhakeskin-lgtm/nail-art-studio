@@ -1,6 +1,6 @@
 # Standartlar
 
-> **Sistem:** web-proje v1.0.0 · **Son güncelleme:** 2026-10-16
+> **Sistem:** web-proje v1.5.0 · **Son güncelleme:** 2026-12-30
 
 Her projeye `docs/standartlar/` olarak **salt okunur** kopyalanır. Projeye özgü sapma, kopyada değil planda (K- kararı) ya da ADR'de yazılır. Kısa özetleri her projenin `AGENTS.md`'sine gömülen [KURALLAR.md](../KURALLAR.md)'dedir; burası ayrıntı ve gerekçedir.
 
@@ -28,6 +28,8 @@ Her projeye `docs/standartlar/` olarak **salt okunur** kopyalanır. Projeye özg
 | 17 | [İçerik ve demo verisi](17-icerik-ve-demo-verisi.md) | Seed, metin, görsel | IC |
 | 18 | [Dokümantasyon ve numaralandırma](18-dokumantasyon.md) | Belge, numara, ADR, ders | DK |
 | 19 | [Portfolyo çıktıları](19-portfolyo.md) | Faz 7 (ekran listesi Faz 2'de) | PO |
+| 20 | [Sanat yönetimi ve görsel kalite](20-gorsel-kalite.md) | Konsept (Faz 1–2), görsel seçimi (Faz 3), her arayüz diliminin görsel incelemesi | SY (kararlar), GK (çıta maddeleri) |
+| 21 | [Hareket ve etkileşim](21-hareket.md) | Her ekran / bileşen; konseptin hareket dili (Faz 2), katmanın kurulumu (Faz 3) | HR (kurallar), HK (kararlar) |
 
 ## Biçim
 

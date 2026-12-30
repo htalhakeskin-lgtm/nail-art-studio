@@ -7,7 +7,7 @@ export function SkipLink() {
   return (
     <a
       href="#icerik"
-      className="fixed top-3 left-3 z-50 inline-flex min-h-11 -translate-y-24 items-center rounded-md bg-primary px-4 font-semibold text-primary-foreground transition-transform duration-(--duration-fast) focus:translate-y-0"
+      className="fixed top-3 left-3 z-50 inline-flex min-h-11 -translate-y-24 items-center rounded-md bg-primary px-4 font-semibold text-primary-foreground focus:translate-y-0"
     >
       İçeriğe geç
     </a>
