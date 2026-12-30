@@ -71,6 +71,7 @@ const nextConfig: NextConfig = {
   // functions accept ~4.5 MB per request, so actions stay just under it.
   experimental: {
     serverActions: { bodySizeLimit: "4mb" },
+    agentUpgrade: false, // `next dev` must not rewrite AGENTS.md; Dependabot tracks versions
   },
   poweredByHeader: false,
   headers() {
