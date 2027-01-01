@@ -32,6 +32,7 @@ export function HomeTestimonials({ items }: { items: PublicTestimonial[] }) {
               <span className="text-muted-foreground">
                 {item.serviceName && <span> · Hizmet: {item.serviceName}</span>}
                 {item.isSample && <span> · örnek</span>}
+                {item.isVerified && <span> · Randevuyla doğrulandı</span>}
               </span>
             </p>
           </li>

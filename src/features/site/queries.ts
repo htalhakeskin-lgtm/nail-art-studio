@@ -8,6 +8,7 @@ import { db } from "@/server/db/client";
 import { siteSettings } from "@/server/db/schema";
 import { logger } from "@/server/logger";
 
+import { announcementKey, isAnnouncementActive } from "./domain/announcement";
 import { type SiteSettings, siteSettingsSchema } from "./schemas";
 
 /** Panel actions that edit site_settings call updateTag(SITE_SETTINGS_TAG). */
@@ -50,10 +51,29 @@ export async function getSiteSettings(): Promise<SiteSettings> {
       seo: section("seo", row.seo),
       pricing: section("pricing", row.pricing),
       booking: section("booking", row.booking),
+      announcement: section("announcement", row.announcement),
     };
   } catch (error) {
     // Build without a database (first deploy, local build): render with the defaults.
     logger.error("site_settings.read_failed", { error: String(error) });
     return fallback;
   }
+}
+
+/**
+ * The notice to show today (BR-DYR-001). Cached like the settings it comes from, so a page stays
+ * static; at a day boundary it may be up to an hour late.
+ */
+export async function getActiveAnnouncement() {
+  "use cache";
+  cacheLife("hours");
+  cacheTag(SITE_SETTINGS_TAG);
+
+  const { announcement } = await getSiteSettings();
+  const today = new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Istanbul" }).format(
+    new Date(),
+  );
+  if (!isAnnouncementActive(announcement, today)) return null;
+  const { text, href, linkLabel } = announcement;
+  return { id: announcementKey(text), text, href, linkLabel };
 }

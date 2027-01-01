@@ -41,6 +41,22 @@ export const socialSchema = z.object({
   youtube: z.string(),
 });
 
+const optionalDay = z.union([z.iso.date(), z.literal("")]);
+
+/** REQ-030. Every field has a default: the column starts as `{}` in databases before 0011. */
+export const announcementSchema = z.object({
+  enabled: z.boolean().default(false),
+  text: z.string().max(140).default(""),
+  /** A page of this site ("/tasarla") or empty. */
+  href: z
+    .string()
+    .regex(/^(\/[a-z0-9/-]*)?$/)
+    .default(""),
+  linkLabel: z.string().max(30).default(""),
+  startsOn: optionalDay.default(""),
+  endsOn: optionalDay.default(""),
+});
+
 export const siteSettingsSchema = z.object({
   company: companySchema,
   contact: contactSchema,
@@ -56,6 +72,7 @@ export const siteSettingsSchema = z.object({
     maxFuturePerPhone: z.number().int().min(1).max(10),
     mode: z.enum(BOOKING_MODES),
   }),
+  announcement: announcementSchema,
   theme: z.object({ preset: z.string() }),
   features: z.object({ appointments: z.boolean(), blog: z.boolean(), newsletter: z.boolean() }),
   seo: z.object({

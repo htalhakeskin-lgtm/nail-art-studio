@@ -29,9 +29,12 @@ const empty: TestimonialFormValues = {
 export function TestimonialForm({
   services,
   initial,
+  verified = false,
 }: {
   services: { id: string; name: string }[];
   initial?: TestimonialFormValues & { id: string };
+  /** The customer's own words (BR-YRM-001): read here, never edited. */
+  verified?: boolean;
 }) {
   const [state, action, pending] = useActionState<TestimonialFormState, FormData>(
     submitTestimonialForm,
@@ -65,6 +68,12 @@ export function TestimonialForm({
         </p>
       )}
       {initial && <input type="hidden" name="id" value={initial.id} />}
+      {verified && (
+        <p className="rounded-lg bg-info-muted px-4 py-3 text-info">
+          Bu yorumu müşteri, tamamlanan randevusunun bağlantısından yazdı. Metni değiştirilemez;
+          sitede gösterebilir ya da gizleyebilirsiniz.
+        </p>
+      )}
 
       <FormField
         name="displayName"
@@ -72,11 +81,26 @@ export function TestimonialForm({
         hint="Ad ve soyadın baş harfi yeterli (örn. Ayşe K.)."
         error={errorFor("displayName")}
       >
-        {(control) => <Input {...control} defaultValue={values.displayName} maxLength={40} />}
+        {(control) => (
+          <Input
+            {...control}
+            defaultValue={values.displayName}
+            maxLength={40}
+            readOnly={verified}
+          />
+        )}
       </FormField>
 
       <FormField name="body" label="Yorum" error={errorFor("body")}>
-        {(control) => <Textarea {...control} defaultValue={values.body} rows={5} maxLength={500} />}
+        {(control) => (
+          <Textarea
+            {...control}
+            defaultValue={values.body}
+            rows={5}
+            maxLength={500}
+            readOnly={verified}
+          />
+        )}
       </FormField>
 
       <FormField name="serviceId" label="Hizmet (isteğe bağlı)" error={errorFor("serviceId")}>
@@ -96,7 +120,7 @@ export function TestimonialForm({
         )}
       </FormField>
 
-      <div className="space-y-1">
+      <div className="space-y-1" hidden={verified}>
         <label className="flex min-h-11 items-center gap-3 font-semibold">
           <input
             type="checkbox"

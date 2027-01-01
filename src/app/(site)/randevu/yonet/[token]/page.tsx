@@ -44,6 +44,8 @@ import { listActiveColors } from "@/features/colors";
 import { DesignSummary } from "@/features/designer";
 import { formatWorkNumber } from "@/features/gallery";
 import { getSiteSettings, phoneHref, whatsappHref } from "@/features/site";
+import { getReviewForAppointment, publicName } from "@/features/testimonials";
+import { ReviewForm, ReviewThanks } from "@/features/testimonials/client";
 import { formatDate, formatDuration } from "@/lib/format";
 import { cn } from "@/lib/utils";
 
@@ -83,7 +85,12 @@ export default async function ManageAppointmentPage({
     ? await getAppointmentByTokenHash(hashManageToken(token), now)
     : null;
   if (!appointment) notFound();
-  const [settings, colours] = await Promise.all([getSiteSettings(), listActiveColors()]);
+  const completed = appointment.status === "completed";
+  const [settings, colours, review] = await Promise.all([
+    getSiteSettings(),
+    listActiveColors(),
+    completed ? getReviewForAppointment(appointment.id) : null,
+  ]);
   const base = `/randevu/yonet/${token}`;
   const isNew = one(query.yeni) === "1";
   const result = one(query.sonuc);
@@ -368,6 +375,34 @@ export default async function ManageAppointmentPage({
                   </Button>
                 </div>
               </div>
+            )}
+          </section>
+        )}
+
+        {/* Verified review (V-01, REQ-028, BR-YRM-001) */}
+        {completed && (
+          <section aria-labelledby="yorum" className="mt-10">
+            <h2 id="yorum" className="text-2xl font-bold">
+              {review ? "Yorumunuz" : "Nasıl geçti?"}
+            </h2>
+            {review ? (
+              <div className="mt-3">
+                {review.isVisible ? (
+                  <p>Yorumunuz sitede yayında. Teşekkür ederiz.</p>
+                ) : (
+                  <ReviewThanks />
+                )}
+                <blockquote className="mt-4 border-l-4 border-accent pl-4 break-words">
+                  {review.body}
+                </blockquote>
+              </div>
+            ) : (
+              <>
+                <p className="mt-1 mb-4 text-muted-foreground">
+                  Birkaç cümle yeterli. Yorumunuz “Randevuyla doğrulandı” notuyla yayımlanır.
+                </p>
+                <ReviewForm token={token} publicName={publicName(appointment.customerName)} />
+              </>
             )}
           </section>
         )}

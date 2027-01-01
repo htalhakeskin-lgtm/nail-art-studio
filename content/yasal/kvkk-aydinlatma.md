@@ -1,7 +1,7 @@
 ---
 baslik: KVKK Aydınlatma Metni
-surum: 1.0
-yururluk: 2026-10-16
+surum: 1.1
+yururluk: 2027-01-01
 ---
 
 <!--
@@ -13,7 +13,7 @@ Sürüm ve yürürlük tarihi onay kayıtlarına (consent_records.text_version) 
 
 # Kişisel Verilerin Korunması Hakkında Aydınlatma Metni
 
-**Son güncelleme:** 16 Ekim 2026 · **Sürüm:** 1.0
+**Son güncelleme:** 1 Ocak 2027 · **Sürüm:** 1.1
 
 ## 1. Veri sorumlusu
 
@@ -25,10 +25,31 @@ Adres: Caferağa Mah. Moda Cad. No: 00, Kadıköy / İstanbul (örnek adres) · 
 
 ### Online randevu
 
-- **Veriler:** Ad soyad, telefon numarası, isteğe bağlı e-posta adresi, seçtiğiniz hizmet ve saat, isteğe bağlı not, tercih ettiğiniz iletişim kanalı, galeriden seçtiğiniz referans tasarım.
+- **Veriler:** Ad soyad, telefon numarası, isteğe bağlı e-posta adresi, seçtiğiniz hizmet ve saat, isteğe bağlı not, tercih ettiğiniz iletişim kanalı, galeriden seçtiğiniz referans tasarım ya da sitede çizdiğiniz tasarım.
 - **Amaç:** Randevunuzu oluşturmak, onaylamak, hatırlatmak, ertelemek veya iptal etmek.
 - **Hukuki sebep:** Bir sözleşmenin kurulması veya ifasıyla doğrudan ilgili olması (KVKK m. 5/2-c).
 - **Saklama süresi:** Randevu tarihinden itibaren 3 yıl; sonra anonimleştirilir.
+
+### Bekleme listesi
+
+- **Veriler:** Ad soyad, telefon numarası, seçtiğiniz hizmet, gün ve saat dilimi, isteğe bağlı not.
+- **Amaç:** Dolu bir günde yer açılırsa size haber vermek.
+- **Hukuki sebep:** Sözleşmenin kurulmasıyla doğrudan ilgili olması (KVKK m. 5/2-c).
+- **Saklama süresi:** Beklediğiniz günden itibaren 90 gün; sonra silinir.
+
+### Hediye kartı ve grup randevusu talepleri
+
+- **Veriler:** Ad soyad, telefon numarası veya e-posta adresi, tercih ettiğiniz iletişim kanalı; hediye kartında alıcının ve gönderenin kart üzerindeki adı ile kart mesajı; grup talebinde kişi sayısı, gün ve saat dilimi.
+- **Amaç:** Kartı hazırlamak, grubun randevusunu planlamak ve size dönüş yapmak. Alıcıyla ya da gruptaki diğer kişilerle biz iletişime geçmeyiz.
+- **Hukuki sebep:** Sözleşmenin kurulmasıyla doğrudan ilgili olması (m. 5/2-c).
+- **Saklama süresi:** 2 yıl; sonra anonimleştirilir.
+
+### Yorumlar
+
+- **Veriler:** Yorum metniniz, adınızın ilk kelimesi ve soyadınızın baş harfi, aldığınız hizmet.
+- **Amaç:** Deneyiminizi sitede yayımlamak.
+- **Hukuki sebep:** Açık rıza (m. 5/1). İzninizi istediğiniz zaman geri alabilirsiniz; yorum siteden kaldırılır.
+- **Saklama süresi:** İzin geri alınana kadar.
 
 ### İletişim formu ve WhatsApp yazışmaları
 
@@ -55,7 +76,7 @@ Adres: Caferağa Mah. Moda Cad. No: 00, Kadıköy / İstanbul (örnek adres) · 
 
 ## 3. Verilerin toplanma yöntemi
 
-Verileriniz; internet sitemizdeki randevu ve iletişim formları, telefon ve WhatsApp aracılığıyla elektronik ortamda, otomatik ya da kısmen otomatik yollarla; çalışma fotoğrafları ise stüdyoda, izninizle toplanır.
+Verileriniz; internet sitemizdeki randevu, bekleme listesi, iletişim, hediye kartı, grup randevusu ve yorum formları, telefon ve WhatsApp aracılığıyla elektronik ortamda, otomatik ya da kısmen otomatik yollarla; çalışma fotoğrafları ise stüdyoda, izninizle toplanır.
 
 ## 4. Verilerin aktarılması
 

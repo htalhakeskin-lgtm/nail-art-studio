@@ -41,4 +41,5 @@ auditConfig:
 overrides:
   cross-spawn: ">=7.1.1 <8"
   es-toolkit: ">=1.53.1 <2"
+  js-yaml: ">=4.3.3 <5"
   vite: ">=8.3.7 <9"

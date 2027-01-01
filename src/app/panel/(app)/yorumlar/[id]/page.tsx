@@ -27,6 +27,7 @@ export default async function EditTestimonialPage({ params }: PageProps<"/panel/
       <h1 className="mt-4 text-3xl font-bold">Yorumu düzenle</h1>
       <div className="mt-8">
         <TestimonialForm
+          verified={item.appointmentId !== null}
           services={services.map(({ id: serviceId, name }) => ({ id: serviceId, name }))}
           initial={{
             id: item.id,

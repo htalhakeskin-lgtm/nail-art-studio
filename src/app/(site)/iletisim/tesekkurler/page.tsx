@@ -11,8 +11,8 @@ import { pageMetadata } from "@/lib/seo";
 
 // Thank-you pages are never indexed (09-seo §3).
 export const metadata: Metadata = pageMetadata({
-  title: "Mesajınız alındı",
-  description: "İletişim formundan gönderdiğiniz mesaj Nail Art Studios'a ulaştı.",
+  title: "Talebiniz alındı",
+  description: "Formdan gönderdiğiniz talep Nail Art Studios'a ulaştı.",
   path: "/iletisim/tesekkurler",
   noindex: true,
 });
@@ -58,7 +58,7 @@ export default function ContactThanksPage({ searchParams }: PageProps<"/iletisim
         <TrackEvent name="lead_submitted" />
         <CheckCircle2 aria-hidden="true" className="mx-auto size-12 text-success" />
         <h1 className="mt-4 text-4xl font-bold tracking-tight md:text-5xl">
-          Mesajınız bize ulaştı
+          Talebiniz bize ulaştı
         </h1>
         <p className="mt-4 text-lg text-muted-foreground">
           Çalışma saatlerinde genellikle aynı gün, seçtiğiniz kanaldan dönüyoruz.

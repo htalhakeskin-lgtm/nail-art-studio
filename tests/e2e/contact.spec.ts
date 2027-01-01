@@ -94,7 +94,7 @@ test.describe("sending a request", () => {
 
     await expect(page).toHaveURL(/\/iletisim\/tesekkurler\?kod=TLP-\d{4}-\d{4}$/);
     await expect(
-      page.getByRole("heading", { level: 1, name: /Mesajınız bize ulaştı/ }),
+      page.getByRole("heading", { level: 1, name: /Talebiniz bize ulaştı/ }),
     ).toBeVisible();
     await expect(page.getByText(/Talep numaranız: TLP-/)).toBeVisible();
   });

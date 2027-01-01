@@ -3,3 +3,7 @@
  * forms, so this file has no dependencies.
  */
 export const LEAD_STATUSES = ["new", "contacted", "closed", "lost", "spam"] as const;
+
+/** What a request is about (`leads.kind`, REQ-029). */
+export const LEAD_KINDS = ["contact", "callback", "gift", "group"] as const;
+export type LeadKind = (typeof LEAD_KINDS)[number];

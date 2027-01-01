@@ -28,7 +28,7 @@ describe("panel WhatsApp templates (REQ-005c)", () => {
   });
 
   it("BR-HZM-001: no template carries a price or a promotion", () => {
-    for (const key of ["confirm", "reminder", "change"] as const) {
+    for (const key of ["confirm", "reminder", "change", "review"] as const) {
       const text = whatsappTemplate(key, input);
       expect(text).not.toMatch(/₺|indirim|kampanya/i);
     }

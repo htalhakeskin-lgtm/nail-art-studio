@@ -78,4 +78,4 @@ Hepsi açılışta `src/lib/env.ts` ile doğrulanır; açıklamalar `.env.exampl
 
 ## Yayın
 
-Vercel (fonksiyon bölgesi `fra1`) + Neon. `vercel-build` betiği yayından önce migration'ları uygular. Demo'dan canlıya geçiş listesi: [docs/standartlar/16-ortamlar-ve-yayin.md](docs/standartlar/16-ortamlar-ve-yayin.md) ve plan §19.
+Vercel (fonksiyon bölgesi `fra1`) + Neon. `vercel-build` betiği yayından önce migration'ları uygular; demo sitenin üretim yayınında ayrıca örnek veriyi tamamlar (`db:seed --deploy`, K-53). Demo'dan canlıya geçiş listesi: [docs/standartlar/16-ortamlar-ve-yayin.md](docs/standartlar/16-ortamlar-ve-yayin.md) ve plan §19.

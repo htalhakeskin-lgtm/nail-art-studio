@@ -2,7 +2,7 @@
 
 import { randomBytes } from "node:crypto";
 
-import { and, eq } from "drizzle-orm";
+import { and, eq, ne } from "drizzle-orm";
 import type { Route } from "next";
 import { redirect } from "next/navigation";
 import { z } from "zod";
@@ -17,7 +17,7 @@ import { recordAudit } from "@/server/audit";
 import { send } from "@/server/channels";
 import { db } from "@/server/db/client";
 import { pgErrorCode, UNIQUE_VIOLATION } from "@/server/db/errors";
-import { appointments, services } from "@/server/db/schema";
+import { appointments, services, waitlistEntries } from "@/server/db/schema";
 import { logger } from "@/server/logger";
 
 import { checkSlot } from "./domain/availability";
@@ -103,14 +103,16 @@ export const setAppointmentStatus = adminAction({
   },
 });
 
-const manualSchema = appointmentRequestSchema.pick({
-  serviceId: true,
-  startsAt: true,
-  name: true,
-  phone: true,
-  email: true,
-  note: true,
-});
+const manualSchema = appointmentRequestSchema
+  .pick({
+    serviceId: true,
+    startsAt: true,
+    name: true,
+    phone: true,
+    email: true,
+    note: true,
+  })
+  .extend({ waitlistEntryId: z.uuid().optional() });
 
 /**
  * UC-05 (BR-RND-001…004, 011): a booking taken by phone or DM. Same hours, closures and overlap
@@ -185,6 +187,15 @@ export const createManualAppointment = adminAction({
       entityId: created.id,
       ip: ctx.ip,
     });
+    // "Randevuya çevir" (REQ-027): the person no longer waits.
+    if (input.waitlistEntryId) {
+      await db
+        .update(waitlistEntries)
+        .set({ status: "closed" })
+        .where(
+          and(eq(waitlistEntries.id, input.waitlistEntryId), ne(waitlistEntries.status, "closed")),
+        );
+    }
     return ok({ id: created.id });
   },
 });
@@ -192,7 +203,7 @@ export const createManualAppointment = adminAction({
 /**
  * Only the hash of a manage link is stored, so the panel cannot show the old one: sending the
  * link creates a new token (the old link stops working) and opens WhatsApp with the confirm
- * template and the new link (PRJ-01).
+ * template and the new link (PRJ-01); a completed appointment gets the review request.
  */
 export const shareManageLink = adminAction({
   schema: z.object({ id: z.uuid() }),
@@ -209,7 +220,9 @@ export const shareManageLink = adminAction({
       .limit(1);
     if (!row) return fail("notFound");
     const { appointment } = row;
-    if (appointment.status !== "pending" && appointment.status !== "confirmed") {
+    // After the visit the same page takes the review (REQ-028), so the link is sent again.
+    const visited = appointment.status === "completed";
+    if (appointment.status !== "pending" && appointment.status !== "confirmed" && !visited) {
       return fail("BR-RND-008");
     }
     const manage = createManageToken();
@@ -217,7 +230,10 @@ export const shareManageLink = adminAction({
       .update(appointments)
       .set({
         manageTokenHash: manage.hash,
-        manageTokenExpiresAt: addMinutes(appointment.endsAt, MANAGE_LINK_DAYS_AFTER * 24 * 60),
+        manageTokenExpiresAt: addMinutes(
+          visited ? ctx.now : appointment.endsAt,
+          MANAGE_LINK_DAYS_AFTER * 24 * 60,
+        ),
       })
       .where(eq(appointments.id, id));
     await recordAudit({
@@ -228,7 +244,7 @@ export const shareManageLink = adminAction({
       ip: ctx.ip,
     });
     const settings = await getSiteSettings();
-    const text = whatsappTemplate("confirm", {
+    const text = whatsappTemplate(visited ? "review" : "confirm", {
       customerName: appointment.customerName,
       companyName: settings.company.name,
       serviceName: row.serviceName,
@@ -281,7 +297,11 @@ export async function submitManualAppointment(
     email: formText(formData, "email"),
     note: formText(formData, "note"),
   };
-  const result = await createManualAppointment(values);
+  const waitlistEntryId = formText(formData, "waitlistEntryId");
+  const result = await createManualAppointment({
+    ...values,
+    ...(waitlistEntryId ? { waitlistEntryId } : {}),
+  });
   if (!result.ok) return { error: result, values };
   redirect(`/panel/randevular/${result.data.id}?kaydedildi=olusturuldu`);
 }

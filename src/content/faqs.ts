@@ -87,8 +87,26 @@ export const seedFaqs: SeedFaq[] = [
   },
   {
     category: "randevu",
-    question: "Hediye çeki var mı?",
-    answer: "Şu an hediye çeki sunmuyoruz; yakında burada duyuracağız.",
+    question: "Hediye kartı var mı?",
+    answer:
+      "Evet. [Hediye kartı](/hediye-karti) sayfasında kartı hazırlayıp bize gönderirsiniz; tutarı ve teslimi WhatsApp'ta netleştiririz.",
+  },
+  {
+    category: "randevu",
+    question: "Saatler doluysa ne yapabilirim?",
+    answer:
+      "Randevu takviminde dolu bir güne dokunun ve bekleme listesine yazılın. O gün yer açılırsa size WhatsApp'tan yazarız.",
+  },
+  {
+    category: "randevu",
+    question: "Arkadaşlarımla birlikte gelebilir miyiz?",
+    answer:
+      "Evet. İki kişi ve üzeri için [grup randevusu](/grup-randevusu) formunu doldurun; süreyi ve sırayı birlikte planlarız.",
+  },
+  {
+    category: "randevu",
+    question: "Yaz döneminde kapalı olduğunuz günler var mı?",
+    answer: "Yaz takvimi netleşince burada duyuracağız.",
     isVisible: false,
   },
 ];

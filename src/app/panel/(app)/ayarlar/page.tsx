@@ -10,6 +10,11 @@ export const metadata: Metadata = { title: "Ayarlar" };
 
 const elsewhere: { href: Route; title: string; hint: string }[] = [
   {
+    href: "/panel/ayarlar/duyuru",
+    title: "Duyuru şeridi",
+    hint: "Sitenin en üstünde, belirlediğiniz günler arasında görünen tek cümle",
+  },
+  {
     href: "/panel/musaitlik",
     title: "Çalışma saatleri ve randevu kuralları",
     hint: "Açılış / kapanış, izinler, aralık ve önceden alma süresi",

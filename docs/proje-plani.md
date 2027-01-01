@@ -2,8 +2,8 @@
 
 | Alan | Bilgi |
 |---|---|
-| Belge sürümü | v0.17 |
-| Tarih | 2026-12-30 |
+| Belge sürümü | v0.19 |
+| Tarih | 2027-01-01 |
 | Durum | Onaylandı · Geliştiriliyor |
 | Kapsam seviyesi | S2 Kurumsal+ ([§2](#2-kapsam-seviyesi)) |
 | Hesap modeli | B: misafir işlem ([§8](#8-hesap-ve-yetki-modeli)) |
@@ -13,7 +13,7 @@
 | Kaynak kod | [github.com/htalhakeskin-lgtm/nail-art-studio](https://github.com/htalhakeskin-lgtm/nail-art-studio) (gizli) |
 | Sistem sürümü | web-proje 1.0.0 ile kuruldu; standartlar 2026-12-30'da yenilendi (K-48) |
 
-> **Güncel durum:** İkinci tur (D-13…D-16): "Kobalt Atölye" yeniden tasarımı ve kapsam genişletme (K-45…K-48). Ayrıntı `docs/ilerleme.md`.
+> **Güncel durum:** İkinci tur (D-13…D-16): "Kobalt Atölye" yeniden tasarımı ve kapsam genişletme (K-45…K-53). Ayrıntı `docs/ilerleme.md`.
 
 ---
 
@@ -310,8 +310,8 @@ Ayrıntı: [arastirma.md](arastirma.md)
 | `testimonials` | Örnek yorumlar | `display_name` ("Ayşe K."), `body`, `service_id`, `is_sample`, `is_visible`, `sort_order` |
 | `faqs` | SSS | `question`, `answer`, `category`, `sort_order`, `is_visible` |
 | `polish_colors` | Renk kütüphanesi (D-14) | `slug`, `name`, `hex`, `family`, `finish`, `is_active`, `sort_order` |
-| `waitlist_entries` | Bekleme listesi (D-15) | `service_id`, `date`, `day_part`, `customer_name`, `customer_phone_e164`, `note`, `status` |
-| `guides` | Rehber yazıları (D-15) | `slug`, `title`, `excerpt`, `body` (Markdown), `category`, `service_id`, `image_path`, `is_published`, `published_at`, `sort_order` |
+| `waitlist_entries` | Bekleme listesi (D-15) | `service_id`, `date`, `day_part`, `customer_name`, `customer_phone` (E.164), `note`, `status`, `notified_at`; kısmi benzersiz dizin (telefon, hizmet, gün; yalnızca `open`) |
+| `guides` | Rehber yazıları (D-15) | `slug`, `title`, `excerpt`, `body` (Markdown), `category`, `cover_design` (tasarım kodu; K-50), `service_id`, `is_published`, `published_at`, `sort_order` |
 | ek sütunlar | (D-14, D-15) | `appointments.design` (metin, tasarım kodu) · `leads.details` (jsonb) · `testimonials.appointment_id` (benzersiz) · `site_settings.announcement` (jsonb) |
 | `content_blocks` | Sayfa metinleri (hakkında, giriş, hijyen adımları, süreç adımları) | `key` (benzersiz), `value` (jsonb), `updated_at` |
 | `leads`, `consent_records`, `demo_outbox`, `action_rate_limits`, `audit_logs` | İskeletten gelen çekirdek tablolar | [04-veri §10](standartlar/04-veri.md#10-her-projede-bulunan-tablolar) |
@@ -680,6 +680,10 @@ Kapılar: [kalite-kapilari.md](kalite-kapilari.md) (kurulumda S2'ye göre işare
 | K-47 | 2026-12-30 | **İkinci tur kapsamı** REQ-023…033 (D-14…D-16) P1 olarak eklendi; S2 zaman kutusu aşımı kullanıcının "aşırı kapsamlı, tam yetki" isteğiyle onaylı. Ödeme, çok uzman, çok dil, WhatsApp API ve sadakat puanı dışarıda kalır | Rakip analizi (arastirma §10): renk kütüphanesi ve elde deneme Townhouse'da, hediye kartı ve grup Townhouse / Paintbox'ta var; Kadıköy'de hiçbirinde yok. Sadakat puanı hesap gerektirir (Model B) |
 | K-48 | 2026-12-30 | `docs/standartlar/` güncel sistemle yenilendi (20-gorsel-kalite, 21-hareket dahil), AGENTS kuralları eşitlendi. Bağımlılıklar yükseltildi (Next 16.5.3, Better Auth 1.7.32, Vitest 5.1.2, Playwright 1.66.1, pnpm 12.19.0), güvenlik açıkları `overrides` ile kapatıldı; `experimental.agentUpgrade: false` (`next dev` AGENTS.md'ye blok eklemesin). Tohum: demo ortamında, panelden dokunulmamış (`updated_at = created_at`) eser, hizmet ve yorumlar kısa adla güncellenir | Eski kopya 20 ve 21'i içermiyordu; CI denetimi ve tarihe bağlı iki test kırılmıştı; üretimdeki demo içeriği `db:reset` olmadan yenilenmeli |
 | K-49 | 2026-12-31 | **Betik bütçesi tek:** her herkese açık sayfa ≤ 230 kB (önden yüklenen sayfalar dahil, Lighthouse ölçümü); form sayfalarının ayrı 250 kB'lık bütçesi kalktı. Zod ilk yükten çıktı: şema, forma ilk dokunuşta ayrı parça olarak iner (`useFormCheck`, 12 PF-06). `package.json` → `sideEffects: ["*.css"]`; logo ve pano bağlantısı önden yüklenmez | İletişim 262 → 215 KB, randevu 275 → 209 KB (ölçüm: 390 px, sıkıştırılmış). Yeni araçlar ana sayfaya yük bindirmez: el çizimi sunucudan gelir, kodu istenince iner |
+| K-50 | 2027-01-01 | **Rehber kapağı çizimdir:** `guides.cover_design`, Tasarla'nın kodunu taşır (`image_path` yok); panelde Tasarla'daki "Paylaş" bağlantısı yapıştırılır. Yazının adresi ilk başlıktan kurulur ve sonra değişmez | Aynı görselin iki rolde kullanılmaması (20 §5); stok fotoğraf aranmaz, kapaklar sitenin kendi diliyle konuşur |
+| K-51 | 2027-01-01 | **Bekleme listesi yalnızca gerçekten dolu günde önerilir:** stüdyo açık, hizmet o güne sığar ama boş başlangıç kalmamıştır (`DayAvailability.full`); kapalı gün sıraya alınmaz. Haber verme yöneticinin elindedir (panel boş saatleri gösterir, WhatsApp mesajı hazırdır); otomatik mesaj yok | WhatsApp API kapsam dışı (K-47); otomatik söz, tek uzmanlı stüdyoda tutulamaz |
+| K-52 | 2027-01-01 | **Doğrulanmış yorumun metni değişmez:** yönetici yalnızca gösterir, gizler, sıralar. Tamamlanan randevuda "Yorum iste" yeni bir yönetim bağlantısı üretir (30 gün). Hediye ve grup talepleri ayrı tablo değil, `leads.kind` + `leads.details` | Düzenlenebilen yorum "doğrulanmış" sayılmaz; tek talep kutusu, tek akış |
+| K-53 | 2027-01-01 | **Demo verisi yayınla birlikte gelir:** `vercel-build`, migration'dan sonra `pnpm db:seed --deploy` çalıştırır; yalnızca `DEMO_MODE=true` ve Vercel üretim ortamında iş yapar, önizlemede ve gerçek müşteride hiçbir şey yazmaz. Randevular 10 hafta geçmiş + 2 hafta ileri kayan penceredir; randevusu olan güne, panelden değişmiş satıra ve ziyaretçi kaydına dokunulmaz | Canlı demoda yeni bölümler boş kalmaz; üretim kimlik bilgisi geliştirici bilgisayarına inmez |
 
 **Değişiklik kaydı:**
 
@@ -701,5 +705,6 @@ Kapılar: [kalite-kapilari.md](kalite-kapilari.md) (kurulumda S2'ye göre işare
 | 2026-10-22 | v0.14 | D-11: K-41 (şemalar, başlık sığdırma, Web Analytics + olaylar, onay kayıtları ekranı), K-42 (`partialPrefetching` kapalı) |
 | 2026-10-22 | v0.15 | D-12: K-43 (CSS hareket, yazı tipi, paket bölme, galeri sayfalama, Lighthouse CI, hata / yükleniyor durumları, kaydedilmemiş değişiklik uyarısı) |
 | 2026-10-22 | v0.16 | Faz 5: K-44 (Ayarlar ekranı, paylaşım görseli); kalite kapısı raporu |
+| 2027-01-01 | v0.19 | D-15: K-50 (rehber kapağı), K-51 (dolu gün), K-52 (yorum, talep türleri), K-53 (yayında tohum); yasal metinler: KVKK 1.1, formlar 1.1, çerez 1.3 |
 | 2026-12-30 | v0.18 | D-14: pano düğmesi yer imi oldu; pano öğeleri randevuya not yerine kendi bağlantısıyla eklenir; "Hizmet bul" 1–4 soru; üst menüde SSS yerine Tasarla, SSS alt bilgi ve telefon menüsünde |
 | 2026-12-30 | v0.17 | İkinci tur: K-45 (konsept), K-46 (hareket), K-47 (kapsam: REQ-023…033, SCR-018…025, 113…117), K-48 (standartlar, bağımlılıklar) |

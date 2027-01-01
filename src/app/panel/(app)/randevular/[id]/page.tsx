@@ -263,7 +263,16 @@ export default async function AppointmentDetailPage({
               Mesaj müşterinin numarasıyla hazır açılır; göndermeden önce düzenleyebilirsiniz.
             </p>
             <div className="mt-3 flex flex-col gap-2">
-              {(["confirm", "reminder", "change"] as const).map((key) => (
+              {appointment.status === "completed" && (
+                <form action={shareManageLinkForm}>
+                  <input type="hidden" name="id" value={appointment.id} />
+                  <Button type="submit" size="sm" className="w-full">
+                    <MessageCircle aria-hidden="true" />
+                    {templateLabels.review}
+                  </Button>
+                </form>
+              )}
+              {(active ? (["confirm", "reminder", "change"] as const) : []).map((key) => (
                 <Button
                   key={key}
                   asChild

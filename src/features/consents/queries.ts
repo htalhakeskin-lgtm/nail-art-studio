@@ -8,11 +8,16 @@ import { appointments, consentRecords, leads } from "@/server/db/schema";
 /** What the form recorded: the notice was shown with the form (K-32), not a marketing opt-in. */
 export const consentKindLabels: Record<string, string> = {
   information_notice: "Aydınlatma metni bildirildi",
+  review_publication: "Yorumun yayımlanmasına izin verildi",
 };
 
 export const consentSourceLabels: Record<string, string> = {
   contactForm: "İletişim formu",
   appointmentForm: "Randevu formu",
+  waitlistForm: "Bekleme listesi",
+  giftForm: "Hediye kartı talebi",
+  groupForm: "Grup randevusu talebi",
+  reviewForm: "Yorum formu",
 };
 
 export const CONSENTS_PAGE_SIZE = 50;

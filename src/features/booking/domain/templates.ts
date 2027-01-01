@@ -5,12 +5,13 @@ import { describeAppointmentTime } from "./messages";
  * the customer's number with the text ready. Transactional only: time, place, code and the
  * manage link — never a price (BR-HZM-001), never a promotion (İYS).
  */
-export type TemplateKey = "confirm" | "reminder" | "change";
+export type TemplateKey = "confirm" | "reminder" | "change" | "review";
 
 export const templateLabels: Record<TemplateKey, string> = {
   confirm: "Onay mesajı",
   reminder: "Hatırlatma",
   change: "Değişiklik iste",
+  review: "Yorum iste",
 };
 
 type TemplateInput = {
@@ -51,11 +52,18 @@ export function whatsappTemplate(key: TemplateKey, input: TemplateInput): string
             `Adres: ${input.address}`,
             manage,
           ]
-        : [
-            greeting,
-            `${input.serviceName} randevunuz (${when}) için saatte bir değişiklik yapmamız gerekiyor.`,
-            "Size uygun başka bir gün ve saat yazabilir misiniz?",
-            `Kod: ${input.code}`,
-          ];
+        : key === "review"
+          ? [
+              greeting,
+              `${input.companyName} randevunuzun nasıl geçtiğini sizden duymak isteriz.`,
+              `Hizmet: ${input.serviceName}`,
+              input.manageUrl ? `Yorumunuzu buradan yazabilirsiniz: ${input.manageUrl}` : null,
+            ]
+          : [
+              greeting,
+              `${input.serviceName} randevunuz (${when}) için saatte bir değişiklik yapmamız gerekiyor.`,
+              "Size uygun başka bir gün ve saat yazabilir misiniz?",
+              `Kod: ${input.code}`,
+            ];
   return lines.filter((line): line is string => line !== null).join("\n");
 }

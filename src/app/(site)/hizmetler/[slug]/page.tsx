@@ -15,6 +15,7 @@ import { Breadcrumbs } from "@/components/common/breadcrumbs";
 import { MarkdownContent } from "@/components/common/markdown";
 import { JsonLd } from "@/components/common/safe-html";
 import { Button } from "@/components/ui/button";
+import { GuideCover, listPublishedGuides } from "@/features/guides";
 import {
   CONTACT_FOR_PRICE,
   listActiveServices,
@@ -75,6 +76,7 @@ export default async function ServicePage({ params }: PageProps<"/hizmetler/[slu
   const [found, settings] = await Promise.all([findService(slug), getSiteSettings()]);
   if (!found) notFound();
   const { service, items } = found;
+  const guide = (await listPublishedGuides()).find((item) => item.service?.slug === service.slug);
   const price = visiblePrice(service, settings.pricing.display);
   const greeting = settings.contact.whatsappMessage;
   const related = items
@@ -197,6 +199,31 @@ export default async function ServicePage({ params }: PageProps<"/hizmetler/[slu
                   Bakım önerileri
                 </h2>
                 <MarkdownContent>{service.aftercare}</MarkdownContent>
+              </section>
+            )}
+            {guide && (
+              <section aria-labelledby="ilgili-yazi" className="border-y py-6">
+                <Link
+                  href={`/rehber/${guide.slug}` as Route}
+                  className="press group flex items-center gap-5"
+                >
+                  <GuideCover
+                    code={guide.coverDesign}
+                    id="ilgili-kapak"
+                    className="w-28 shrink-0 sm:w-40"
+                  />
+                  <span className="min-w-0">
+                    <span className="block text-sm text-muted-foreground tabular-nums">
+                      Rehber · {guide.minutes} dk okuma
+                    </span>{" "}
+                    <h2
+                      id="ilgili-yazi"
+                      className="mt-1 text-xl font-bold break-words underline-offset-4 group-hover:underline md:text-2xl"
+                    >
+                      {guide.title}
+                    </h2>
+                  </span>
+                </Link>
               </section>
             )}
             {service.faqs.length > 0 && (

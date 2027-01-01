@@ -33,6 +33,12 @@ export const saveTestimonial = adminAction({
     if (id) {
       const [before] = await db.select().from(testimonials).where(eq(testimonials.id, id)).limit(1);
       if (!before) return fail("notFound");
+      // A verified review is the customer's own words: the studio can show, hide and place it.
+      if (before.appointmentId) {
+        values.displayName = before.displayName;
+        values.body = before.body;
+        values.isSample = false;
+      }
       const changes = diffFields(
         {
           displayName: before.displayName,

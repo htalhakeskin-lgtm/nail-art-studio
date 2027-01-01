@@ -15,6 +15,7 @@ import {
   setAppointmentStatusForm,
 } from "@/features/booking";
 import { getPanelOverview } from "@/features/panel";
+import { countWaitlist } from "@/features/waitlist";
 import { formatDate, formatNumber, formatTime } from "@/lib/format";
 
 export const metadata: Metadata = { title: "Bugün" };
@@ -27,10 +28,13 @@ const sections = [
     label: "Müsaitlik",
     hint: "Çalışma saatleri, izin, randevu kuralları",
   },
-  { href: "/panel/talepler", label: "Talepler", hint: "İletişim formundan gelen mesajlar" },
+  { href: "/panel/bekleme", label: "Bekleme listesi", hint: "Dolu günlerde yer bekleyenler" },
+  { href: "/panel/talepler", label: "Talepler", hint: "Mesaj, hediye kartı, grup randevusu" },
   { href: "/panel/hizmetler", label: "Hizmetler", hint: "Menü, süreler, fiyat gösterimi" },
   { href: "/panel/galeri", label: "Galeri", hint: "Yayımla, ana sayfa seçkisi" },
   { href: "/panel/icerik", label: "İçerik", hint: "Hakkında, süreç, hijyen, SSS" },
+  { href: "/panel/rehber", label: "Rehber", hint: "Bakım ve seçim yazıları, taslaklar" },
+  { href: "/panel/renkler", label: "Renkler", hint: "Renk kütüphanesi, stoktaki tonlar" },
   { href: "/panel/yorumlar", label: "Yorumlar", hint: "Ana sayfadaki yorumlar, sıra" },
   { href: "/panel/onaylar", label: "Onay kayıtları", hint: "Formlardaki aydınlatma kanıtı, CSV" },
   { href: "/panel/ayarlar", label: "Ayarlar", hint: "İşletme, iletişim, Instagram, arama" },
@@ -46,7 +50,7 @@ export default async function PanelTodayPage() {
   await connection(); // "now" is the request time, never the build time
   const now = new Date();
   const today = istanbulDate(now);
-  const [kpis, agenda, pending, overview] = await Promise.all([
+  const [kpis, agenda, pending, overview, waitlist] = await Promise.all([
     getTodayKpis(now),
     listAppointmentsForPanel(
       istanbulDateTime(today, "00:00"),
@@ -54,6 +58,7 @@ export default async function PanelTodayPage() {
     ),
     listPendingForPanel(now),
     getPanelOverview(),
+    countWaitlist(now),
   ]);
   const cards = [
     { label: "Bugünkü randevu", value: kpis.today },
@@ -152,7 +157,8 @@ export default async function PanelTodayPage() {
           Diğer
         </h2>
         <p className="mt-1 text-sm text-muted-foreground">
-          {overview.newLeads} yeni talep · {overview.outbox} demo kutusu mesajı
+          {overview.newLeads} yeni talep · {waitlist.open} kişi yer bekliyor · {overview.outbox}{" "}
+          demo kutusu mesajı
         </p>
         <nav aria-label="Bölümler" className="mt-3">
           <ul className="grid gap-2 sm:grid-cols-2 lg:grid-cols-3">

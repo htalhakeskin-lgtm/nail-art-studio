@@ -281,8 +281,22 @@ export default async function BookingPage({ searchParams }: PageProps<"/randevu"
                 today={today}
                 chosen={chosenDate}
                 hrefFor={(date) => href({ ...base, tarih: date }, "adim-saat")}
+                waitlistHrefFor={(date) =>
+                  `/bekleme-listesi?hizmet=${service.slug}&tarih=${date}` as Route
+                }
               />
             )}
+            <p className="mt-2 text-sm text-muted-foreground">
+              İstediğiniz gün dolu mu?{" "}
+              <Link
+                href={`/bekleme-listesi?hizmet=${service.slug}` as Route}
+                prefetch={false}
+                className="inline-flex min-h-11 items-center font-semibold text-brand underline underline-offset-4"
+              >
+                Bekleme listesine yazılın
+              </Link>
+              , yer açılırsa haber verelim.
+            </p>
           </section>
         )}
 

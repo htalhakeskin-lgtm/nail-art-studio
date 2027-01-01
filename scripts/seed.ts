@@ -2,6 +2,9 @@
  * Demo data (04-veri §11, 17-icerik-ve-demo-verisi). Deterministic and idempotent:
  * running it twice gives the same result. Dates are relative to "today" so the demo
  * always looks alive. Run with: pnpm db:seed   (tsx --conditions=react-server)
+ *
+ * `--deploy` is the step inside `vercel-build` (K-53): it only works on the production
+ * deployment of a demo (DEMO_MODE=true) and does nothing anywhere else.
  */
 import { loadEnvConfig } from "@next/env";
 
@@ -10,6 +13,13 @@ loadEnvConfig(process.cwd());
 
 async function main() {
   const { env } = await import("@/lib/env");
+  if (process.argv.includes("--deploy")) {
+    const isProductionDemo = env.DEMO_MODE && process.env.VERCEL_ENV === "production";
+    if (!isProductionDemo) {
+      console.log("Tohum atlandı: yalnızca demo sitenin yayın ortamında çalışır.");
+      return;
+    }
+  }
   const { db } = await import("@/server/db/client");
   const {
     accounts,
@@ -18,6 +28,7 @@ async function main() {
     contentBlocks,
     faqs,
     galleryItems,
+    guides,
     leads,
     services,
     siteSettings,
@@ -26,6 +37,7 @@ async function main() {
     testimonials,
     timeOff,
     users,
+    waitlistEntries,
   } = await import("@/server/db/schema");
   const booking = await import("@/features/booking/domain/availability");
   const bookingTime = await import("@/features/booking/domain/time");
@@ -33,11 +45,13 @@ async function main() {
   const { contentBlockDefaults } = await import("@/content/content-blocks");
   const { seedFaqs } = await import("@/content/faqs");
   const { seedGalleryItems } = await import("@/content/gallery");
+  const { encodeDesign } = await import("@/features/designer/domain/design");
+  const { seedGuides } = await import("@/content/guides");
   const { seedServices } = await import("@/content/services");
   const { seedTestimonials } = await import("@/content/testimonials");
   const { seedColors } = await import("@/content/colors");
   const { demoImages } = await import("@/content/demo-images");
-  const { and, count, eq, sql } = await import("drizzle-orm");
+  const { and, count, eq, inArray, like, lt, sql } = await import("drizzle-orm");
   const { newId } = await import("@/server/db/columns");
   const { siteDefaults } = await import("@/config/site-defaults");
   const { hashPassword } = await import("better-auth/crypto");
@@ -66,6 +80,11 @@ async function main() {
       .insert(siteSettings)
       .values({ id: "singleton", ...siteDefaults })
       .onConflictDoNothing();
+    // The column came later: a site set up before it gets the ready text, switched off.
+    await db
+      .update(siteSettings)
+      .set({ announcement: siteDefaults.announcement })
+      .where(sql`${siteSettings.announcement} = '{}'::jsonb`);
   }
 
   async function seedDemoAdmin() {
@@ -140,6 +159,18 @@ async function main() {
         .set({ answer: current.answer })
         .where(and(eq(faqs.question, question), eq(faqs.answer, previous)));
     }
+    // The hidden "not yet" answer became a page (D-15).
+    const gift = seedFaqs.find((faq) => faq.question === "Hediye kartı var mı?");
+    if (gift)
+      await db
+        .update(faqs)
+        .set({ question: gift.question, answer: gift.answer, isVisible: true })
+        .where(
+          and(
+            eq(faqs.question, "Hediye çeki var mı?"),
+            eq(faqs.answer, "Şu an hediye çeki sunmuyoruz; yakında burada duyuracağız."),
+          ),
+        );
   }
 
   /**
@@ -270,84 +301,186 @@ async function main() {
     }
   }
 
-  /** The expert, a few closures and appointments around today (04-veri §11: relative dates). */
+  async function seedGuideRows() {
+    const [existing] = await db.select({ value: count() }).from(guides);
+    if (!mayFill(existing?.value ?? 0)) return;
+    const serviceIds = new Map(
+      (await db.select({ id: services.id, slug: services.slug }).from(services)).map((row) => [
+        row.slug,
+        row.id,
+      ]),
+    );
+    for (const [index, item] of seedGuides.entries()) {
+      const { serviceSlug, cover, isPublished = true, ...text } = item;
+      const values = {
+        ...text,
+        coverDesign: encodeDesign(cover),
+        serviceId: (serviceSlug && serviceIds.get(serviceSlug)) || null,
+        isPublished,
+        sortOrder: (index + 1) * 10,
+      };
+      const [row] = await db
+        .select({ id: guides.id })
+        .from(guides)
+        .where(eq(guides.slug, item.slug));
+      if (!row)
+        await db
+          .insert(guides)
+          .values({ ...values, publishedAt: isPublished ? daysAgo((index + 1) * 9) : null });
+      else
+        await db
+          .update(guides)
+          .set({ ...values, updatedAt: sql`${guides.createdAt}` })
+          .where(and(eq(guides.id, row.id), eq(guides.updatedAt, guides.createdAt)));
+    }
+  }
+
+  /** The expert and two closures, once; then the demo's moving window of appointments. */
   async function seedBooking() {
-    const [existing] = await db.select({ value: count() }).from(staff);
-    if ((existing?.value ?? 0) > 0) return;
-    const { addDays, addMinutes, istanbulDate, istanbulDateTime } = bookingTime;
+    const { addDays, istanbulDate, istanbulDateTime } = bookingTime;
+    const today = istanbulDate(new Date());
+    const [existing] = await db.select({ id: staff.id }).from(staff).limit(1);
+    if (existing) {
+      if (env.DEMO_MODE) await seedAppointments(existing.id, today);
+      return;
+    }
     const [expert] = await db
       .insert(staff)
       .values({ name: "Bahadır Karasu", slug: "bahadir-karasu", title: "Nail artist" })
       .returning({ id: staff.id });
     if (!expert) return;
-
-    const today = istanbulDate(new Date());
-    const closures = [
+    await db.insert(timeOff).values([
       {
+        staffId: expert.id,
         startsAt: istanbulDateTime(addDays(today, 8), "14:00"),
         endsAt: istanbulDateTime(addDays(today, 8), "17:00"),
         kind: "block" as const,
         note: "Eğitim: yeni jel tekniği",
       },
       {
+        staffId: expert.id,
         startsAt: istanbulDateTime(addDays(today, 12), "00:00"),
         endsAt: istanbulDateTime(addDays(today, 13), "00:00"),
         kind: "leave" as const,
         note: "Kişisel izin",
       },
-    ];
+    ]);
+    await seedAppointments(expert.id, today);
+  }
+
+  /**
+   * Ten weeks of history and two weeks ahead (04-veri §11: relative dates). On a demo that is
+   * already running only days without any appointment are filled, so the window moves with every
+   * deploy and nothing a visitor booked is touched.
+   */
+  async function seedAppointments(staffId: string, today: string) {
+    const { addDays, addMinutes, istanbulDate, istanbulDateTime } = bookingTime;
+    const now = new Date();
+    const demoPhone = "+90532000%";
+    // Fictional rows only: yesterday's demo bookings have happened by now.
     await db
-      .insert(timeOff)
-      .values(closures.map((closure) => ({ ...closure, staffId: expert.id })));
+      .update(appointments)
+      .set({ status: "completed", confirmedAt: sql`coalesce(${appointments.confirmedAt}, now())` })
+      .where(
+        and(
+          inArray(appointments.status, ["pending", "confirmed"]),
+          lt(appointments.endsAt, now),
+          like(appointments.customerPhone, demoPhone),
+        ),
+      );
+
+    const taken = await db
+      .select({
+        code: appointments.code,
+        start: appointments.startsAt,
+        end: appointments.blockedUntil,
+        status: appointments.status,
+      })
+      .from(appointments);
+    const closures = await db
+      .select({ start: timeOff.startsAt, end: timeOff.endsAt })
+      .from(timeOff)
+      .where(eq(timeOff.staffId, staffId));
+    const filledDays = new Set(taken.map((row) => istanbulDate(row.start)));
+    const usedCodes = new Set(taken.map((row) => row.code));
+    const busy = taken
+      .filter((row) => row.status !== "cancelled")
+      .map(({ start, end }) => ({ start, end }));
 
     const bookable = (await db.select().from(services)).filter(
       (service) => service.isActive && service.isBookable,
     );
     const works = await db.select({ id: galleryItems.id }).from(galleryItems).limit(6);
     if (bookable.length === 0) return;
+    // Everyday services come up more often than the rest, and people come back.
+    const popular = bookable.filter((service) =>
+      ["kalici-oje", "jel-guclendirme", "el-boyamasi-nail-art", "klasik-manikur"].includes(
+        service.slug,
+      ),
+    );
     const customers = [
       "Ayşe K.",
+      "Emre Ç.",
       "Elif D.",
       "Zeynep A.",
+      "Can T.",
       "Selin Ö.",
       "Deniz T.",
       "Ece Y.",
+      "Burak Ş.",
       "Merve B.",
       "İpek S.",
+      "Kaan R.",
       "Buse Ç.",
       "Gizem U.",
+      "Mert A.",
+      "Derya N.",
+      "Onur V.",
+      "Lale P.",
+    ].map((name, index) => ({
+      name,
+      phone: `+905320002${String(index + 1).padStart(3, "0")}`,
+      email: index % 3 === 0 ? `randevu${String(index + 1)}@example.com` : null,
+    }));
+    const notes = [
+      "Kısa badem form, mat bitiş düşünüyorum.",
+      "Gitar çalıyorum, sağ elde tırnaklar kısa kalsın.",
+      "Önceki uygulamam başka bir yerde yapıldı, çıkarılacak.",
+      "Galerideki çizgili tasarımın koyu renklisi.",
     ];
     const bytes = (size: number) =>
       Uint8Array.from({ length: size }, () => Math.floor(rand() * 256));
-    const rules = { ...siteDefaults.booking, minLeadHours: 0, horizonDays: 60 };
-    const busy: { start: Date; end: Date }[] = [];
+    const rules = { ...siteDefaults.booking, minLeadHours: 0, horizonDays: 120 };
     const rows: (typeof appointments.$inferInsert)[] = [];
-    const usedCodes = new Set<string>();
 
-    for (let offset = -21; offset <= 14; offset += 1) {
+    for (let offset = -70; offset <= 14; offset += 1) {
       const date = addDays(today, offset);
+      if (filledDays.has(date)) continue;
       const context = {
         weekly: siteDefaults.openingHours
           .weekly as unknown as import("@/features/booking/domain/availability").WeeklyHours,
         rules,
-        now: istanbulDateTime(addDays(today, -30), "00:00"),
+        now: istanbulDateTime(addDays(today, -80), "00:00"),
         busy,
-        closures: closures.map(({ startsAt, endsAt }) => ({ start: startsAt, end: endsAt })),
+        closures,
       };
-      const perDay = 1 + Math.floor(rand() * 3);
+      // Weekends are fuller; the studio slowly gets busier.
+      const weekday = new Date(`${date}T12:00:00Z`).getUTCDay();
+      const base = weekday === 6 ? 3 : weekday === 5 ? 2 : 1;
+      const perDay = offset < 0 ? base + Math.floor(rand() * 2.4) : 1 + Math.floor(rand() * 3);
       for (let index = 0; index < perDay; index += 1) {
-        const service = pick(bookable);
+        const service = pick(popular.length > 0 && rand() < 0.6 ? popular : bookable);
         const slots = booking.slotsForDay(context, date, service.durationMinutes);
         if (slots.length === 0) continue;
         const startsAt = pick(slots);
         const endsAt = addMinutes(startsAt, service.durationMinutes);
         const blockedUntil = addMinutes(endsAt, rules.bufferMinutes);
-        const past = offset < 0;
+        const past = endsAt < now;
         const roll = rand();
         const status = past
-          ? roll < 0.7
+          ? roll < 0.84
             ? "completed"
-            : roll < 0.8
+            : roll < 0.9
               ? "no_show"
               : "cancelled"
           : roll < 0.45
@@ -359,25 +492,31 @@ async function main() {
         let code = generateAppointmentCode(bytes);
         while (usedCodes.has(code)) code = generateAppointmentCode(bytes);
         usedCodes.add(code);
-        const createdAt = addMinutes(startsAt, -60 * 24 * (2 + Math.floor(rand() * 10)));
+        const createdAt = new Date(
+          Math.min(
+            addMinutes(startsAt, -60 * 24 * (2 + Math.floor(rand() * 10))).getTime(),
+            addMinutes(now, -60).getTime(),
+          ),
+        );
+        const customer = pick(customers);
         rows.push({
           code,
-          staffId: expert.id,
+          staffId,
           serviceId: service.id,
           startsAt,
           endsAt,
           blockedUntil,
           status,
-          customerName: pick(customers),
-          customerPhone: `+90532000${String(2000 + rows.length).slice(-4)}`,
-          customerEmail: rand() < 0.4 ? `randevu${String(rows.length + 1)}@example.com` : null,
-          note: rand() < 0.25 ? "Kısa badem form, pastel tonlar düşünüyorum." : null,
+          customerName: customer.name,
+          customerPhone: customer.phone,
+          customerEmail: customer.email,
+          note: rand() < 0.25 ? pick(notes) : null,
           preferredChannel: "whatsapp",
           referenceGalleryItemId: works.length > 0 && rand() < 0.3 ? pick(works).id : null,
           source: rand() < 0.75 ? "online" : "admin",
           confirmedAt:
-            status === "pending" || status === "cancelled" ? null : addMinutes(createdAt, 90),
-          cancelledAt: status === "cancelled" ? addMinutes(startsAt, -60 * 30) : null,
+            status === "pending" || status === "cancelled" ? null : addMinutes(createdAt, 30),
+          cancelledAt: status === "cancelled" ? addMinutes(createdAt, 45) : null,
           cancelledBy: status === "cancelled" ? (rand() < 0.5 ? "customer" : "admin") : null,
           createdAt,
         });
@@ -420,7 +559,92 @@ async function main() {
       utm: index % 3 === 0 ? { source: "instagram", medium: "social" } : null,
       createdAt: daysAgo(Math.floor(rand() * 90)),
     }));
-    await db.insert(leads).values(rows).onConflictDoNothing();
+    // Only into an empty table: the codes carry the year, so a re-run next year would add more.
+    const [existing] = await db.select({ value: count() }).from(leads);
+    if ((existing?.value ?? 0) === 0) await db.insert(leads).values(rows);
+    if (env.DEMO_MODE) await seedGiftAndGroupLeads();
+  }
+
+  /** One sample of each new kind (REQ-029), once. */
+  async function seedGiftAndGroupLeads() {
+    const [existing] = await db
+      .select({ value: count() })
+      .from(leads)
+      .where(inArray(leads.kind, ["gift", "group"]));
+    if ((existing?.value ?? 0) > 0) return;
+    const year = new Date().getFullYear();
+    const { nextLeadCode } = await import("@/features/leads/domain/lead-code");
+    const codes = (await db.select({ code: leads.code }).from(leads)).map((row) => row.code);
+    const giftCode = nextLeadCode(codes, year);
+    const groupCode = nextLeadCode([...codes, giftCode], year);
+    await db.insert(leads).values([
+      {
+        code: giftCode,
+        kind: "gift" as const,
+        status: "new" as const,
+        name: "Burak Ş.",
+        phone: "+905320001101",
+        sourcePath: "/hediye-karti",
+        details: {
+          recipient: "Ece",
+          sender: "Burak",
+          cardMessage: "İyi ki doğdun. Bir saat yalnızca sana.",
+          service: "Kalıcı oje",
+          cardStyle: "gece",
+          delivery: "dijital",
+        },
+        createdAt: daysAgo(2),
+      },
+      {
+        code: groupCode,
+        kind: "group" as const,
+        status: "contacted" as const,
+        name: "Selin Ö.",
+        phone: "+905320001102",
+        message: "Dört kişiyiz, ikimiz yalnızca bakım istiyor.",
+        sourcePath: "/grup-randevusu",
+        details: {
+          occasion: "dogum-gunu",
+          people: "4",
+          date: bookingTime.addDays(bookingTime.istanbulDate(new Date()), 16),
+          dayPart: "afternoon",
+        },
+        createdAt: daysAgo(4),
+      },
+    ]);
+  }
+
+  /** Three people waiting for a day (REQ-027); dates are always ahead when it is filled. */
+  async function seedWaitlist() {
+    if (!env.DEMO_MODE) return;
+    const { addDays, istanbulDate } = bookingTime;
+    const today = istanbulDate(new Date());
+    const [existing] = await db
+      .select({ value: count() })
+      .from(waitlistEntries)
+      .where(sql`${waitlistEntries.date} >= ${today}`);
+    if ((existing?.value ?? 0) > 0) return;
+    const wanted = await db
+      .select({ id: services.id, slug: services.slug })
+      .from(services)
+      .where(inArray(services.slug, ["kalici-oje", "jel-dolgu", "el-boyamasi-nail-art"]));
+    const people = [
+      { customerName: "Can T.", customerPhone: "+905320001201", dayPart: "evening" as const },
+      { customerName: "Zeynep A.", customerPhone: "+905320001202", dayPart: "any" as const },
+      { customerName: "Emre Ç.", customerPhone: "+905320001203", dayPart: "morning" as const },
+    ];
+    await db
+      .insert(waitlistEntries)
+      .values(
+        wanted.map((service, index) => ({
+          ...(people[index % people.length] as (typeof people)[number]),
+          serviceId: service.id,
+          date: addDays(today, 2 + index * 2),
+          note: index === 0 ? "18.00 sonrası her saat olur." : null,
+          createdAt: daysAgo(1 + index),
+        })),
+      )
+      .onConflictDoNothing();
   }
 
   /**
@@ -465,9 +689,11 @@ async function main() {
   await seedServiceRows();
   await seedTestimonialRows();
   await seedColorRows();
+  await seedGuideRows();
   await seedBooking();
   await seedDemoAdmin();
   await seedLeads();
+  await seedWaitlist();
   await seedConsentRecords();
   console.log("✓ Seed tamamlandı");
 }
