@@ -2,6 +2,7 @@ import {
   BookOpen,
   CalendarClock,
   CalendarDays,
+  ChartColumn,
   ExternalLink,
   FileText,
   Hourglass,
@@ -15,6 +16,7 @@ import {
   Scissors,
   Settings,
   ShieldCheck,
+  Users,
 } from "lucide-react";
 import Link from "next/link";
 import type { ReactNode } from "react";
@@ -35,6 +37,8 @@ const links = [
   { href: "/panel/hizmetler", label: "Hizmetler", icon: Scissors, tab: false },
   { href: "/panel/musaitlik", label: "Müsaitlik", icon: CalendarClock, tab: false },
   { href: "/panel/bekleme", label: "Bekleme listesi", icon: Hourglass, tab: false, top: false },
+  { href: "/panel/musteriler", label: "Müşteriler", icon: Users, tab: false, top: false },
+  { href: "/panel/istatistik", label: "İstatistik", icon: ChartColumn, tab: false, top: false },
   { href: "/panel/icerik", label: "İçerik", icon: FileText, tab: false },
   { href: "/panel/rehber", label: "Rehber", icon: BookOpen, tab: false, top: false },
   { href: "/panel/renkler", label: "Renkler", icon: Palette, tab: false, top: false },

@@ -39,6 +39,21 @@ Günün özetidir; randevular arasında açtığınız ekran budur.
 3. Saatte anlaşınca **Randevuya çevir** düğmesine dokunun. Ad ve telefon dolu gelir, randevuyu kaydettiğinizde bekleme kaydı kapanır.
 4. Günü geçen kayıtlar kendiliğinden **Kapanan** sekmesine iner.
 
+## 3b. Müşteriler
+
+1. "Bugün" sayfasındaki **Müşteriler** bölümü, aynı telefonla alınan randevuları tek kişide toplar. Ayrıca kayıt açmanız gerekmez; ilk randevuyla birlikte listede görünür.
+2. Ad ya da telefonun bir bölümüyle arayın. Türkçe harfleri yazmasanız da bulur (örn. "sukru").
+3. Kişinin sayfasında kaç kez geldiği, gelmediği ya da iptal ettiği, en çok yaptırdığı hizmet, randevu notları ve tüm geçmişi durur.
+4. **Yeni randevu** düğmesi elle randevu formunu o kişinin adı ve telefonuyla açar. Randevu ayrıntısındaki **Müşterinin geçmişi** bağlantısı da aynı sayfaya gider.
+5. Müşteri telefonunu değiştirdiyse yeni numarayla ayrı bir kişi olarak görünür.
+
+## 3c. İstatistik
+
+1. **İstatistik** ekranı son sekiz tam haftayı gösterir. Bu hafta, bitince eklenir.
+2. Dört sayı: tamamlanan randevu, randevusuna gelenlerin oranı, gelen müşteri ve birden çok gelen müşteri.
+3. Grafikler haftalık sayıyı, haftanın yoğun günlerini, hizmetlerin payını ve randevuların nasıl sonuçlandığını anlatır. Her grafiğin altındaki **Tablo olarak göster** aynı sayıları liste hâlinde açar.
+4. Sayıların doğru olması için randevu bitince durumunu **Tamamlandı** ya da **Gelmedi** yapın.
+
 ## 4. Müsaitlik
 
 1. **Çalışma saatleri**: her gün için açılış ve kapanış saatini girin. Kapalı günü boş bırakın.

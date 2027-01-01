@@ -52,14 +52,24 @@ const PREPARE = {
       .click();
     await expect(page).toHaveURL(/\/randevu\/yonet\/[A-Za-z0-9_-]{43}\?yeni=1$/);
   },
+  // One waiting for approval: status buttons and every WhatsApp template are on the page.
   "panel-randevu-detay": async (page: Page) => {
     const href = await page
-      .locator('main a[href^="/panel/randevular/"]')
+      .getByRole("region", { name: "Onay bekleyenler" })
+      .locator('a[href^="/panel/randevular/"]')
       .evaluateAll((links) =>
         links
           .map((link) => link.getAttribute("href") ?? "")
           .find((value) => /\/panel\/randevular\/[0-9a-f-]{36}$/.test(value)),
       );
+    if (href) await page.goto(href, { waitUntil: "networkidle" });
+  },
+  // Somebody with a history, not the visitor the booking shot has just made up.
+  "panel-musteri": async (page: Page) => {
+    const regular = page
+      .locator('main a[href^="/panel/musteriler/"]')
+      .filter({ hasText: /(?:[3-9]|\d{2}) ziyaret/ });
+    const href = await regular.first().getAttribute("href");
     if (href) await page.goto(href, { waitUntil: "networkidle" });
   },
 } satisfies Record<string, (page: Page) => Promise<void>>;
@@ -106,6 +116,10 @@ async function capture(browser: Browser, baseURL: string, shot: Shot) {
     reducedMotion: "reduce",
     colorScheme: "light",
     storageState: shot.panel ? ADMIN_STATE : undefined,
+  });
+  // The visitor has already chosen a calm site: no "animations are off" note over the picture.
+  await context.addInitScript(() => {
+    localStorage.setItem("hareket", "kapali");
   });
   const page = await context.newPage();
   await page.goto(shot.yol, { waitUntil: "networkidle" });

@@ -50,9 +50,9 @@ test.describe("designer", () => {
     await page.getByRole("button", { name: "Karıştır" }).click();
     await expect(page).toHaveURL(/\?t=1oo3p-/);
     const code = new URL(page.url()).searchParams.get("t") ?? "";
-    const whatsapp = await page
-      .getByRole("link", { name: "WhatsApp'tan gönder" })
-      .getAttribute("href");
+    const send = page.getByRole("link", { name: "WhatsApp'tan gönder" });
+    await expect(send).toHaveAttribute("href", new RegExp(code)); // follows the address by a render
+    const whatsapp = await send.getAttribute("href");
     const message = new URL(whatsapp ?? "").searchParams.get("text") ?? "";
     expect(message).toContain(`/tasarla?t=${code}`);
     expect(message).not.toContain("₺");

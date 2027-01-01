@@ -17,6 +17,7 @@ import {
   TimeGrid,
 } from "@/features/booking";
 import { ManualAppointmentForm } from "@/features/booking/forms";
+import { getCustomer } from "@/features/insights";
 import {
   listServicesForPanel,
   serviceCategories,
@@ -41,14 +42,16 @@ export default async function NewAppointmentPage({
 }: PageProps<"/panel/randevular/yeni">) {
   const query = await searchParams;
   const waitingId = z.uuid().safeParse(one(query.bekleme)).data;
-  const [settings, services, expert, waiting] = await Promise.all([
+  const customerId = z.uuid().safeParse(one(query.musteri)).data;
+  const now = new Date();
+  const [settings, services, expert, waiting, customer] = await Promise.all([
     getSiteSettings(),
     listServicesForPanel(),
     getBookableStaff(),
     waitingId ? getWaitlistEntry(waitingId) : null,
+    customerId && !waitingId ? getCustomer(customerId, now) : null,
   ]);
   const service = services.find((item) => item.id === one(query.hizmet));
-  const now = new Date();
   const today = istanbulDate(now);
   const context =
     service && expert
@@ -73,6 +76,7 @@ export default async function NewAppointmentPage({
     `/panel/randevular/yeni?${new URLSearchParams({
       ...params,
       ...(waiting ? { bekleme: waiting.id } : {}),
+      ...(customer ? { musteri: customer.id } : {}),
     }).toString()}` as Route;
 
   return (
@@ -89,6 +93,12 @@ export default async function NewAppointmentPage({
       {waiting && (
         <p className="mt-4 rounded-lg bg-info-muted px-4 py-3 font-semibold text-info">
           Bekleme listesinden: {waiting.customerName}. Randevu kaydedilince bekleme kaydı kapanır.
+        </p>
+      )}
+
+      {customer && (
+        <p className="mt-4 rounded-lg bg-info-muted px-4 py-3 font-semibold text-info">
+          Müşteri: {customer.name}. Adı ve telefonu forma hazır yazılır.
         </p>
       )}
 
@@ -172,6 +182,15 @@ export default async function NewAppointmentPage({
                       name: waiting.customerName,
                       phone: formatPhone(waiting.customerPhone),
                       note: waiting.note ?? "",
+                    }
+                  : undefined
+              }
+              customer={
+                customer
+                  ? {
+                      name: customer.name,
+                      phone: formatPhone(customer.phone),
+                      email: customer.email ?? "",
                     }
                   : undefined
               }
