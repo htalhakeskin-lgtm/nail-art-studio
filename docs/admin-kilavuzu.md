@@ -30,6 +30,14 @@ Günün özetidir; randevular arasında açtığınız ekran budur.
 3. **Onay mesajı**, **Hatırlatma** ve **Değişiklik iste** düğmeleri WhatsApp mesajını hazırlar; göndermeden önce düzenleyebilirsiniz. Mesajlarda fiyat ve kampanya bulunmaz.
 4. **Yönetim bağlantısını gönder** düğmesi, müşterinin randevusunu kendisinin erteleyip iptal edebileceği bağlantıyı yeniler ve WhatsApp'ta açar.
 5. Telefonla alınan bir randevu için **Elle randevu** düğmesini kullanın. Yalnızca boş saatler gösterilir.
+6. Tamamlanan randevuda **Yorum iste** düğmesi çıkar. Müşteriye, yalnızca kendisinin yorum yazabileceği bir bağlantı hazırlar; WhatsApp'tan gönderirsiniz.
+
+## 3a. Bekleme listesi
+
+1. Ziyaretçi randevu takviminde dolu bir güne dokununca o gün için sıraya yazılabilir. Kayıtlar **Bekleme listesi** ekranında, güne göre sıralanır.
+2. O gün yer açıldıysa kaydın yanında boş saatler yazar. **WhatsApp'tan haber ver** düğmesi hazır mesajı açar; gönderdikten sonra **Haber verildi** deyin.
+3. Saatte anlaşınca **Randevuya çevir** düğmesine dokunun. Ad ve telefon dolu gelir, randevuyu kaydettiğinizde bekleme kaydı kapanır.
+4. Günü geçen kayıtlar kendiliğinden **Kapanan** sekmesine iner.
 
 ## 4. Müsaitlik
 
@@ -40,9 +48,10 @@ Günün özetidir; randevular arasında açtığınız ekran budur.
 
 ## 5. Talepler
 
-1. İletişim formundan gelen mesajlar burada listelenir. En yenisi en üsttedir.
+1. İletişim formundan gelen mesajlar, **hediye kartı** ve **grup randevusu** istekleri burada listelenir. En yenisi en üsttedir; türü kartın üzerinde yazar.
 2. Bir talebi açın ve müşterinin tercih ettiği kanaldan (WhatsApp, telefon, e-posta) dönün.
 3. Dönüş yaptıktan sonra durumu **Yanıtlandı** yapın. Gerekirse kendinize not düşün.
+4. Hediye kartında sitede ödeme alınmaz. Kartın üzerindeki adlar, mesaj ve renk talepte yazar; tutarı ve teslimi müşteriyle siz konuşursunuz.
 
 ## 6. Galeri
 
@@ -71,16 +80,25 @@ Günün özetidir; randevular arasında açtığınız ekran budur.
 1. **İçerik** bölümünde Hakkında metni, ana sayfadaki "Nasıl ilerliyoruz" adımları ve hijyen kartı düzenlenir.
 2. **Sık sorulan sorular** bu bölümde eklenir, sıralanır ya da gizlenir.
 3. **Yorumlar** ekranında ana sayfadaki müşteri yorumlarını eklersiniz. Gerçek bir yorumu yalnızca müşterinin izniyle ekleyin. Gösterim amaçlı yorumlar "örnek yorum" etiketiyle görünür.
+4. Randevu bağlantısından gelen yorumlar **Randevuyla doğrulandı** etiketi taşır ve gizli gelir. Okuyup **Göster** dediğinizde siteye çıkar. Metnini değiştiremezsiniz, yalnızca gösterir ya da gizlersiniz.
+
+## 8a. Rehber
+
+1. **Rehber** bölümünde bakım ve seçim yazılarını yazarsınız. Listenin ilk sırasındaki yazı sitede büyük görünür; sırayı oklarla değiştirin.
+2. **Kapak çizimi** için sitedeki **Tasarla** sayfasında bir tırnak çizin, **Paylaş** ile bağlantıyı kopyalayıp buraya yapıştırın. Önizleme hemen çıkar.
+3. **İlgili hizmet** seçerseniz yazı o hizmetin sayfasında da önerilir.
+4. **Sitede yayımla** işaretli değilse yazı taslaktır; ziyaretçi göremez.
 
 ## 9. Ayarlar
 
 1. İşletme adı, adres, telefon, WhatsApp numarası, e-posta ve Instagram kullanıcı adı buradan değişir. Site, WhatsApp bağlantıları ve harita bilgisi hemen güncellenir.
 2. **WhatsApp karşılama mesajı**, ziyaretçi WhatsApp düğmesine dokunduğunda hazır gelen ilk cümledir.
 3. **Arama sonuçlarında** bölümü, Google'da sitenizin altında görünen başlık ve açıklamadır.
+4. **Duyuru** sayfasında her sayfanın üstünde çıkan tek cümlelik şeridi açarsınız (örn. tatil günleri). İlk ve son günü girerseniz kendiliğinden açılır ve kapanır. Duyuruyu kapatan ziyaretçiye o ziyarette bir daha gösterilmez.
 
 ## 10. Onay kayıtları ve kişisel veriler
 
-1. **Onay kayıtları** ekranı, iletişim ve randevu formları gönderilirken aydınlatma metninin hangi sürümünün gösterildiğini kanıtlar. Kayıtlar silinmez.
+1. **Onay kayıtları** ekranı, sitedeki formlar gönderilirken aydınlatma metninin hangi sürümünün gösterildiğini kanıtlar. Kayıtlar silinmez.
 2. **CSV indir** düğmesi tüm kayıtları Excel'de açılan bir dosyaya aktarır.
 3. Bir müşteri verilerinin silinmesini isterse geliştiriciye haber verin. Talep ve randevu kayıtları yasal saklama süresine göre ele alınır.
 

@@ -18,6 +18,9 @@ export const rateLimits = {
   panelSignIn: { key: "panel-sign-in", limit: 10, windowSeconds: 900 },
 } as const satisfies Record<string, RateLimitRule>;
 
+/** P-16 Open waiting list entries per phone number (BR-BKL-001) */
+export const MAX_OPEN_WAITLIST_PER_PHONE = 3;
+
 /** P-13 A form filled faster than this is treated as a bot (honeypot timing check). */
 export const MIN_FORM_FILL_MS = 1500;
 

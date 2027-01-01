@@ -1,5 +1,7 @@
 export {
   type ContactFormState,
+  requestGiftCard,
+  requestGroupVisit,
   saveLeadNote,
   saveLeadNoteForm,
   sendContactMessage,
@@ -13,6 +15,7 @@ export {
   preferredChannelLabel,
   preferredChannelLabels,
 } from "./contact-fields";
+export { leadDetailRows, leadKindLabel, leadKindLabels } from "./domain/details";
 export { formatLeadCode, isLeadCode, nextLeadCode } from "./domain/lead-code";
 export {
   countLeadsByStatus,

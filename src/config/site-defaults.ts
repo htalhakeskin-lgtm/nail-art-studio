@@ -40,6 +40,15 @@ export const siteDefaults = {
   pricing: { display: "contact" },
   booking: BOOKING_DEFAULTS,
   social: { instagram: "bahadirkarasunails", facebook: "", linkedin: "", youtube: "" },
+  // Ready but switched off: the owner turns it on in Ayarlar → Duyuru şeridi (REQ-030).
+  announcement: {
+    enabled: false,
+    text: "Yeni: tırnağınızı ekranda tasarlayın, randevunuza ekleyin.",
+    href: "/tasarla",
+    linkLabel: "Tasarla",
+    startsOn: "",
+    endsOn: "",
+  },
   theme: { preset: "studyo-galeri" },
   features: { appointments: true, blog: false, newsletter: false },
   seo: {

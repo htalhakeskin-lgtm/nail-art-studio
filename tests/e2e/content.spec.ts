@@ -33,7 +33,7 @@ test.describe("FAQ page", () => {
     await expect(page.getByText("Genellikle 2–3 hafta.")).toBeVisible();
 
     // Hidden in the seed: never on the page, never in the structured data.
-    await expect(page.getByText("Hediye çeki var mı?")).toHaveCount(0);
+    await expect(page.getByText("Yaz döneminde kapalı olduğunuz günler var mı?")).toHaveCount(0);
     const structured = await page.locator('script[type="application/ld+json"]').allTextContents();
     const faqPage = structured
       .map((text) => JSON.parse(text) as { "@type"?: string; mainEntity?: { name: string }[] })

@@ -447,3 +447,8 @@ body:has(.drawer[open]) {
 html[data-motion="full"] .board-count {
   animation: count-in 420ms var(--ease-move);
 }
+
+/* A notice closed in this visit (announcement-bar.tsx, motion-script.tsx). */
+html[data-duyuru] .announcement {
+  display: none;
+}

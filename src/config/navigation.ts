@@ -19,5 +19,8 @@ export const exploreNav: readonly NavItem[] = [
   { href: "/hizmet-bul", label: "Hizmet bul" },
   { href: "/renkler", label: "Renk kütüphanesi" },
   { href: "/ilham-panom", label: "İlham panom" },
+  { href: "/rehber", label: "Rehber" },
+  { href: "/hediye-karti", label: "Hediye kartı" },
+  { href: "/grup-randevusu", label: "Grup randevusu" },
   { href: "/sss", label: "Sık sorulan sorular" },
 ];

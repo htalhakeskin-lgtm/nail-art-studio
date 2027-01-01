@@ -18,7 +18,8 @@ vi.mock("@/server/request", async (importOriginal) => ({
 const { db } = await import("@/server/db/client");
 const { actionRateLimits, auditLogs, consentRecords, demoOutbox } =
   await import("@/server/db/schema");
-const { saveLeadNote, sendContactMessage, updateLeadStatus } = await import("@/features/leads");
+const { requestGiftCard, requestGroupVisit, saveLeadNote, sendContactMessage, updateLeadStatus } =
+  await import("@/features/leads");
 
 /** A person who took ten seconds to fill the form, sent with the hidden spam-guard fields. */
 const visitor = (overrides: Record<string, unknown> = {}) => ({
@@ -68,7 +69,7 @@ describe("sendContactMessage (UC-07)", () => {
     expect(consents[0]).toMatchObject({
       kind: "information_notice",
       source: "contactForm",
-      textVersion: "kvkk-1.0+form-1.0",
+      textVersion: "kvkk-1.1+form-1.1",
       subjectRef: lead?.id,
     });
     expect(consents[0]?.ipHash).not.toContain("198.51.100"); // never the raw IP
@@ -128,6 +129,55 @@ describe("sendContactMessage (UC-07)", () => {
     }
     expect(await sendContactMessage(visitor())).toMatchObject({ ok: false, code: "rateLimited" });
     expect(await db.select().from(leads)).toHaveLength(5);
+  });
+});
+
+describe("gift card and group requests (REQ-029)", () => {
+  const gift = (overrides: Record<string, unknown> = {}) => ({
+    ...visitor(),
+    recipient: "Ece",
+    sender: "Burak",
+    cardMessage: "İyi ki doğdun.",
+    serviceId: "",
+    cardStyle: "gece" as const,
+    delivery: "dijital" as const,
+    note: "",
+    ...overrides,
+  });
+  const group = (overrides: Record<string, unknown> = {}) => ({
+    ...visitor(),
+    occasion: "dogum-gunu" as const,
+    people: "4",
+    date: "",
+    dayPart: "any" as const,
+    note: "",
+    ...overrides,
+  });
+
+  it("lands in the same inbox with its kind and details, without an amount", async () => {
+    expect((await requestGiftCard(gift())).ok).toBe(true);
+    expect((await requestGroupVisit(group())).ok).toBe(true);
+    const rows = await db.select().from(leads).orderBy(leads.code);
+    expect(rows.map((row) => [row.kind, row.sourcePath])).toEqual([
+      ["gift", "/hediye-karti"],
+      ["group", "/grup-randevusu"],
+    ]);
+    expect(rows[0]?.details).toMatchObject({ recipient: "Ece", cardStyle: "gece" });
+    expect(JSON.stringify(rows[0]?.details)).not.toMatch(/₺|amount|tutar/i);
+    expect((await db.select().from(consentRecords)).map((row) => row.source).sort()).toEqual([
+      "giftForm",
+      "groupForm",
+    ]);
+  });
+
+  it("refuses an unknown service, a past day, one person and thirteen", async () => {
+    expect(await requestGiftCard(gift({ serviceId: crypto.randomUUID() }))).toMatchObject({
+      ok: false,
+    });
+    for (const bad of [{ date: "2020-01-01" }, { people: "1" }, { people: "13" }]) {
+      expect(await requestGroupVisit(group(bad))).toMatchObject({ code: "validation" });
+    }
+    expect(await db.select().from(leads)).toHaveLength(0);
   });
 });
 

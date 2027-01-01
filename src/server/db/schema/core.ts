@@ -35,6 +35,8 @@ export const siteSettings = pgTable(
     pricing: jsonb().$type<Record<string, unknown>>().notNull().default({ display: "contact" }),
     // P-01…P-07 booking parameters (src/config/booking.ts); empty = defaults.
     booking: jsonb().$type<Record<string, unknown>>().notNull().default({}),
+    // Dated notice above the header (BR-DYR-001); empty = off.
+    announcement: jsonb().$type<Record<string, unknown>>().notNull().default({}),
     maintenanceMode: boolean().notNull().default(false),
     ...version,
     ...timestamps,
@@ -48,12 +50,14 @@ export const leads = pgTable(
   {
     id: id(),
     code: text().notNull(),
-    kind: text().notNull(), // contact, quote, callback, appointmentRequest…
+    kind: text().notNull(), // contact, callback, gift, group (src/config/leads.ts)
     status: text({ enum: LEAD_STATUSES }).notNull().default("new"),
     name: text().notNull(),
     phone: text(), // E.164
     email: text(),
     message: text(),
+    /** Answers that belong to the kind: gift card texts, group size… (REQ-029). */
+    details: jsonb().$type<Record<string, string>>(),
     preferredChannel: text(),
     sourcePath: text(),
     utm: jsonb().$type<Record<string, string>>(),

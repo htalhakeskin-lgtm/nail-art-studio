@@ -9,6 +9,8 @@ import { Textarea } from "@/components/ui/textarea";
 import { ruleMessages } from "@/config/rules";
 import {
   getLeadForPanel,
+  leadDetailRows,
+  leadKindLabel,
   leadStatuses,
   leadStatusLabels,
   markLeadRead,
@@ -45,6 +47,7 @@ export default async function LeadDetailPage({
   const { lead, consents, messages } = found;
   if (!lead.readAt) await markLeadRead(lead.id, new Date());
 
+  const details = leadDetailRows(lead.details);
   const settings = await getSiteSettings();
   const saved = typeof query.kaydedildi === "string" ? savedMessages[query.kaydedildi] : undefined;
   const error =
@@ -53,14 +56,14 @@ export default async function LeadDetailPage({
         ? ruleMessages[query.hata as keyof typeof ruleMessages]
         : "İşlem tamamlanamadı."
       : undefined;
-  const reply = `Merhaba, ${settings.company.name} olarak ${lead.code} numaralı mesajınız için yazıyoruz.`;
+  const reply = `Merhaba, ${settings.company.name} olarak ${lead.code} numaralı talebiniz için yazıyoruz.`;
 
   return (
     <>
       <Breadcrumbs items={[{ label: "Talepler", href: "/panel/talepler" }]} current={lead.code} />
       <h1 className="mt-4 text-3xl font-bold break-words">{lead.name}</h1>
       <p className="mt-1 text-sm text-muted-foreground tabular-nums">
-        {lead.code} · {formatDateTime(lead.createdAt)}
+        {leadKindLabel(lead.kind)} · {lead.code} · {formatDateTime(lead.createdAt)}
         {lead.sourcePath && ` · Sayfa: ${lead.sourcePath}`}
       </p>
 
@@ -84,9 +87,19 @@ export default async function LeadDetailPage({
       <div className="mt-6 grid gap-6 lg:grid-cols-[1.4fr_1fr]">
         <section aria-labelledby="mesaj" className="rounded-xl border bg-surface p-5">
           <h2 id="mesaj" className="font-sans text-sm font-bold">
-            Mesaj
+            {details.length > 0 ? leadKindLabel(lead.kind) : "Mesaj"}
           </h2>
-          <p className="mt-2 break-words whitespace-pre-line">{lead.message}</p>
+          {details.length > 0 && (
+            <dl className="mt-3 grid gap-x-6 gap-y-3 border-b pb-4 sm:grid-cols-2">
+              {details.map((row) => (
+                <div key={row.label}>
+                  <dt className="text-sm text-muted-foreground">{row.label}</dt>
+                  <dd className="font-semibold break-words">{row.value}</dd>
+                </div>
+              ))}
+            </dl>
+          )}
+          {lead.message && <p className="mt-3 break-words whitespace-pre-line">{lead.message}</p>}
           {lead.preferredChannel && (
             <p className="mt-4 text-sm">
               Tercih ettiği dönüş: <strong>{preferredChannelLabel(lead.preferredChannel)}</strong>

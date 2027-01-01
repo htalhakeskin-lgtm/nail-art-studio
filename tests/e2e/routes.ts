@@ -22,6 +22,11 @@ export const publicRoutes = [
   "/hizmet-bul",
   "/hizmet-bul?istek=renk&yer=el&tirnak=saglam&sure=rahat",
   "/ilham-panom",
+  "/rehber",
+  "/rehber/ellerini-iste-kullananlar-icin", // longest title
+  "/hediye-karti",
+  "/grup-randevusu",
+  "/bekleme-listesi?hizmet=kalici-oje",
   "/hakkinda",
   "/sss",
   "/iletisim",
@@ -46,6 +51,7 @@ export const panelRoutes = [
   "/panel/randevular",
   "/panel/randevular?gorunum=hafta",
   "/panel/randevular/yeni",
+  "/panel/bekleme",
   "/panel/talepler",
   "/panel/hizmetler",
   "/panel/musaitlik",
@@ -58,10 +64,13 @@ export const panelRoutes = [
   "/panel/icerik/hijyen",
   "/panel/renkler",
   "/panel/renkler/yeni",
+  "/panel/rehber",
+  "/panel/rehber/yeni",
   "/panel/yorumlar",
   "/panel/yorumlar/yeni",
   "/panel/onaylar",
   "/panel/ayarlar",
+  "/panel/ayarlar/duyuru",
   "/panel/demo-kutusu",
 ] as const;
 

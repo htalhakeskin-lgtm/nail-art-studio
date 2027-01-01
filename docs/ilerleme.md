@@ -1,10 +1,10 @@
 # İlerleme — Nail Art Studios · Bahadır Karasu
 
-> **Son güncelleme:** 2026-12-30 · **Faz:** 4 (ikinci tur, D-13…D-16) · **Sıradaki:** D-15
+> **Son güncelleme:** 2027-01-01 · **Faz:** 4 (ikinci tur, D-13…D-16) · **Sıradaki:** D-16
 
 ## Şu an
 
-- **Etkin dilim:** D-14 "Tasarla, renkler, pano, hizmet bul"
+- **Etkin dilim:** D-15 "Bekleme listesi, doğrulanmış yorum, hediye / grup, duyuru, rehber"
 - **İkinci tur (2026-12-30):** Kullanıcı daha unisex bir tema, animasyon ve rakip analiziyle çok daha kapsamlı bir site istedi (tam yetki, bitene kadar durma). Kararlar K-45…K-48, kapsam REQ-023…033; dört dilim, dört PR.
 - **İlk tur sonu:** Faz 7 portfolyo: 15 ekran görüntüsü (`pnpm screenshots`; randevu akışı ve panel randevu detayı için adlandırılmış hazırlık adımları), 3 mockup + LinkedIn varyantları, `portfolyo/portfolyo.md` (ölçülmüş rakamlar, 2026-10-23), README kapak ve öne çıkanlar. Çekimde görülen sorun düzeltildi: panel üst menüsü 1440 px'te iki satıra bölünüyordu → menü 1024 px'ten itibaren, seyrek kullanılan Onaylar / Demo kutusu yalnızca "Bugün" listesinde, logo ve kullanıcı adı geniş ekranda tam
 - **Faz 8:** "Sisteme taşı" işaretli 57 ders 24 başlıkta toplanıp web-proje `DERSLER.md` tablosuna **Öneri** olarak eklendi (D-012…D-035) ve kalibrasyon tablosuna bu proje yazıldı. Standartlar, iskelet ve şablonlar değiştirilmedi.
@@ -55,12 +55,17 @@
 | D-12 | Cila + kalite paketi | CSS hareket (kolaj, kaydırmayla belirme, tutamaç), yazı tipi kırpma, `client` / `forms` girişleri, galeri 12'şerli, Lighthouse CI + bütçeler, panel `error` / `loading`, randevu iskeleti, bölüm hata sınırı, kaydedilmemiş değişiklik uyarısı (REQ-022, K-43) | M | P1 | ✅ | ✅ 360 / 1280 | 3 e2e + Lighthouse CI |
 | D-13 | "Kobalt Atölye": tema + hareket + bağımlılıklar | Yeni token'lar, yazı tipi, logo ve ikonlar, tüm herkese açık sayfalar + panel; hareket katmanı (21-hareket); 8 yeni eser, ojesiz bakım hizmeti, "Tırnağın cinsiyeti yok"; standart kopyası ve bağımlılık güncellemesi; tarihe bağlı testler (K-45, K-46, K-48) | L | P1 | ✅ | ✅ 390 / 1440 | `motion`, `interaction`, `gorsel-kalitesi` e2e; renk çiftleri |
 | D-14 | Tasarla, renkler, pano, hizmet bul | REQ-023…026; `polish_colors`, `appointments.design` (`0010`) | L | P1 | ✅ | | |
-| D-15 | Bekleme listesi, doğrulanmış yorum, hediye / grup, duyuru, rehber, hatırlama | REQ-027…032; `waitlist_entries`, `guides`, ek sütunlar (`0011`) | L | P1 | ☐ | | |
+| D-15 | Bekleme listesi, doğrulanmış yorum, hediye / grup, duyuru, rehber, hatırlama | REQ-027…032; `waitlist_entries`, `guides`, ek sütunlar (`0011`) | L | P1 | ✅ | ✅ 390 / 1440 | `waitlist`, `reviews`, `guides` entegrasyon; `engagement` e2e |
 | D-16 | Panel müşteriler + istatistik, kılavuz, portfolyo | REQ-033; admin kılavuzu, ekran görüntüleri, kalite kapıları | M | P1 | ☐ | | |
 
 **P1 onaylanmazsa:** D-10 yalnızca P0 parçalarıyla (seçki + öncesi / sonrası bölümü) D-08'e katılır; REQ-011…022 P2'ye iner.
 
 ## Etkin dilim planı
+
+**D-15 — Bekleme listesi, doğrulanmış yorum, hediye / grup, duyuru, rehber, hatırlama** (✅ 2027-01-01)
+- Kabul kriterleri: REQ-027…032. Kapalı gün sıraya alınmaz; aynı kişi aynı güne iki kez yazılamaz; yorum yalnızca tamamlanan randevudan gelir ve gizli başlar; taslak yazı sitede ve site haritasında yok; duyuru aralığı dışında görünmez; kutu işaretlenmeden cihaza hiçbir şey yazılmaz.
+- Dosyalar: `src/features/{waitlist,guides}/`, `src/features/testimonials/review-*.ts`, `src/features/leads/{request-fields,domain/details}.ts`, `src/features/site/domain/announcement.ts`, `src/app/(site)/{bekleme-listesi,hediye-karti,grup-randevusu,rehber}/`, `src/app/panel/(app)/{bekleme,rehber,ayarlar/duyuru}/`, `drizzle/0011_waitlist_guides_and_reviews.sql`, `scripts/seed.ts`.
+- Testler: `waitlist`, `reviews`, `guides`, `lead-actions` (entegrasyon), `announcement`, `details`, `public-name`, `messages`, `reading-time`, `saved-details` (birim), `engagement.spec.ts`; yeni yollar `routes.ts`'te.
 
 **D-14 — Tasarla, renkler, pano, hizmet bul** (✅ 2026-12-30)
 - Kabul kriterleri: REQ-023…026. Tasarım adreste taşınır ve bozuk kod hata vermez; renk süzgeci adreste; hizmet bulucu JavaScript olmadan sonuca ulaşır; pano sunucuya hiçbir şey göndermez; çizim randevuda ve panelde görünür.

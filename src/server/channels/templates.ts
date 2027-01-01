@@ -15,6 +15,23 @@ const templates = {
     text: (d: { code: string; companyName: string }) =>
       `Merhaba,\n\n${d.companyName} olarak talebinizi aldık. Talep numaranız: ${d.code}. En kısa sürede size dönüş yapacağız.`,
   },
+  waitlistJoinedBusiness: {
+    subject: (d: { serviceName: string; day: string; dayPart: string }) =>
+      `Bekleme listesi: ${d.day}`,
+    text: (d: { serviceName: string; day: string; dayPart: string }) =>
+      [
+        "Dolu bir gün için bekleme listesine yeni bir kayıt geldi.",
+        `Hizmet: ${d.serviceName}`,
+        `Gün: ${d.day}`,
+        `Saat dilimi: ${d.dayPart}`,
+        "Ayrıntılar için panelde Bekleme listesi bölümünü açın.",
+      ].join("\n"),
+  },
+  reviewReceivedBusiness: {
+    subject: (d: { code: string }) => `Yeni yorum: ${d.code}`,
+    text: (d: { code: string }) =>
+      `${d.code} kodlu randevunun sahibi bir yorum yazdı. Sitede görünmesi için panelde Yorumlar bölümünden onaylayın.`,
+  },
   appointmentRequestedBusiness: {
     subject: (d: { code: string; serviceName: string; when: string; status: string }) =>
       `Yeni randevu: ${d.code}`,

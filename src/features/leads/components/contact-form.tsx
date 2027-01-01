@@ -1,19 +1,19 @@
 "use client";
 
 import { Send } from "lucide-react";
-import Link from "next/link";
 import { useActionState } from "react";
 
 import { FormField } from "@/components/common/form-field";
+import { PrivacyNote } from "@/components/common/privacy-note";
+import { RememberDetails } from "@/components/common/remember-details";
 import { SpamGuard } from "@/components/common/spam-guard";
 import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { useFormCheck } from "@/lib/use-form-check";
-import { cn } from "@/lib/utils";
 
 import { type ContactFormState, submitContactForm } from "../actions";
-import { contactFormValues, PREFERRED_CHANNELS, preferredChannelLabels } from "../contact-fields";
+import { contactFormValues } from "../contact-fields";
+import { PersonFields } from "./person-fields";
 
 /**
  * UC-07 contact form (SCR-010). Checked with the server's schema before sending; typed text
@@ -32,7 +32,6 @@ export function ContactForm({ sourcePath = "/iletisim" }: { sourcePath?: string 
   const values = state.values;
   const serverErrors = state.error?.fieldErrors;
   const errorFor = (name: string) => clientErrors[name] ?? serverErrors?.[name]?.[0];
-  const channelError = errorFor("preferredChannel");
 
   return (
     <form action={action} {...formProps} className="relative space-y-5">
@@ -44,71 +43,7 @@ export function ContactForm({ sourcePath = "/iletisim" }: { sourcePath?: string 
       <SpamGuard />
       <input type="hidden" name="sourcePath" value={sourcePath} />
 
-      <FormField name="name" label="Adınız" error={errorFor("name")}>
-        {(control) => (
-          <Input {...control} defaultValue={values?.name} autoComplete="name" maxLength={80} />
-        )}
-      </FormField>
-
-      <div className="grid gap-5 sm:grid-cols-2">
-        <FormField
-          name="phone"
-          label="Telefon"
-          hint="WhatsApp ya da telefonla dönüş için"
-          error={errorFor("phone")}
-        >
-          {(control) => (
-            <Input
-              {...control}
-              type="tel"
-              inputMode="tel"
-              autoComplete="tel"
-              placeholder="0532 123 45 67"
-              defaultValue={values?.phone}
-            />
-          )}
-        </FormField>
-        <FormField name="email" label="E-posta" hint="İsteğe bağlı" error={errorFor("email")}>
-          {(control) => (
-            <Input
-              {...control}
-              type="email"
-              inputMode="email"
-              autoComplete="email"
-              defaultValue={values?.email}
-            />
-          )}
-        </FormField>
-      </div>
-
-      <fieldset aria-describedby={channelError ? "alan-preferredChannel-hata" : undefined}>
-        <legend className="text-sm font-semibold">Size nasıl dönelim?</legend>
-        <div className="mt-2 flex flex-wrap gap-2">
-          {PREFERRED_CHANNELS.map((channel) => (
-            <label
-              key={channel}
-              className={cn(
-                "inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-md border bg-surface px-4 text-sm font-semibold has-checked:border-transparent has-checked:bg-primary has-checked:text-primary-foreground has-focus-visible:outline-2 has-focus-visible:outline-ring",
-                channelError && "border-danger",
-              )}
-            >
-              <input
-                type="radio"
-                name="preferredChannel"
-                value={channel}
-                defaultChecked={(values?.preferredChannel ?? "whatsapp") === channel}
-                className="size-4 accent-brand"
-              />
-              {preferredChannelLabels[channel]}
-            </label>
-          ))}
-        </div>
-        {channelError && (
-          <p id="alan-preferredChannel-hata" className="mt-2 text-sm font-semibold text-danger">
-            {channelError}
-          </p>
-        )}
-      </fieldset>
+      <PersonFields values={values} errorFor={errorFor} />
 
       <FormField
         name="message"
@@ -121,13 +56,8 @@ export function ContactForm({ sourcePath = "/iletisim" }: { sourcePath?: string 
         )}
       </FormField>
 
-      <p className="text-sm text-muted-foreground">
-        Gönderdiğiniz bilgiler talebinizi yönetmek amacıyla işlenir. Ayrıntılar için{" "}
-        <Link href="/kvkk" className="font-semibold text-brand underline underline-offset-2">
-          KVKK Aydınlatma Metni
-        </Link>
-        &apos;ni inceleyebilirsiniz.
-      </p>
+      <RememberDetails />
+      <PrivacyNote purpose="talebinizi yönetmek" />
 
       <Button type="submit" size="lg" disabled={pending} className="w-full sm:w-auto">
         <Send aria-hidden="true" />

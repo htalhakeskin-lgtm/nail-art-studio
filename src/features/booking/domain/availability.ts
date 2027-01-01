@@ -97,7 +97,8 @@ export function slotsForDay(
   return slots;
 }
 
-export type DayAvailability = { date: string; slots: number };
+/** `full`: the studio is open that day and the service would fit, but every start is taken. */
+export type DayAvailability = { date: string; slots: number; full: boolean };
 
 /** Every day in the booking window with its number of free slots (the day strip). */
 export function daysWithAvailability(
@@ -107,7 +108,10 @@ export function daysWithAvailability(
   const { first, last } = bookingWindow(context.now, context.rules);
   const days: DayAvailability[] = [];
   for (let date = first; date <= last; date = addDays(date, 1)) {
-    days.push({ date, slots: slotsForDay(context, date, durationMinutes).length });
+    const slots = slotsForDay(context, date, durationMinutes).length;
+    const full =
+      slots === 0 && slotsForDay({ ...context, busy: [] }, date, durationMinutes).length > 0;
+    days.push({ date, slots, full });
   }
   return days;
 }

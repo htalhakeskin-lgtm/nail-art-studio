@@ -78,6 +78,13 @@
       "when": 1798662374336,
       "tag": "0010_colors_and_design",
       "breakpoints": true
+    },
+    {
+      "idx": 11,
+      "version": "7",
+      "when": 1798664872444,
+      "tag": "0011_waitlist_guides_and_reviews",
+      "breakpoints": true
     }
   ]
 }

@@ -14,18 +14,21 @@ const noon = (date: string) => new Date(`${date}T12:00:00Z`);
 /**
  * Day strip (K-35): every day of the booking window; days without a free slot are shown but
  * cannot be chosen (dashed, struck through — readable, never faded below AA). Each free day is
- * a plain link, so choosing works without JavaScript.
+ * a plain link, so choosing works without JavaScript. With `waitlistHrefFor`, a full day leads
+ * to the waiting list instead of nowhere (REQ-027).
  */
 export function DayStrip({
   days,
   today,
   chosen,
   hrefFor,
+  waitlistHrefFor,
 }: {
   days: readonly DayAvailability[];
   today: string;
   chosen: string | undefined;
   hrefFor: (date: string) => Route;
+  waitlistHrefFor?: (date: string) => Route;
 }) {
   const box =
     "flex h-20 w-16 shrink-0 snap-start flex-col items-center justify-center gap-0.5 rounded-lg border";
@@ -50,7 +53,25 @@ export function DayStrip({
         );
         return (
           <li key={day.date}>
-            {day.slots === 0 ? (
+            {day.full && waitlistHrefFor ? (
+              <Link
+                href={waitlistHrefFor(day.date)}
+                prefetch={false}
+                aria-label={`${formatDate(date, "withWeekday")}, dolu: bekleme listesine yazılın`}
+                className={cn(
+                  box,
+                  "border-dashed border-input text-muted-foreground hover:bg-surface-muted hover:text-foreground",
+                )}
+              >
+                <span className="text-xs font-semibold">
+                  {day.date === today ? "Bugün" : weekdayShort.format(date)}
+                </span>
+                <span className="font-display text-2xl leading-none tabular-nums">
+                  {date.getUTCDate()}
+                </span>
+                <span className="text-xs font-bold">Dolu</span>
+              </Link>
+            ) : day.slots === 0 ? (
               <span
                 aria-label={label}
                 role="img"

@@ -1,5 +1,6 @@
 import { MessageCircle } from "lucide-react";
 import type { Metadata } from "next";
+import Link from "next/link";
 
 import { PageHeader } from "@/components/common/page-header";
 import { JsonLd } from "@/components/common/safe-html";
@@ -29,7 +30,11 @@ export default async function FaqPage() {
         lead={
           <p>
             Randevu, uygulamalar, bakım ve hijyen hakkında en çok sorulanlar. Cevabını bulamadığınız
-            soruyu WhatsApp&apos;tan sorabilirsiniz.
+            soruyu WhatsApp&apos;tan sorabilir, uzun cevaplar için{" "}
+            <Link href="/rehber" className="font-semibold text-brand underline underline-offset-4">
+              rehbere
+            </Link>{" "}
+            bakabilirsiniz.
           </p>
         }
       />

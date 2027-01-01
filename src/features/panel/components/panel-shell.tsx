@@ -1,8 +1,10 @@
 import {
+  BookOpen,
   CalendarClock,
   CalendarDays,
   ExternalLink,
   FileText,
+  Hourglass,
   Images,
   Inbox,
   LayoutDashboard,
@@ -32,7 +34,9 @@ const links = [
   // The phone tab bar has five slots; the rest are linked from the overview page.
   { href: "/panel/hizmetler", label: "Hizmetler", icon: Scissors, tab: false },
   { href: "/panel/musaitlik", label: "Müsaitlik", icon: CalendarClock, tab: false },
+  { href: "/panel/bekleme", label: "Bekleme listesi", icon: Hourglass, tab: false, top: false },
   { href: "/panel/icerik", label: "İçerik", icon: FileText, tab: false },
+  { href: "/panel/rehber", label: "Rehber", icon: BookOpen, tab: false, top: false },
   { href: "/panel/renkler", label: "Renkler", icon: Palette, tab: false, top: false },
   { href: "/panel/yorumlar", label: "Yorumlar", icon: Quote, tab: false },
   { href: "/panel/onaylar", label: "Onaylar", icon: ShieldCheck, tab: false, top: false },

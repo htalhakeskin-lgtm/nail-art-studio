@@ -2,6 +2,8 @@ import { z } from "zod";
 
 import { toE164TR } from "@/lib/phone";
 
+import { announcementSchema } from "./schemas";
+
 const phone = (label: string) =>
   z
     .string()
@@ -81,4 +83,52 @@ export function businessSettingsValues(formData: FormData): BusinessSettingsValu
     return typeof value === "string" ? value : "";
   };
   return Object.fromEntries(FIELDS.map((key) => [key, text(key)])) as BusinessSettingsValues;
+}
+
+export const ANNOUNCEMENT_TEXT_MAX = 140;
+
+/** SCR-110 "Duyuru şeridi" (REQ-030, BR-DYR-001). */
+export const announcementFormSchema = z
+  .object({
+    enabled: z.boolean(),
+    text: z
+      .string()
+      .trim()
+      .max(ANNOUNCEMENT_TEXT_MAX, `En fazla ${String(ANNOUNCEMENT_TEXT_MAX)} karakter.`),
+    href: announcementSchema.shape.href,
+    linkLabel: z.string().trim().max(30, "En fazla 30 karakter."),
+    startsOn: z.union([z.iso.date("Geçerli bir gün seçin."), z.literal("")]),
+    endsOn: z.union([z.iso.date("Geçerli bir gün seçin."), z.literal("")]),
+  })
+  .superRefine((value, ctx) => {
+    if (value.enabled && value.text.length < 5) {
+      ctx.addIssue({ code: "custom", path: ["text"], message: "Duyuru metnini yazın." });
+    }
+    if (value.startsOn && value.endsOn && value.endsOn < value.startsOn) {
+      ctx.addIssue({
+        code: "custom",
+        path: ["endsOn"],
+        message: "Son gün, ilk günden önce olamaz.",
+      });
+    }
+    if (value.href && value.linkLabel.length < 2) {
+      ctx.addIssue({ code: "custom", path: ["linkLabel"], message: "Bağlantının yazısını girin." });
+    }
+  });
+
+export type AnnouncementValues = z.input<typeof announcementFormSchema> & { href: string };
+
+export function announcementValues(formData: FormData): AnnouncementValues {
+  const text = (name: string) => {
+    const value = formData.get(name);
+    return typeof value === "string" ? value : "";
+  };
+  return {
+    enabled: formData.get("enabled") === "on",
+    text: text("text"),
+    href: text("href"),
+    linkLabel: text("linkLabel"),
+    startsOn: text("startsOn"),
+    endsOn: text("endsOn"),
+  };
 }

@@ -36,18 +36,24 @@ const read = (formData: FormData) => {
   };
 };
 
-/** UC-05: the customer part of a booking taken by phone or DM. Starts confirmed. */
+/**
+ * UC-05: the customer part of a booking taken by phone or DM. Starts confirmed. `waiting` fills
+ * it from a waiting list entry, which closes when the booking is saved (REQ-027).
+ */
 export function ManualAppointmentForm({
   serviceId,
   startsAt,
+  waiting,
 }: {
   serviceId: string;
   startsAt: string;
+  waiting?: { id: string; name: string; phone: string; note: string } | undefined;
 }) {
   const [state, action, pending] = useActionState<ManualFormState, FormData>(
     submitManualAppointment,
     {},
   );
+  const values: Record<string, string> | undefined = state.values ?? waiting;
   const [clientErrors, setClientErrors] = useState<Record<string, string>>({});
   const errorFor = (name: string) => clientErrors[name] ?? state.error?.fieldErrors?.[name]?.[0];
 
@@ -73,8 +79,9 @@ export function ManualAppointmentForm({
       )}
       <input type="hidden" name="serviceId" value={serviceId} />
       <input type="hidden" name="startsAt" value={startsAt} />
+      {waiting && <input type="hidden" name="waitlistEntryId" value={waiting.id} />}
       <FormField name="name" label="Müşteri adı" error={errorFor("name")}>
-        {(control) => <Input {...control} defaultValue={state.values?.name} maxLength={80} />}
+        {(control) => <Input {...control} defaultValue={values?.name} maxLength={80} />}
       </FormField>
       <div className="grid gap-4 sm:grid-cols-2">
         <FormField name="phone" label="Telefon" error={errorFor("phone")}>
@@ -84,13 +91,13 @@ export function ManualAppointmentForm({
               type="tel"
               inputMode="tel"
               placeholder="0532 123 45 67"
-              defaultValue={state.values?.phone}
+              defaultValue={values?.phone}
             />
           )}
         </FormField>
         <FormField name="email" label="E-posta" hint="İsteğe bağlı" error={errorFor("email")}>
           {(control) => (
-            <Input {...control} type="email" inputMode="email" defaultValue={state.values?.email} />
+            <Input {...control} type="email" inputMode="email" defaultValue={values?.email} />
           )}
         </FormField>
       </div>
@@ -101,7 +108,7 @@ export function ManualAppointmentForm({
         error={errorFor("note")}
       >
         {(control) => (
-          <Textarea {...control} rows={3} maxLength={500} defaultValue={state.values?.note} />
+          <Textarea {...control} rows={3} maxLength={500} defaultValue={values?.note} />
         )}
       </FormField>
       <Button type="submit" size="lg" disabled={pending}>

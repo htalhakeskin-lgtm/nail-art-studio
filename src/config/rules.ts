@@ -21,6 +21,11 @@ export const ruleMessages = {
   "BR-GLR-002": "Dosya JPEG, PNG ya da WebP olmalı ve 10 MB'ı geçmemeli.",
   "BR-GLR-003": "Gerçek müşteri işi, müşteri izni işaretlenmeden yayımlanamaz.",
   "BR-RNK-001": "Bu adda bir renk zaten var. Lütfen farklı bir ad girin.",
+  "BR-BKL-001":
+    "Bu telefonla açık bekleme kaydınız var. Değişiklik için WhatsApp'tan yazabilirsiniz.",
+  "BR-BKL-002": "Bu gün için sıraya yazılamıyor. Lütfen açık olduğumuz başka bir gün seçin.",
+  "BR-YRM-001": "Yorum yalnızca tamamlanan randevunun bağlantısından ve bir kez yazılabilir.",
+  "BR-RHB-001": "Bu kısa ad başka bir yazıda kullanılıyor. Lütfen farklı bir başlık girin.",
   "BR-TLP-001": "Lütfen adınızı ve telefon ya da e-posta bilgilerinizden birini girin.",
 } as const satisfies Record<`BR-${string}`, string>;
 

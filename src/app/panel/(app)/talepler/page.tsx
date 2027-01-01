@@ -28,8 +28,8 @@ export default async function LeadsPage({ searchParams }: PageProps<"/panel/tale
     <>
       <h1 className="text-3xl font-bold">Talepler</h1>
       <p className="mt-2 text-muted-foreground">
-        Sitedeki iletişim formundan gelen mesajlar. Yanıtladığınız talebi “Yanıtlandı” olarak
-        işaretleyin.
+        İletişim, hediye kartı ve grup randevusu formlarından gelenler. Yanıtladığınız talebi
+        “Yanıtlandı” olarak işaretleyin.
       </p>
       <nav aria-label="Durum" className="-mx-4 mt-6 overflow-x-auto px-4 sm:mx-0 sm:px-0">
         <ul className="flex gap-2 sm:flex-wrap">

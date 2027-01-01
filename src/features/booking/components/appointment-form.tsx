@@ -4,14 +4,16 @@ import { CalendarCheck } from "lucide-react";
 import Link from "next/link";
 import { useActionState, useState } from "react";
 
+import { ChoiceChips } from "@/components/common/choice-chips";
 import { FormField } from "@/components/common/form-field";
+import { PrivacyNote } from "@/components/common/privacy-note";
+import { RememberDetails } from "@/components/common/remember-details";
 import { SpamGuard } from "@/components/common/spam-guard";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { formatDate, formatTime } from "@/lib/format";
 import { useFormCheck } from "@/lib/use-form-check";
-import { cn } from "@/lib/utils";
 
 import { type AppointmentFormState, submitAppointmentForm } from "../request-actions";
 import {
@@ -29,6 +31,8 @@ type AppointmentFormProps = {
   design?: string;
   instant: boolean;
 };
+
+const channels = BOOKING_CHANNELS.map((value) => ({ value, label: bookingChannelLabels[value] }));
 
 const describe = (iso: string) => {
   const date = new Date(iso);
@@ -61,7 +65,6 @@ export function AppointmentForm({
   const values = state.values;
   const serverError = state === dismissed ? undefined : state.error;
   const errorFor = (name: string) => clientErrors[name] ?? serverError?.fieldErrors?.[name]?.[0];
-  const channelError = errorFor("preferredChannel");
 
   return (
     <form action={action} {...formProps} className="relative space-y-5">
@@ -142,34 +145,13 @@ export function AppointmentForm({
         </FormField>
       </div>
 
-      <fieldset aria-describedby={channelError ? "alan-preferredChannel-hata" : undefined}>
-        <legend className="text-sm font-semibold">Size nasıl ulaşalım?</legend>
-        <div className="mt-2 flex flex-wrap gap-2">
-          {BOOKING_CHANNELS.map((channel) => (
-            <label
-              key={channel}
-              className={cn(
-                "inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-md border bg-surface px-4 text-sm font-semibold has-checked:border-transparent has-checked:bg-primary has-checked:text-primary-foreground has-focus-visible:outline-2 has-focus-visible:outline-ring",
-                channelError && "border-danger",
-              )}
-            >
-              <input
-                type="radio"
-                name="preferredChannel"
-                value={channel}
-                defaultChecked={(values?.preferredChannel ?? "whatsapp") === channel}
-                className="size-4 accent-brand"
-              />
-              {bookingChannelLabels[channel]}
-            </label>
-          ))}
-        </div>
-        {channelError && (
-          <p id="alan-preferredChannel-hata" className="mt-2 text-sm font-semibold text-danger">
-            {channelError}
-          </p>
-        )}
-      </fieldset>
+      <ChoiceChips
+        name="preferredChannel"
+        legend="Size nasıl ulaşalım?"
+        options={channels}
+        defaultValue={values?.preferredChannel ?? "whatsapp"}
+        error={errorFor("preferredChannel")}
+      />
 
       <FormField
         name="note"
@@ -182,20 +164,18 @@ export function AppointmentForm({
         )}
       </FormField>
 
-      <p className="text-sm text-muted-foreground">
-        Gönderdiğiniz bilgiler randevunuzu yönetmek amacıyla işlenir. Ayrıntılar için{" "}
-        <Link href="/kvkk" className="font-semibold text-brand underline underline-offset-2">
-          KVKK Aydınlatma Metni
-        </Link>
-        &apos;ni ve{" "}
+      <RememberDetails />
+      <PrivacyNote purpose="randevunuzu yönetmek">
+        {" "}
+        ve{" "}
         <Link
           href="/randevu-kosullari"
           className="font-semibold text-brand underline underline-offset-2"
         >
           Randevu ve İptal Koşulları
         </Link>
-        &apos;nı inceleyebilirsiniz.
-      </p>
+        &apos;nı
+      </PrivacyNote>
 
       <Button type="submit" size="lg" disabled={pending} className="w-full sm:w-auto">
         <CalendarCheck aria-hidden="true" />

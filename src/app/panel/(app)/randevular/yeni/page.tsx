@@ -1,5 +1,6 @@
 import type { Metadata, Route } from "next";
 import Link from "next/link";
+import { z } from "zod";
 
 import { Breadcrumbs } from "@/components/common/panel-breadcrumbs";
 import {
@@ -22,7 +23,8 @@ import {
   serviceCategoryLabels,
 } from "@/features/services";
 import { getSiteSettings } from "@/features/site";
-import { formatDuration } from "@/lib/format";
+import { getWaitlistEntry } from "@/features/waitlist";
+import { formatDuration, formatPhone } from "@/lib/format";
 
 export const metadata: Metadata = { title: "Elle randevu" };
 
@@ -38,10 +40,12 @@ export default async function NewAppointmentPage({
   searchParams,
 }: PageProps<"/panel/randevular/yeni">) {
   const query = await searchParams;
-  const [settings, services, expert] = await Promise.all([
+  const waitingId = z.uuid().safeParse(one(query.bekleme)).data;
+  const [settings, services, expert, waiting] = await Promise.all([
     getSiteSettings(),
     listServicesForPanel(),
     getBookableStaff(),
+    waitingId ? getWaitlistEntry(waitingId) : null,
   ]);
   const service = services.find((item) => item.id === one(query.hizmet));
   const now = new Date();
@@ -66,7 +70,10 @@ export default async function NewAppointmentPage({
       : [];
   const chosen = slots.find((slot) => slot.clock === one(query.saat));
   const href = (params: Record<string, string>) =>
-    `/panel/randevular/yeni?${new URLSearchParams(params).toString()}` as Route;
+    `/panel/randevular/yeni?${new URLSearchParams({
+      ...params,
+      ...(waiting ? { bekleme: waiting.id } : {}),
+    }).toString()}` as Route;
 
   return (
     <>
@@ -79,6 +86,11 @@ export default async function NewAppointmentPage({
         Telefonla ya da mesajla gelen randevular için. Sitedeki takvimle aynı saatler geçerlidir;
         kaydedilen randevu onaylı başlar ve sitede o saat kapanır.
       </p>
+      {waiting && (
+        <p className="mt-4 rounded-lg bg-info-muted px-4 py-3 font-semibold text-info">
+          Bekleme listesinden: {waiting.customerName}. Randevu kaydedilince bekleme kaydı kapanır.
+        </p>
+      )}
 
       <section aria-labelledby="elle-hizmet" className="mt-6">
         <h2 id="elle-hizmet" className="text-xl font-semibold">
@@ -150,7 +162,20 @@ export default async function NewAppointmentPage({
             {service.name} · {describeAppointmentTime(chosen.start)}
           </p>
           <div className="mt-4">
-            <ManualAppointmentForm serviceId={service.id} startsAt={chosen.start.toISOString()} />
+            <ManualAppointmentForm
+              serviceId={service.id}
+              startsAt={chosen.start.toISOString()}
+              waiting={
+                waiting
+                  ? {
+                      id: waiting.id,
+                      name: waiting.customerName,
+                      phone: formatPhone(waiting.customerPhone),
+                      note: waiting.note ?? "",
+                    }
+                  : undefined
+              }
+            />
           </div>
         </section>
       )}

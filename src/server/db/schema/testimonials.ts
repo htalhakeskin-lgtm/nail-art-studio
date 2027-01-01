@@ -1,6 +1,7 @@
-import { boolean, index, integer, pgTable, text, uuid } from "drizzle-orm/pg-core";
+import { boolean, index, integer, pgTable, text, uniqueIndex, uuid } from "drizzle-orm/pg-core";
 
 import { id, timestamps } from "../columns";
+import { appointments } from "./booking";
 import { services } from "./services";
 
 /**
@@ -15,10 +16,15 @@ export const testimonials = pgTable(
     displayName: text().notNull(), // first name + initial, e.g. "Ayşe K."
     body: text().notNull(),
     serviceId: uuid().references(() => services.id, { onDelete: "set null" }),
+    /** Written from the manage link of this completed appointment (BR-YRM-001): one each. */
+    appointmentId: uuid().references(() => appointments.id, { onDelete: "set null" }),
     isSample: boolean().notNull().default(true),
     isVisible: boolean().notNull().default(true),
     sortOrder: integer().notNull().default(0),
     ...timestamps,
   },
-  (table) => [index("ix_testimonials_sort").on(table.sortOrder)],
+  (table) => [
+    index("ix_testimonials_sort").on(table.sortOrder),
+    uniqueIndex("ux_testimonials_appointment").on(table.appointmentId),
+  ],
 );

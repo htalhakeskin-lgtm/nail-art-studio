@@ -5,6 +5,7 @@ import { formatDateTime } from "@/lib/format";
 import { cn } from "@/lib/utils";
 
 import { preferredChannelLabel } from "../contact-fields";
+import { leadKindLabel } from "../domain/details";
 import type { LeadListItem } from "../queries";
 import { type LeadStatus, leadStatusLabels } from "../schemas";
 
@@ -26,7 +27,7 @@ export function LeadPanelList({ items }: { items: LeadListItem[] }) {
       <div className="rounded-xl border border-dashed bg-surface p-8 text-center">
         <p className="font-semibold">Bu görünümde talep yok</p>
         <p className="mt-1 text-sm text-muted-foreground">
-          Sitedeki iletişim formundan gelen mesajlar burada listelenir.
+          İletişim, hediye kartı ve grup randevusu formlarından gelenler burada listelenir.
         </p>
       </div>
     );
@@ -57,6 +58,7 @@ export function LeadPanelList({ items }: { items: LeadListItem[] }) {
                 >
                   {leadStatusLabels[lead.status]}
                 </span>
+                <span className="font-semibold">{leadKindLabel(lead.kind)}</span>
                 <span className="text-muted-foreground tabular-nums">{lead.code}</span>
                 <time
                   dateTime={lead.createdAt.toISOString()}

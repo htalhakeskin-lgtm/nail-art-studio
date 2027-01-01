@@ -12,6 +12,9 @@ import { siteSettings } from "@/server/db/schema";
 
 import { getSiteSettings, SITE_SETTINGS_TAG } from "./queries";
 import {
+  announcementFormSchema,
+  type AnnouncementValues,
+  announcementValues,
   businessSettingsSchema,
   type BusinessSettingsValues,
   businessSettingsValues,
@@ -84,4 +87,39 @@ export async function submitBusinessSettings(
   const result = await saveBusinessSettings(values);
   if (!result.ok) return { error: result, values };
   redirect("/panel/ayarlar?kaydedildi=1");
+}
+
+/** SCR-110 "Duyuru şeridi" (REQ-030): on every page as soon as it is saved. */
+export const saveAnnouncement = adminAction({
+  schema: announcementFormSchema,
+  permission: "settings.edit",
+  handler: async (announcement, ctx) => {
+    const settings = await getSiteSettings();
+    await db
+      .insert(siteSettings)
+      .values({ id: "singleton", announcement })
+      .onConflictDoUpdate({ target: siteSettings.id, set: { announcement } });
+    await recordAudit({
+      actorId: ctx.session.user.id,
+      action: "settings.announcement",
+      entity: "site_settings",
+      entityId: "singleton",
+      changes: diffFields({ ...settings.announcement }, { ...announcement }),
+      ip: ctx.ip,
+    });
+    updateTag(SITE_SETTINGS_TAG);
+    return ok({ saved: true });
+  },
+});
+
+export type AnnouncementState = { error?: Fail; values?: AnnouncementValues };
+
+export async function submitAnnouncement(
+  _previous: AnnouncementState,
+  formData: FormData,
+): Promise<AnnouncementState> {
+  const values = announcementValues(formData);
+  const result = await saveAnnouncement(values);
+  if (!result.ok) return { error: result, values };
+  redirect("/panel/ayarlar/duyuru?kaydedildi=1");
 }

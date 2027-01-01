@@ -1,30 +1,40 @@
 "use server";
 
-import { desc, eq, like } from "drizzle-orm";
+import { and, desc, eq, like } from "drizzle-orm";
 import { redirect } from "next/navigation";
 
+import type { LeadKind } from "@/config/leads";
 import { rateLimits } from "@/config/limits";
 import { getFormTexts, getLegalDocument } from "@/features/legal";
 import { getSiteSettings } from "@/features/site";
 import { type Fail, fail, ok } from "@/lib/result";
-import { adminAction, publicAction } from "@/server/action";
+import { adminAction, type BaseContext, publicAction } from "@/server/action";
 import { diffFields, recordAudit } from "@/server/audit";
 import { send } from "@/server/channels";
 import { db } from "@/server/db/client";
 import { pgErrorCode, UNIQUE_VIOLATION } from "@/server/db/errors";
-import { consentRecords, leads } from "@/server/db/schema";
+import { consentRecords, leads, services } from "@/server/db/schema";
 import { logger } from "@/server/logger";
 import { hashIp } from "@/server/request";
 
 import { contactFormValues } from "./contact-fields";
 import { nextLeadCode } from "./domain/lead-code";
+import { giftFormValues, groupFormValues } from "./request-fields";
 import {
   contactFormSchema,
   type ContactFormValues,
+  giftFormSchema,
+  type GiftFormValues,
+  groupFormSchema,
+  type GroupFormValues,
   leadNoteSchema,
   type LeadStatus,
   leadStatusSchema,
 } from "./schemas";
+
+/** Istanbul calendar day (YYYY-MM-DD) of an instant. */
+const istanbulDay = (at: Date) =>
+  new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Istanbul" }).format(at);
 
 /** Inserts with the next yearly code; a parallel submission that took it makes us retry. */
 async function insertLead(values: Omit<typeof leads.$inferInsert, "code">, now: Date) {
@@ -55,64 +65,164 @@ async function insertLead(values: Omit<typeof leads.$inferInsert, "code">, now: 
   throw new Error("Could not allocate a lead code");
 }
 
+type Person = {
+  name: string;
+  phone?: string | undefined;
+  email?: string | undefined;
+  preferredChannel: string;
+};
+
+/**
+ * What every request form does after its checks: lead → consent record (information notice
+ * version) → notifications (demo outbox while DEMO_MODE=true). A notification failure never
+ * loses the lead.
+ */
+async function receiveLead(
+  person: Person,
+  lead: { kind: LeadKind; message: string; sourcePath: string; details?: Record<string, string> },
+  form: { source: string; label: string },
+  ctx: BaseContext,
+) {
+  const created = await insertLead(
+    {
+      kind: lead.kind,
+      name: person.name,
+      phone: person.phone ?? null,
+      email: person.email ?? null,
+      message: lead.message || null,
+      details: lead.details ?? null,
+      preferredChannel: person.preferredChannel,
+      sourcePath: lead.sourcePath,
+    },
+    ctx.now,
+  );
+
+  const [notice, forms] = await Promise.all([getLegalDocument("kvkk"), getFormTexts()]);
+  await db.insert(consentRecords).values({
+    kind: "information_notice",
+    granted: true,
+    textVersion: `kvkk-${notice.meta.surum}+form-${forms.meta.surum}`,
+    source: form.source,
+    subjectRef: created.id,
+    ipHash: hashIp(ctx.ip),
+  });
+
+  try {
+    const settings = await getSiteSettings();
+    await send({
+      channel: "email",
+      to: settings.contact.email,
+      template: "leadReceivedBusiness",
+      data: { code: created.code, kind: form.label },
+      relatedId: created.id,
+    });
+    if (person.email) {
+      await send({
+        channel: "email",
+        to: person.email,
+        template: "leadReceivedVisitor",
+        data: { code: created.code, companyName: settings.company.name },
+        relatedId: created.id,
+      });
+    }
+  } catch (error) {
+    logger.error("lead.notify_failed", { leadId: created.id, error: String(error) });
+  }
+
+  logger.info("lead.created", { leadId: created.id, kind: lead.kind });
+  return ok({ code: created.code });
+}
+
 /**
  * UC-07 contact form (SCR-010, Z-29). Order: honeypot → validation (BR-TLP-001) → rate limit
- * (P-10) → lead → consent record (information notice version) → notifications (demo outbox
- * while DEMO_MODE=true). A notification failure never loses the lead.
+ * (P-10) → receiveLead.
  */
 export const sendContactMessage = publicAction({
   schema: contactFormSchema,
   rateLimit: rateLimits.publicForm,
-  handler: async (input, ctx) => {
-    const lead = await insertLead(
+  handler: (input, ctx) =>
+    receiveLead(
+      input,
       {
         kind: "contact",
-        name: input.name,
-        phone: input.phone ?? null,
-        email: input.email ?? null,
         message: input.message,
-        preferredChannel: input.preferredChannel,
         sourcePath: input.sourcePath ?? "/iletisim",
       },
-      ctx.now,
+      { source: "contactForm", label: "iletişim formu" },
+      ctx,
+    ),
+});
+
+/** SCR-023 (REQ-029): a gift card request. Nothing is sold here: the studio answers by hand. */
+export const requestGiftCard = publicAction({
+  schema: giftFormSchema,
+  rateLimit: rateLimits.publicForm,
+  handler: async (input, ctx) => {
+    const [service] = input.serviceId
+      ? await db
+          .select({ name: services.name })
+          .from(services)
+          .where(and(eq(services.id, input.serviceId), eq(services.isActive, true)))
+          .limit(1)
+      : [];
+    if (input.serviceId && !service) return fail("BR-RND-014");
+    return receiveLead(
+      input,
+      {
+        kind: "gift",
+        message: input.note,
+        sourcePath: "/hediye-karti",
+        details: {
+          recipient: input.recipient,
+          sender: input.sender,
+          cardMessage: input.cardMessage,
+          service: service?.name ?? "Birlikte seçelim",
+          cardStyle: input.cardStyle,
+          delivery: input.delivery,
+        },
+      },
+      { source: "giftForm", label: "hediye kartı" },
+      ctx,
     );
-
-    const [notice, forms] = await Promise.all([getLegalDocument("kvkk"), getFormTexts()]);
-    await db.insert(consentRecords).values({
-      kind: "information_notice",
-      granted: true,
-      textVersion: `kvkk-${notice.meta.surum}+form-${forms.meta.surum}`,
-      source: "contactForm",
-      subjectRef: lead.id,
-      ipHash: hashIp(ctx.ip),
-    });
-
-    try {
-      const settings = await getSiteSettings();
-      await send({
-        channel: "email",
-        to: settings.contact.email,
-        template: "leadReceivedBusiness",
-        data: { code: lead.code, kind: "iletişim formu" },
-        relatedId: lead.id,
-      });
-      if (input.email) {
-        await send({
-          channel: "email",
-          to: input.email,
-          template: "leadReceivedVisitor",
-          data: { code: lead.code, companyName: settings.company.name },
-          relatedId: lead.id,
-        });
-      }
-    } catch (error) {
-      logger.error("lead.notify_failed", { leadId: lead.id, error: String(error) });
-    }
-
-    logger.info("lead.created", { leadId: lead.id, kind: "contact" });
-    return ok({ code: lead.code });
   },
 });
+
+/** SCR-024 (REQ-029): a visit for several people; the times are arranged by hand. */
+export const requestGroupVisit = publicAction({
+  schema: groupFormSchema,
+  rateLimit: rateLimits.publicForm,
+  handler: async (input, ctx) => {
+    if (input.date && input.date < istanbulDay(ctx.now)) {
+      return fail("validation", { fieldErrors: { date: ["Geçmiş bir gün seçilemez."] } });
+    }
+    return receiveLead(
+      input,
+      {
+        kind: "group",
+        message: input.note,
+        sourcePath: "/grup-randevusu",
+        details: {
+          occasion: input.occasion,
+          people: input.people,
+          date: input.date,
+          dayPart: input.dayPart,
+        },
+      },
+      { source: "groupForm", label: "grup randevusu" },
+      ctx,
+    );
+  },
+});
+
+/** Hidden fields of <SpamGuard>; empty when the form was sent before the page finished loading. */
+function guardValues(formData: FormData) {
+  const website = formData.get("website");
+  const startedAt = formData.get("formStartedAt");
+  return {
+    website: typeof website === "string" ? website : undefined,
+    formStartedAt: typeof startedAt === "string" && startedAt ? Number(startedAt) : undefined,
+  };
+}
 
 export type ContactFormState = { error?: Fail; values?: ContactFormValues };
 
@@ -122,14 +232,31 @@ export async function submitContactForm(
   formData: FormData,
 ): Promise<ContactFormState> {
   const values = contactFormValues(formData);
-  const website = formData.get("website");
-  const startedAt = formData.get("formStartedAt");
-  const result = await sendContactMessage({
-    ...values,
-    website: typeof website === "string" ? website : undefined,
-    // Empty when the form was sent before the page finished loading: no timing check then.
-    formStartedAt: typeof startedAt === "string" && startedAt ? Number(startedAt) : undefined,
-  });
+  const result = await sendContactMessage({ ...values, ...guardValues(formData) });
+  if (!result.ok) return { error: result, values };
+  redirect(`/iletisim/tesekkurler?kod=${result.data.code}`);
+}
+
+export type GiftFormState = { error?: Fail; values?: GiftFormValues };
+
+export async function submitGiftForm(
+  _previous: GiftFormState,
+  formData: FormData,
+): Promise<GiftFormState> {
+  const values = giftFormValues(formData);
+  const result = await requestGiftCard({ ...values, ...guardValues(formData) });
+  if (!result.ok) return { error: result, values };
+  redirect(`/iletisim/tesekkurler?kod=${result.data.code}`);
+}
+
+export type GroupFormState = { error?: Fail; values?: GroupFormValues };
+
+export async function submitGroupForm(
+  _previous: GroupFormState,
+  formData: FormData,
+): Promise<GroupFormState> {
+  const values = groupFormValues(formData);
+  const result = await requestGroupVisit({ ...values, ...guardValues(formData) });
   if (!result.ok) return { error: result, values };
   redirect(`/iletisim/tesekkurler?kod=${result.data.code}`);
 }

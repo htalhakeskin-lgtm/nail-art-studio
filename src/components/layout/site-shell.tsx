@@ -4,6 +4,7 @@ import { MotionRuntime } from "@/components/motion/motion-runtime";
 import { MotionScript } from "@/components/motion/motion-script";
 import { MotionOffer } from "@/components/motion/motion-switch";
 
+import { Announcement } from "./announcement";
 import { MobileActionBar } from "./mobile-action-bar";
 import { SiteFooter } from "./site-footer";
 import { SiteHeader } from "./site-header";
@@ -20,6 +21,7 @@ export function SiteShell({ children }: { children: ReactNode }) {
       <MotionScript />
       <SkipLink />
       <div className="flex flex-1 flex-col pb-[calc(var(--action-bar-h)+1px+env(safe-area-inset-bottom))] md:pb-0">
+        <Announcement />
         <SiteHeader />
         <main id="icerik" className="flex-1">
           {children}

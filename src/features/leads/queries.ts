@@ -12,7 +12,15 @@ import type { LeadStatus } from "./schemas";
 export type Lead = typeof leads.$inferSelect;
 export type LeadListItem = Pick<
   Lead,
-  "id" | "code" | "status" | "name" | "message" | "preferredChannel" | "readAt" | "createdAt"
+  | "id"
+  | "code"
+  | "kind"
+  | "status"
+  | "name"
+  | "message"
+  | "preferredChannel"
+  | "readAt"
+  | "createdAt"
 >;
 
 export async function listLeadsForPanel(status?: LeadStatus): Promise<LeadListItem[]> {
@@ -20,6 +28,7 @@ export async function listLeadsForPanel(status?: LeadStatus): Promise<LeadListIt
     .select({
       id: leads.id,
       code: leads.code,
+      kind: leads.kind,
       status: leads.status,
       name: leads.name,
       message: leads.message,

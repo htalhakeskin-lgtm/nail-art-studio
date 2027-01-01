@@ -145,9 +145,16 @@ describe("checkSlot", () => {
 describe("day strip and nearest slots", () => {
   it("lists every day of the window with its free slot count", () => {
     const days = daysWithAvailability(context(), 60);
-    expect(days[0]).toEqual({ date: "2026-10-26", slots: 0 }); // Monday, closed
-    expect(days[1]).toEqual({ date: "2026-10-27", slots: 37 });
+    expect(days[0]).toEqual({ date: "2026-10-26", slots: 0, full: false }); // Monday, closed
+    expect(days[1]).toEqual({ date: "2026-10-27", slots: 37, full: false });
     expect(days).toHaveLength(46); // today + 45 days (P-04)
+  });
+
+  it("marks an open day whose every start is taken, never a closed one (REQ-027)", () => {
+    const busy = [interval("2026-10-27", "10:00", "20:00")];
+    const days = daysWithAvailability(context({ busy }), 60);
+    expect(days[0]).toMatchObject({ slots: 0, full: false }); // Monday, closed
+    expect(days[1]).toMatchObject({ slots: 0, full: true });
   });
 
   it("finds the nearest free starts, skipping taken and closed time", () => {

@@ -36,6 +36,11 @@ export function TestimonialPanelList({ items }: { items: Testimonial[] }) {
               {item.body}
             </p>
             <div className="mt-2 flex flex-wrap gap-2">
+              {item.appointmentId && (
+                <span className="inline-flex rounded-full bg-info-muted px-2.5 py-0.5 text-xs font-semibold text-info">
+                  Randevuyla doğrulandı
+                </span>
+              )}
               {item.isSample && (
                 <span className="inline-flex rounded-full bg-surface-muted px-2.5 py-0.5 text-xs font-semibold">
                   Örnek yorum
@@ -43,7 +48,7 @@ export function TestimonialPanelList({ items }: { items: Testimonial[] }) {
               )}
               {!item.isVisible && (
                 <span className="inline-flex rounded-full bg-warning-muted px-2.5 py-0.5 text-xs font-semibold text-warning">
-                  Gizli: sitede görünmüyor
+                  {item.appointmentId ? "Onayınızı bekliyor" : "Gizli: sitede görünmüyor"}
                 </span>
               )}
             </div>
