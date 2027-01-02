@@ -38,22 +38,25 @@ const read = (formData: FormData) => {
 
 /**
  * UC-05: the customer part of a booking taken by phone or DM. Starts confirmed. `waiting` fills
- * it from a waiting list entry, which closes when the booking is saved (REQ-027).
+ * it from a waiting list entry, which closes when the booking is saved (REQ-027); `customer`
+ * from an earlier visit (REQ-033).
  */
 export function ManualAppointmentForm({
   serviceId,
   startsAt,
   waiting,
+  customer,
 }: {
   serviceId: string;
   startsAt: string;
   waiting?: { id: string; name: string; phone: string; note: string } | undefined;
+  customer?: { name: string; phone: string; email: string } | undefined;
 }) {
   const [state, action, pending] = useActionState<ManualFormState, FormData>(
     submitManualAppointment,
     {},
   );
-  const values: Record<string, string> | undefined = state.values ?? waiting;
+  const values: Record<string, string> | undefined = state.values ?? waiting ?? customer;
   const [clientErrors, setClientErrors] = useState<Record<string, string>>({});
   const errorFor = (name: string) => clientErrors[name] ?? state.error?.fieldErrors?.[name]?.[0];
 

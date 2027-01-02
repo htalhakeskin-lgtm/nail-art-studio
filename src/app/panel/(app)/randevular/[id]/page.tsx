@@ -116,6 +116,12 @@ export default async function AppointmentDetailPage({
         {appointment.code} · {appointment.source === "admin" ? "panelden" : "online"} · oluşturuldu{" "}
         {formatDateTime(appointment.createdAt)}
       </p>
+      <Link
+        href={`/panel/musteriler/${appointment.id}`}
+        className="inline-flex min-h-11 items-center font-semibold text-brand underline-offset-4 hover:underline"
+      >
+        Müşterinin geçmişi
+      </Link>
 
       {saved && (
         <p

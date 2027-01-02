@@ -2,7 +2,7 @@
 
 | Alan | Bilgi |
 |---|---|
-| Belge sürümü | v0.19 |
+| Belge sürümü | v0.20 |
 | Tarih | 2027-01-01 |
 | Durum | Onaylandı · Geliştiriliyor |
 | Kapsam seviyesi | S2 Kurumsal+ ([§2](#2-kapsam-seviyesi)) |
@@ -13,7 +13,7 @@
 | Kaynak kod | [github.com/htalhakeskin-lgtm/nail-art-studio](https://github.com/htalhakeskin-lgtm/nail-art-studio) (gizli) |
 | Sistem sürümü | web-proje 1.0.0 ile kuruldu; standartlar 2026-12-30'da yenilendi (K-48) |
 
-> **Güncel durum:** İkinci tur (D-13…D-16): "Kobalt Atölye" yeniden tasarımı ve kapsam genişletme (K-45…K-53). Ayrıntı `docs/ilerleme.md`.
+> **Güncel durum:** İkinci tur (D-13…D-16): "Kobalt Atölye" yeniden tasarımı ve kapsam genişletme (K-45…K-54) tamamlandı. Ayrıntı `docs/ilerleme.md`.
 
 ---
 
@@ -684,6 +684,7 @@ Kapılar: [kalite-kapilari.md](kalite-kapilari.md) (kurulumda S2'ye göre işare
 | K-51 | 2027-01-01 | **Bekleme listesi yalnızca gerçekten dolu günde önerilir:** stüdyo açık, hizmet o güne sığar ama boş başlangıç kalmamıştır (`DayAvailability.full`); kapalı gün sıraya alınmaz. Haber verme yöneticinin elindedir (panel boş saatleri gösterir, WhatsApp mesajı hazırdır); otomatik mesaj yok | WhatsApp API kapsam dışı (K-47); otomatik söz, tek uzmanlı stüdyoda tutulamaz |
 | K-52 | 2027-01-01 | **Doğrulanmış yorumun metni değişmez:** yönetici yalnızca gösterir, gizler, sıralar. Tamamlanan randevuda "Yorum iste" yeni bir yönetim bağlantısı üretir (30 gün). Hediye ve grup talepleri ayrı tablo değil, `leads.kind` + `leads.details` | Düzenlenebilen yorum "doğrulanmış" sayılmaz; tek talep kutusu, tek akış |
 | K-53 | 2027-01-01 | **Demo verisi yayınla birlikte gelir:** `vercel-build`, migration'dan sonra `pnpm db:seed --deploy` çalıştırır; yalnızca `DEMO_MODE=true` ve Vercel üretim ortamında iş yapar, önizlemede ve gerçek müşteride hiçbir şey yazmaz. Randevular 10 hafta geçmiş + 2 hafta ileri kayan penceredir; randevusu olan güne, panelden değişmiş satıra ve ziyaretçi kaydına dokunulmaz | Canlı demoda yeni bölümler boş kalmaz; üretim kimlik bilgisi geliştirici bilgisayarına inmez |
+| K-54 | 2027-01-01 | **Müşteri kartı ve istatistik randevulardan türetilir:** ayrı tablo ve grafik kitaplığı yok. Kişi telefonla birleşir, adreste randevu kimliği taşınır (BR-MST-001). İstatistik yalnızca bitmiş son sekiz haftayı sayar; grafikler sunucuda HTML olarak çizilir, her birinin tablo karşılığı vardır | Ek kişisel veri tutulmaz, eşitleme sorunu doğmaz; yarım hafta düşüş gibi okunmaz; panelin JS'si büyümez |
 
 **Değişiklik kaydı:**
 
@@ -705,6 +706,7 @@ Kapılar: [kalite-kapilari.md](kalite-kapilari.md) (kurulumda S2'ye göre işare
 | 2026-10-22 | v0.14 | D-11: K-41 (şemalar, başlık sığdırma, Web Analytics + olaylar, onay kayıtları ekranı), K-42 (`partialPrefetching` kapalı) |
 | 2026-10-22 | v0.15 | D-12: K-43 (CSS hareket, yazı tipi, paket bölme, galeri sayfalama, Lighthouse CI, hata / yükleniyor durumları, kaydedilmemiş değişiklik uyarısı) |
 | 2026-10-22 | v0.16 | Faz 5: K-44 (Ayarlar ekranı, paylaşım görseli); kalite kapısı raporu |
+| 2027-01-01 | v0.20 | D-16: K-54 (müşteriler ve istatistik); kalite raporu ve portfolyo yenilendi |
 | 2027-01-01 | v0.19 | D-15: K-50 (rehber kapağı), K-51 (dolu gün), K-52 (yorum, talep türleri), K-53 (yayında tohum); yasal metinler: KVKK 1.1, formlar 1.1, çerez 1.3 |
 | 2026-12-30 | v0.18 | D-14: pano düğmesi yer imi oldu; pano öğeleri randevuya not yerine kendi bağlantısıyla eklenir; "Hizmet bul" 1–4 soru; üst menüde SSS yerine Tasarla, SSS alt bilgi ve telefon menüsünde |
 | 2026-12-30 | v0.17 | İkinci tur: K-45 (konsept), K-46 (hareket), K-47 (kapsam: REQ-023…033, SCR-018…025, 113…117), K-48 (standartlar, bağımlılıklar) |

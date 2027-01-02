@@ -53,6 +53,8 @@ export const panelRoutes = [
   "/panel/randevular/yeni",
   "/panel/bekleme",
   "/panel/talepler",
+  "/panel/musteriler",
+  "/panel/istatistik",
   "/panel/hizmetler",
   "/panel/musaitlik",
   "/panel/hizmetler/yeni",

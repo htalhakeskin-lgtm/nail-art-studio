@@ -24,7 +24,7 @@
     { "dosya": "11-panel-bugun-masaustu", "yol": "/panel", "cihaz": "masaustu", "panel": true },
     {
       "dosya": "12-panel-randevu-detay-masaustu",
-      "yol": "/panel/randevular",
+      "yol": "/panel",
       "cihaz": "masaustu",
       "panel": true,
       "hazirla": "panel-randevu-detay"
@@ -40,6 +40,31 @@
       "yol": "/panel/talepler",
       "cihaz": "masaustu",
       "panel": true
+    },
+    { "dosya": "15-tasarla-masaustu", "yol": "/tasarla", "cihaz": "masaustu" },
+    { "dosya": "16-tasarla-mobil", "yol": "/tasarla", "cihaz": "mobil" },
+    { "dosya": "17-renkler-masaustu", "yol": "/renkler", "cihaz": "masaustu" },
+    { "dosya": "18-rehber-masaustu", "yol": "/rehber", "cihaz": "masaustu" },
+    { "dosya": "19-hediye-karti-mobil", "yol": "/hediye-karti", "cihaz": "mobil" },
+    {
+      "dosya": "20-panel-istatistik-masaustu",
+      "yol": "/panel/istatistik",
+      "cihaz": "masaustu",
+      "panel": true,
+      "tamSayfa": true
+    },
+    {
+      "dosya": "21-panel-istatistik-mobil",
+      "yol": "/panel/istatistik",
+      "cihaz": "mobil",
+      "panel": true
+    },
+    {
+      "dosya": "22-panel-musteri-mobil",
+      "yol": "/panel/musteriler",
+      "cihaz": "mobil",
+      "panel": true,
+      "hazirla": "panel-musteri"
     }
   ]
 }

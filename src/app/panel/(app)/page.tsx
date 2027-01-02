@@ -30,6 +30,8 @@ const sections = [
   },
   { href: "/panel/bekleme", label: "Bekleme listesi", hint: "Dolu günlerde yer bekleyenler" },
   { href: "/panel/talepler", label: "Talepler", hint: "Mesaj, hediye kartı, grup randevusu" },
+  { href: "/panel/musteriler", label: "Müşteriler", hint: "Ziyaret geçmişi, notlar, arama" },
+  { href: "/panel/istatistik", label: "İstatistik", hint: "Son sekiz hafta, sayılarla" },
   { href: "/panel/hizmetler", label: "Hizmetler", hint: "Menü, süreler, fiyat gösterimi" },
   { href: "/panel/galeri", label: "Galeri", hint: "Yayımla, ana sayfa seçkisi" },
   { href: "/panel/icerik", label: "İçerik", hint: "Hakkında, süreç, hijyen, SSS" },

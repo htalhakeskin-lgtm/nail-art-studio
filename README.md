@@ -10,15 +10,20 @@ Kadıköy'de Bahadır Karasu'nun işlettiği nail art stüdyosu için mobil önc
 
 ## Öne çıkanlar
 
+- **"Kobalt Atölye" tasarımı:** kırık beyaz, mürekkep, tek vurgu rengi; sayfa geçişi ve bölüm hareketleri, az hareket isteyen cihazda sakin açılış.
 - **Numaralı galeri + "Bu tasarımı istiyorum":** randevu o tasarım ve ilgili hizmetle açılır.
+- **Tasarla:** her tırnağa ayrı renk ve desen; tasarım adreste taşınır, randevuya eklenir. Yanında 35 renklik kütüphane, hizmet bulucu ve cihazda saklanan ilham panosu.
+- **Bekleme listesi, hediye kartı, grup randevusu, rehber yazıları** ve yalnızca tamamlanan randevudan yazılabilen yorumlar.
 - **Canlı müsaitlik:** ana sayfada en yakın boş saatler; randevuda yalnızca boş gün ve saatler. Çakışmayı PostgreSQL dışlama kısıtı engeller.
 - **Yönetim bağlantısı:** müşteri randevusunu erteler, iptal eder, takvimine ekler (.ics, Google).
-- **Telefon paneli:** Bugün, randevular, müsaitlik, galeri yükleme, hizmetler, içerik, yorumlar, onay kayıtları, ayarlar; WhatsApp şablonları.
-- **Kalite:** 280 birim / entegrasyon + 367 uçtan uca test; her sayfa 6 genişlikte taşma ve axe denetiminden geçer; Lighthouse CI bütçeleri.
+- **Telefon paneli:** Bugün, randevular, bekleme listesi, talepler, müşteriler, istatistik, müsaitlik, galeri yükleme, hizmetler, renkler, rehber, içerik, yorumlar, duyuru, onay kayıtları, ayarlar; WhatsApp şablonları.
+- **Kalite:** 254 birim + 126 entegrasyon + 680 uçtan uca test; herkese açık sayfalar 6 genişlikte taşma ve axe denetiminden geçer; Lighthouse CI bütçeleri.
 
 | Akış | Panel |
 |---|---|
-| ![Eser → saat → onay](portfolyo/mockup/02-mobil-uclu.png) | ![Randevu ayrıntısı ve Bugün ekranı](portfolyo/mockup/03-panel.png) |
+| ![Eser → saat → onay](portfolyo/mockup/02-mobil-uclu.png) | ![İstatistik ve Bugün ekranı](portfolyo/mockup/03-panel.png) |
+
+![Tasarla: her tırnağa ayrı renk ve desen](portfolyo/mockup/04-tasarla.png)
 
 | | |
 |---|---|
@@ -32,7 +37,7 @@ Kadıköy'de Bahadır Karasu'nun işlettiği nail art stüdyosu için mobil önc
 
 ## Yığın
 
-Next.js 16.4 (App Router, Cache Components) · TypeScript 6 strict · Tailwind CSS 4 · PostgreSQL 17 (yerelde Docker, canlıda Neon) · Drizzle ORM · Zod 4 · Better Auth · Vitest · Playwright · pnpm 12 · Vercel.
+Next.js 16.5 (App Router, Cache Components) · TypeScript 6 strict · Tailwind CSS 4 · PostgreSQL 17 (yerelde Docker, canlıda Neon) · Drizzle ORM · Zod 4 · Better Auth · Vitest · Playwright · pnpm 12 · Vercel.
 
 ## Kurulum
 

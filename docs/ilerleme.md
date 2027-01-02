@@ -1,10 +1,10 @@
 # İlerleme — Nail Art Studios · Bahadır Karasu
 
-> **Son güncelleme:** 2027-01-01 · **Faz:** 4 (ikinci tur, D-13…D-16) · **Sıradaki:** D-16
+> **Son güncelleme:** 2027-01-01 · **Faz:** ikinci tur tamamlandı (D-13…D-16) · **Sıradaki:** yok; canlıya geçiş kullanıcı kararı
 
 ## Şu an
 
-- **Etkin dilim:** D-15 "Bekleme listesi, doğrulanmış yorum, hediye / grup, duyuru, rehber"
+- **Etkin dilim:** yok. Son dilim D-16 "Müşteriler, istatistik, kılavuz, portfolyo"
 - **İkinci tur (2026-12-30):** Kullanıcı daha unisex bir tema, animasyon ve rakip analiziyle çok daha kapsamlı bir site istedi (tam yetki, bitene kadar durma). Kararlar K-45…K-48, kapsam REQ-023…033; dört dilim, dört PR.
 - **İlk tur sonu:** Faz 7 portfolyo: 15 ekran görüntüsü (`pnpm screenshots`; randevu akışı ve panel randevu detayı için adlandırılmış hazırlık adımları), 3 mockup + LinkedIn varyantları, `portfolyo/portfolyo.md` (ölçülmüş rakamlar, 2026-10-23), README kapak ve öne çıkanlar. Çekimde görülen sorun düzeltildi: panel üst menüsü 1440 px'te iki satıra bölünüyordu → menü 1024 px'ten itibaren, seyrek kullanılan Onaylar / Demo kutusu yalnızca "Bugün" listesinde, logo ve kullanıcı adı geniş ekranda tam
 - **Faz 8:** "Sisteme taşı" işaretli 57 ders 24 başlıkta toplanıp web-proje `DERSLER.md` tablosuna **Öneri** olarak eklendi (D-012…D-035) ve kalibrasyon tablosuna bu proje yazıldı. Standartlar, iskelet ve şablonlar değiştirilmedi.
@@ -56,11 +56,17 @@
 | D-13 | "Kobalt Atölye": tema + hareket + bağımlılıklar | Yeni token'lar, yazı tipi, logo ve ikonlar, tüm herkese açık sayfalar + panel; hareket katmanı (21-hareket); 8 yeni eser, ojesiz bakım hizmeti, "Tırnağın cinsiyeti yok"; standart kopyası ve bağımlılık güncellemesi; tarihe bağlı testler (K-45, K-46, K-48) | L | P1 | ✅ | ✅ 390 / 1440 | `motion`, `interaction`, `gorsel-kalitesi` e2e; renk çiftleri |
 | D-14 | Tasarla, renkler, pano, hizmet bul | REQ-023…026; `polish_colors`, `appointments.design` (`0010`) | L | P1 | ✅ | | |
 | D-15 | Bekleme listesi, doğrulanmış yorum, hediye / grup, duyuru, rehber, hatırlama | REQ-027…032; `waitlist_entries`, `guides`, ek sütunlar (`0011`) | L | P1 | ✅ | ✅ 390 / 1440 | `waitlist`, `reviews`, `guides` entegrasyon; `engagement` e2e |
-| D-16 | Panel müşteriler + istatistik, kılavuz, portfolyo | REQ-033; admin kılavuzu, ekran görüntüleri, kalite kapıları | M | P1 | ☐ | | |
+| D-16 | Panel müşteriler + istatistik, kılavuz, portfolyo | REQ-033; admin kılavuzu (3b, 3c), 24 ekran görüntüsü + 6 mockup, portfolyo metni, kalite raporu (K-54) | M | P1 | ✅ | ✅ 390 / 1440 | `stats` birim, `customers` entegrasyon, `customers` e2e |
 
 **P1 onaylanmazsa:** D-10 yalnızca P0 parçalarıyla (seçki + öncesi / sonrası bölümü) D-08'e katılır; REQ-011…022 P2'ye iner.
 
 ## Etkin dilim planı
+
+**D-16 — Müşteriler, istatistik, kılavuz, portfolyo** (✅ 2027-01-01)
+- Kabul kriterleri: REQ-033. Aynı telefon tek kişi; adreste telefon yok; kişi sayfasından açılan elle randevu formu dolu gelir; istatistik yalnızca bitmiş haftaları sayar; her grafiğin tablo karşılığı var.
+- Dosyalar: `src/features/insights/`, `src/app/panel/(app)/{musteriler,istatistik}/`, `src/app/panel/(app)/randevular/yeni/page.tsx` (`?musteri=`), `src/app/motion.css` (sütun girişi), `portfolyo/`.
+- Testler: `stats.test.ts`, `customers.test.ts` (BR-MST-001), `customers.spec.ts`; yeni yollar `routes.ts`'te.
+- Ayrıca: `js-yaml` yüksek düzey açığı (yalnızca eslint zinciri) sürüm sabitlemeyle kapatıldı; Lighthouse raporu CI'da gizli klasör yüzünden yüklenmiyordu, düzeltildi; `designer.spec` kararsızlığı giderildi.
 
 **D-15 — Bekleme listesi, doğrulanmış yorum, hediye / grup, duyuru, rehber, hatırlama** (✅ 2027-01-01)
 - Kabul kriterleri: REQ-027…032. Kapalı gün sıraya alınmaz; aynı kişi aynı güne iki kez yazılamaz; yorum yalnızca tamamlanan randevudan gelir ve gizli başlar; taslak yazı sitede ve site haritasında yok; duyuru aralığı dışında görünmez; kutu işaretlenmeden cihaza hiçbir şey yazılmaz.
@@ -235,14 +241,14 @@ Kod değişmez; yapılandırma, içerik ve yasal adımlar. Gerçek müşteri yay
 
 ## Kalite kapısı raporu
 
-**Tarih:** 2026-10-22 · **Kapsam:** C (sürüm / yayın öncesi), demo ortamı · **Kanıt:** yerel üretim derlemesi (`next start`) + CI (PR #17–#20) + Vercel canlı demo.
+**Tarih:** 2027-01-01 (ilk rapor 2026-10-22) · **Kapsam:** C (sürüm / yayın öncesi), demo ortamı · **Kanıt:** yerel üretim derlemesi (`next start`) + CI (PR #36–#40) + Vercel canlı demo.
 
 | # | Grup | Sonuç | Kanıt / not |
 |---|---|---|---|
 | 1 | Mobil: 360–1536 px taşma yok, ≥ 44 px hedef | ✅ | `responsive.spec.ts`: tüm herkese açık ve panel rotaları × 6 genişlik |
 | 1 | Mobil: gerçek iPhone + Android | ⏳ Elle | Kullanıcıda: ana akış (galeri → "Bu tasarımı istiyorum" → randevu → WhatsApp) iki cihazda |
 | 1 | Mobil: panel alt sekme çubuğu | ✅ | 360 px inceleme; panel rotaları taşma / axe testinde |
-| 2 | Yasal metinler yayında | ✅ | KVKK, gizlilik, çerez, randevu koşulları; site haritasında, 200 |
+| 2 | Yasal metinler yayında | ✅ | KVKK 1.1, form aydınlatması 1.1, çerez 1.3 (cihazda saklanan pano, hatırlama ve hareket tercihi yazılı), gizlilik, randevu koşulları |
 | 2 | Onaysız analitik / piksel yok | ✅ | `seo.spec.ts`: harita karoları dışında üçüncü taraf istek yok, çerez yok; analitik birinci taraf ve çerezsiz (K-41) |
 | 2 | Form aydınlatma + onay kaydı | ✅ | Entegrasyon (`lead-actions`, `booking-request`, `consents`); `/panel/onaylar` + CSV |
 | 2 | Hukuki inceleme | n/a (demo) | Canlıya geçişte müşteri |
@@ -253,29 +259,29 @@ Kod değişmez; yapılandırma, içerik ve yasal adımlar. Gerçek müşteri yay
 | 4 | axe ciddi / kritik yok | ✅ | `responsive.spec.ts` tüm rotalar; Lighthouse erişilebilirlik 100 |
 | 4 | Klavye turu | ✅ / ⏳ | Otomatik: menü odak tuzağı + Esc, kaydırıcı ok tuşları, formlarda ilk hatalı alana odak, galeri "daha fazla"da odak. Panelin tam elle turu kullanıcıda |
 | 4 | Token kontrastı AA | ✅ | `color.test.ts` (23 çift) |
-| 5 | Lighthouse mobil | ⚠️ | A11y 100, BP 96–100, CLS ≤ 0,1; **performans 74–89** (CI 74–85, yerel 78–88, canlı CDN 86–89), hedef 90. Fark: çerçeve JS'si + benzetimde geç ilk boyama (K-43). CI'da uyarı |
-| 5 | İlk yük JS bütçesi (≤ 170 KB) | ✅ / ⚠️ | İçerik sayfaları 162–169 KB gz ✅; form sayfaları (iletişim 193, randevu 204) Zod'lu istemci doğrulaması nedeniyle üstünde (K-43). Panel ≤ 300 ✅ |
+| 5 | Lighthouse mobil | ⚠️ | CI, altı sayfa (PR #41, 2027-01-01): performans 89–95 (ana sayfa 92, eser sayfası 89; hedef 90), A11y 100, BP 100, CLS 0. PR #39 koşusunda ana sayfa bir kez 57 ölçüldü; sonraki koşularda tekrarlanmadı. Performans CI'da uyarı düzeyinde |
+| 5 | İlk yük JS bütçesi | ⚠️ | Ölçülen 8 sayfa 200–222 KB gz (hedef 170). Fark: hareket katmanı, sayfa geçişi, pano ve duyuru çubuğu. CI tavanı 230 KB. Panel ≤ 300 ✅ |
 | 6 | Güvenlik başlıkları | ✅ | HSTS, CSP (panelde nonce + strict-dynamic), XFO, Referrer, Permissions, COOP; panel `X-Robots-Tag` |
 | 6 | Hız sınırı + honeypot | ✅ | Entegrasyon testleri (P-10, P-14, P-15) |
 | 6 | Yetki ve sahiplik testleri | ✅ | Yönetici eylemlerinin entegrasyon testlerinde `unauthorized` / `forbidden`; yönetim bağlantısı anahtarı yalnızca hash |
 | 6 | Depoda gizli bilgi yok | ✅ | gitleaks tüm geçmiş: sızıntı yok |
-| 6 | Yüksek / kritik açık yok | ✅ | `pnpm audit --prod`: 1 orta (esbuild, yalnızca geliştirme sunucusu) |
+| 6 | Yüksek / kritik açık yok | ✅ | CI `pnpm audit --audit-level=high` yeşil; gerekçeli muafiyetler `pnpm-workspace.yaml` |
 | 7 | Formlar uçtan uca | ✅ | İletişim → talep → panel → demo kutusu; randevu → onay → yönetim bağlantısı → erteleme / iptal (e2e) |
 | 7 | Panel CRUD ve uç durumlar | ✅ | Galeri, hizmet, SSS, yorum, içerik, müsaitlik, ayarlar; uzun ad, boş liste, sahte dosya |
-| 8 | CI yeşil, demo senaryosu e2e | ✅ | 365 e2e + 280 birim / entegrasyon; PR #20 CI yeşil |
+| 8 | CI yeşil, demo senaryosu e2e | ✅ | 254 birim + 126 entegrasyon; e2e 680 çalışan senaryo, 310 atlanan (çoğu, yalnızca mobil projede koşan genişlik testleri) |
 | 9 | Yer tutucu yok, görsel kaynakları | ✅ | lorem / TODO yok; `docs/gorsel-kaynaklari.md` |
 | 9 | Demo notları | ✅ | Şerit, alt bilgi, "örnek" künye, "örnek yorum", temsilî görsel notu |
 | 10 | README, .env.example, admin kılavuzu, plan, ilerleme | ✅ | Admin kılavuzu Faz 5'te yazıldı |
 | 11 | Ortam değişkenleri doğrulanıyor | ✅ | `src/lib/env.ts` açılışta Zod ile |
 | 11 | Alan adı, e-posta doğrulama, izleme, Search Console | n/a (demo) | Canlıya geçiş listesinde (Faz 6) |
-| 12 | Portfolyo çıktıları | ⏳ | Faz 7 |
+| 12 | Portfolyo çıktıları | ✅ | 24 ekran görüntüsü, 6 mockup, `portfolyo/portfolyo.md` (2027-01-01) |
 
-**Kırmızı madde yok.** Uyarılar: Lighthouse performans (hedefin altında, izleniyor), form sayfalarının JS'si. Elle yapılacaklar kullanıcıya bırakıldı: gerçek cihaz testi, panelin elle klavye turu.
+**Kırmızı madde yok.** Uyarı: ilk yük JS'si hedefin üzerinde (200–222 KB). Elle yapılacaklar kullanıcıya bırakıldı: gerçek cihaz testi, panelin elle klavye turu.
 
 ## Bilinen sorunlar
 
 - ~~Yerelde `content.spec` panel testleri kararsız~~ → Çözüldü (D-12): paralel işçide `afterAll` temizliği ve yerelde 6 işçi; describe'lar seri, yerelde `--workers=2` (Dersler).
-- **Lighthouse performans puanı 78–88** (hedef 90, mobil benzetim): kalan fark çerçeve JS'si ve benzetimde geç ilk boyama; CI'da uyarı. Ayrıntı K-43.
+- ~~Lighthouse performans puanı 78–88~~ → CI'da altı sayfa 89–95 (2027-01-01). **İlk yük JS'si 200–222 KB**, hedef 170; CI tavanı 230 KB (K-43, hareket katmanı).
 - **`pnpm audit`: yüksek / kritik yok** (2026-11-04) — 12 orta / düşük düzey açık kalıyor (ör. `esbuild` ≤ 0.24.2, `better-auth` → `drizzle-kit` zinciri; yalnızca geliştirme sunucusunu etkiler). 7 yüksek düzey açık `pnpm-workspace.yaml` → `auditConfig.ignoreGhsas`'ta gerekçeli ve tarihli: `shadcn` CLI'nin (devDependency, hiçbir script ya da CI işinde çağrılmıyor) bağladığı eski `zod` / `undici` / `body-parser` / `systeminformation` zinciri (`@modelcontextprotocol/sdk`, `@dotenvx/dotenvx` üzerinden); uygulamanın kendi `zod`'u (`4.6.7`) ayrı ve yamalı (`pnpm why zod` ile doğrulandı). Gözden geçirme: 2026-12-04.
 
 ## Dersler
@@ -353,3 +359,5 @@ Kod değişmez; yapılandırma, içerik ve yasal adımlar. Gerçek müşteri yay
 - **Dışlama kısıtında eşzamanlı yazma kilitlenme olarak da bitebilir** → `23P01` yanında `40P01` yakalanıp işlem yeniden denenmeli; yalnızca `23P01` beklemek ara sıra genel hata gösterir. Belge: 04-veri. **Sisteme taşı.**
 - **Test, tohumun ürettiği kimlik numarasını sabit beklememeli** → Yerelde eski, CI'da boş veritabanı vardı; numaralar farklı çıktı. Değer sayfadan okunur. Belge: 14-test. **Sisteme taşı.**
 - **axe, giriş hareketi ve sonradan gelen çubuk bitmeden ölçmemeli** → `settled(page)`: betikler başladı, sonlu animasyonlar bitti. Belge: 14-test, 21-hareket. **Sisteme taşı.**
+- **CI artefaktında gizli klasör** → `upload-artifact` nokta ile başlayan yolu sessizce atlar; `.lighthouseci` raporu hiç yüklenmemişti. `include-hidden-files: true` gerekir. Belge: 15-git-ve-ci. **Sisteme taşı.**
+- **Ekran görüntüsü çekimi az hareketle yapılırken** → "animasyonlar kapalı" bildirimi her kareyi örter; çekimden önce tercih (`hareket=kapali`) yazılır. Belge: 19-portfolyo. **Sisteme taşı.**
