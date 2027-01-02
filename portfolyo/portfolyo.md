@@ -50,7 +50,7 @@ Proje Claude Code ile geliştirildi; ürün kararları, mimari ve kabul ölçüt
 |---|---|---|
 | Otomatik test | 254 birim + 126 entegrasyon (gerçek PostgreSQL), 680 uçtan uca (mobil + masaüstü) | Yerel ve CI, 2027-01-01 |
 | Erişilebilirlik ve taşma | Herkese açık sayfalar × 6 genişlik (360–1536 px), panel sayfaları mobil ve masaüstünde: yatay kaydırma yok, axe'te ciddi / kritik ihlal yok | `responsive.spec.ts`, `panel.spec.ts` |
-| Lighthouse (mobil benzetim) | Altı ana sayfada performans ≥ 90, erişilebilirlik ve en iyi uygulamalar ≥ 95 | CI eşikleri, `main` 2027-01-01; SEO puanı demo `noindex` nedeniyle düşük |
+| Lighthouse (mobil benzetim) | Ölçülen altı sayfada performans 89–95, erişilebilirlik 100, en iyi uygulamalar 100 | CI, PR #41, 2027-01-01; SEO puanı demo `noindex` nedeniyle düşük |
 | İlk yük JS (gzip) | 200–222 KB (ölçülen 8 sayfa) | Yerel üretim derlemesi, 2027-01-01 |
 | İçerik | 27 eser, 35 renk, 17 hizmet, 6 rehber yazısı; site haritasında 67 adres | Demo veritabanı ve `sitemap.xml`, 2027-01-01 |
 | Veritabanı | 12 migration | Depo, 2027-01-01 |

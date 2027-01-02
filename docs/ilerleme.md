@@ -259,7 +259,7 @@ Kod değişmez; yapılandırma, içerik ve yasal adımlar. Gerçek müşteri yay
 | 4 | axe ciddi / kritik yok | ✅ | `responsive.spec.ts` tüm rotalar; Lighthouse erişilebilirlik 100 |
 | 4 | Klavye turu | ✅ / ⏳ | Otomatik: menü odak tuzağı + Esc, kaydırıcı ok tuşları, formlarda ilk hatalı alana odak, galeri "daha fazla"da odak. Panelin tam elle turu kullanıcıda |
 | 4 | Token kontrastı AA | ✅ | `color.test.ts` (23 çift) |
-| 5 | Lighthouse mobil | ✅ | CI, altı sayfa: performans ≥ 90, A11y ve BP ≥ 95, CLS ≤ 0,1 (`main`, 2027-01-01). Aynı kodun PR koşusunda ana sayfa bir kez 57 ölçüldü; `main` ve önceki koşularda tekrarlanmadı (paylaşılan makine). Performans CI'da uyarı düzeyinde |
+| 5 | Lighthouse mobil | ⚠️ | CI, altı sayfa (PR #41, 2027-01-01): performans 89–95 (ana sayfa 92, eser sayfası 89; hedef 90), A11y 100, BP 100, CLS 0. PR #39 koşusunda ana sayfa bir kez 57 ölçüldü; sonraki koşularda tekrarlanmadı. Performans CI'da uyarı düzeyinde |
 | 5 | İlk yük JS bütçesi | ⚠️ | Ölçülen 8 sayfa 200–222 KB gz (hedef 170). Fark: hareket katmanı, sayfa geçişi, pano ve duyuru çubuğu. CI tavanı 230 KB. Panel ≤ 300 ✅ |
 | 6 | Güvenlik başlıkları | ✅ | HSTS, CSP (panelde nonce + strict-dynamic), XFO, Referrer, Permissions, COOP; panel `X-Robots-Tag` |
 | 6 | Hız sınırı + honeypot | ✅ | Entegrasyon testleri (P-10, P-14, P-15) |
@@ -281,7 +281,7 @@ Kod değişmez; yapılandırma, içerik ve yasal adımlar. Gerçek müşteri yay
 ## Bilinen sorunlar
 
 - ~~Yerelde `content.spec` panel testleri kararsız~~ → Çözüldü (D-12): paralel işçide `afterAll` temizliği ve yerelde 6 işçi; describe'lar seri, yerelde `--workers=2` (Dersler).
-- ~~Lighthouse performans puanı 78–88~~ → CI'da altı sayfa ≥ 90 (2027-01-01). **İlk yük JS'si 200–222 KB**, hedef 170; CI tavanı 230 KB (K-43, hareket katmanı).
+- ~~Lighthouse performans puanı 78–88~~ → CI'da altı sayfa 89–95 (2027-01-01). **İlk yük JS'si 200–222 KB**, hedef 170; CI tavanı 230 KB (K-43, hareket katmanı).
 - **`pnpm audit`: yüksek / kritik yok** (2026-11-04) — 12 orta / düşük düzey açık kalıyor (ör. `esbuild` ≤ 0.24.2, `better-auth` → `drizzle-kit` zinciri; yalnızca geliştirme sunucusunu etkiler). 7 yüksek düzey açık `pnpm-workspace.yaml` → `auditConfig.ignoreGhsas`'ta gerekçeli ve tarihli: `shadcn` CLI'nin (devDependency, hiçbir script ya da CI işinde çağrılmıyor) bağladığı eski `zod` / `undici` / `body-parser` / `systeminformation` zinciri (`@modelcontextprotocol/sdk`, `@dotenvx/dotenvx` üzerinden); uygulamanın kendi `zod`'u (`4.6.7`) ayrı ve yamalı (`pnpm why zod` ile doğrulandı). Gözden geçirme: 2026-12-04.
 
 ## Dersler
